@@ -1,9 +1,9 @@
 == snark library: motivation ==
 We slowly release into '''snark''' library parts of the large code base created over years in [http://www.acfr.usyd.edu.au/ ACFR], Australian Centre for Field Robotics at Sydney University. '''snark''' contains the stuff that may be missing in other robotics and math libraries like opencv, Eigen, PCL, etc: algorithms, tools, sensor and actuator adaptors, etc.
 
-=== why snark ===
+=== why snark⸮ ===
 * '''[http://en.wikipedia.org/wiki/The_Hunting_of_the_Snark snark]''' is an unseen creature that can move on the land and in the water - that's what we work on in [http://www.acfr.usyd.edu.au ACFR], too
-* like '''[http://github.com/acfr/comma comma]''' used as a name for our other library, '''[http://en.wikipedia.org/wiki/Irony_punctuation snark]''' is a punctuation mark
+* like '''[http://github.com/acfr/comma comma]''' used as a name for our other library, '''[http://en.wikipedia.org/wiki/Irony_punctuation snark]''' is a punctuation mark: '''⸮'''
 
 == library overview ==
 todo
