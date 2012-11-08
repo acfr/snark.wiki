@@ -7,10 +7,10 @@ We slowly release into '''snark''' library parts of the large code base created 
 
 == library overview ==
 * '''actuators''': actuator adaptors
-* '''graphics''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline
-* '''imaging''': classes and utilities for realtime and offline image processing
+* '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline
+* '''[[imaging]]''': classes and utilities for realtime and offline image processing
 * '''math''': generic utilities and algorithms
-* '''point_cloud''': 3d point cloud algorithms
+* '''[[point_cloud]]''': 3d point cloud algorithms
 * '''sensors''': adaptors for lidars, cameras, etc
 * '''tbb''': wrappers for intel tbb
 * '''timing''': time utilities
