@@ -18,6 +18,7 @@ For simplicity's sake, all the examples use csv. In real applications, you would
 
 view points from a file:
  cat xyz.csv | view-points
+ view-points xyz.csv
 
 view coloured points from a file:
  cat xyzrgb.csv | view-points --fields=x,y,z,r,g,b
@@ -56,4 +57,3 @@ view vehicle cad model from file vehicle.obj moving along the trajectory:
 view both vehicle cad model from file vehicle.obj moving along the trajectory and the ''full'' trajectory:
 
  cat trajectory.csv | csv-play | view-points --fields=,x,y,z,roll,pitch,yaw "-;shape=vehicle.obj" trajectory.csv
-
