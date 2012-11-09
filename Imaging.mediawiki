@@ -1,0 +1,10 @@
+== rationale ==
+<font color=red>todo</font>
+
+== utilities ==
+=== cv-cat ===
+<font color=red>todo</font>
+
+=== image-accumulate ===
+<font color=red>todo</font>
+
