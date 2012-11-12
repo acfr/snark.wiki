@@ -14,7 +14,7 @@ The full header is: [t][rows][cols][type] in any order; all the fields optional,
 
 The missing header fields need to be specified in the command line. The whole header can be missing with the values specified in the command line, allowing to achieve separation between the data and data description.
 
-=== cv-cat examples ===
+==== cv-cat examples ====
 View output from a gige camera:
  gige-cat | cv-cat view > /dev/null
 Do bayer conversion, resize, and view output from a gige camera:
