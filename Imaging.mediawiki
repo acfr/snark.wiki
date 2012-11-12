@@ -5,8 +5,6 @@
 * Often, it is inconvenient to have such in-band data description (e.g. when the image-producing application outputs simply 2d arrays of numbers). Thus, we needed optional separation of data from data description.
 * Sometimes, not the full image, but only its fragments are received (e.g. lines from a line camera); in these cases we would need tools to accumulate images.
 
-<font color=red>todo</font>
-
 == classes ==
 * '''cv_mat::filters''': simple cv::Mat filters
 * '''cv_mat::serialization''': a simple serialization/deserialization of timestamped cv::Mat
