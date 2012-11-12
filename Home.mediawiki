@@ -8,15 +8,15 @@ We slowly release into '''snark''' library parts of the large code base created 
 == library overview ==
 * '''actuators''': actuator adaptors
 ** '''quickset''': quickset pantilt control
-* '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline
-* '''[[imaging]]''': classes and utilities for realtime and offline image processing
+* '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline; requires '''qt4''' and '''qt3d'''
+* '''[[imaging]]''': classes and utilities for realtime and offline image processing; requires '''opencv''', '''tbb'''
 * '''math''': generic utilities and algorithms
-* '''[[point_cloud]]''': 3d point cloud algorithms
+* '''[[point_cloud]]''': 3d point cloud algorithms; requires '''eigen3'''
 * '''sensors''': adaptors for lidars, cameras, etc
-** '''dc1394''': firewire camera adaptor and streaming application
-** '''gige''': prosilica gige camera adaptor and streaming application
-** '''sick''': ldmrs sick lidar adaptors and streaming application
-** '''velodyne''': velodyne lidar adaptors and streaming application
+** '''dc1394''': firewire camera adaptor and streaming application; requires '''libdc1394''', '''opencv''', '''tbb'''
+** '''gige''': prosilica gige camera adaptor and streaming application; requires proprietary prosilica '''libAVI''', '''opencv''', '''tbb'''
+** '''sick''': ldmrs sick lidar adaptors and streaming application; requires '''eigen3'''
+** '''velodyne''': velodyne lidar adaptors and streaming application; requires '''eigen3''', '''pcap'''
 * '''tbb''': wrappers for intel tbb
 * '''timing''': time utilities
 * '''visiting''': visiting traits (for more info on visiting see [https://github.com/acfr/comma/wiki/visiting])
@@ -40,4 +40,20 @@ We slowly release into '''snark''' library parts of the large code base created 
 todo
 
 == installation from source ==
-todo
+=== Linux ===
+Currently, only building from source.
+
+Requires boost, at least 1.42; [http://github.com/acfr/comma]; and cmake. See specific libraries above for more dependencies.
+
+Something like:
+ mkdir ~/src
+ cd ~/src
+ git clone https://github.com/acfr/snark.git
+ mkdir -p ~/build/snark
+ cd ~/build/snark
+ ccmake ~/src/snark
+ make
+ sudo make install
+=== Windows ===
+Use cmake and visual studio (VS9 and later should work) as usual...
+<font color=red>todo</font>: write a better doc
