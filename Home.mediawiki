@@ -26,7 +26,8 @@ We slowly release into '''snark''' library parts of the large code base created 
 * '''[[actuators|quickset-pantilt-from-console]]''': convert console key presses to pantilt control commands
 * '''[[graphics|view-points]]''': view multiple point cloud streams in realtime and offline
 * '''[[graphics|label-points]]''': manually label multiple point clouds
-* '''[[imaging|cv-cat]]''': transform and view images on the fly
+* '''[[imaging|cv-cat]]''': transform, filter, and view cv::Mat-style images on the fly
+* '''[[imaging|image-accumulate]]''': accumulate cv::Mat-style images from the streams of numbers
 * '''[[math points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
 * '''[[math math-deg2rad]]''': convert degrees to radians
 * '''[[math math-rad2deg]]''': convert radians to degrees
