@@ -8,9 +8,9 @@
 === cv-cat ===
 '''cv-cat''' takes images on stdin, applys filters, and results to stdout. Of course, this all easily could be done by hand, using opencv in python, but cv-cat in many cases allow to avoid coding altogether.
 
-The serialized image complies with opencv cv::Mat class: [<header>]<pixels>.
+The serialized image complies with opencv cv::Mat class: [header]pixels.
 
-The full header is: [<t>][<rows>][<cols>][<type>] in any order; all the fields optional, where <t> is timestamp; <type> is the same as cv::Mat type in opencv.
+The full header is: [t][rows][cols][type] in any order; all the fields optional, where t is timestamp as microseconds since epoch (1 January 1970); type is the same as cv::Mat type in opencv.
 
 The missing header fields need to be specified in the command line. The whole header can be missing with the values specified in the command line, allowing to achieve separation between the data and data description.
 
