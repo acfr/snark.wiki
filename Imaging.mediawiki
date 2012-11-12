@@ -2,9 +2,32 @@
 <font color=red>todo</font>
 
 == utilities ==
+* '''[[cv-cat]]''': transform, filter, and view cv::Mat-style images on the fly
+* '''[[image-accumulate]]''': accumulate cv::Mat-style images from the streams of numbers
+
 === cv-cat ===
-<font color=red>todo</font>
+'''cv-cat''' takes images on stdin, applys filters, and results to stdout. Of course, this all easily could be done by hand, using opencv in python, but cv-cat in many cases allow to avoid coding altogether.
+
+The serialized image complies with opencv cv::Mat class: [<header>]<pixels>.
+
+The full header is: [<t>][<rows>][<cols>][<type>] in any order; all the fields optional, where <t> is timestamp; <type> is the same as cv::Mat type in opencv.
+
+The missing header fields need to be specified in the command line. The whole header can be missing with the values specified in the command line.
+
+=== cv-cat examples ===
+View output from a gige camera:
+ gige-cat | cv-cat view > /dev/null
+Do bayer conversion, resize, and view output from a firewire camera:
+ gige-cat | cv-cat "bayer=1;resize=512,360;view" > /dev/null
+Collect a log from gige camera; replay and view:
+ gige-cat > gige.bin
+ cat gige.bin | csv-play --binary=t,3ui,12000000ub | cv-cat "bayer=1;resize=512,360;view" > /dev/null
+Apply your own filter (e.g. detect-edges) and view result on the fly:
+ gige-cat | cv-cat bayer=1 | detect-edges | cv-cat "resize=512,360;view" > /dev/null
+View a 2d byte array 200x300 as a grey-scale image (type=ub: a shorthand for opencv 8-bit grey type):
+ cat array.bin | cv-cat --input="no-header;rows=300;cols=200;type=ub" view > /dev/null
+
+<font color=red>todo</font>: more examples
 
 === image-accumulate ===
 <font color=red>todo</font>
-
