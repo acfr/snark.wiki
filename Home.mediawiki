@@ -6,6 +6,7 @@ We slowly release into '''snark''' library parts of the large code base created 
 * like '''[http://github.com/acfr/comma comma]''' used as a name for our other library, '''[http://en.wikipedia.org/wiki/Irony_punctuation snark]''' is a punctuation mark: '''⸮'''
 
 == library overview ==
+See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''actuators''': actuator adaptors
 ** '''quickset''': quickset pantilt control
 * '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline; requires '''qt4''' and '''qt3d'''
