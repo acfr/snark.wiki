@@ -17,7 +17,7 @@ The missing header fields need to be specified in the command line. The whole he
 === cv-cat examples ===
 View output from a gige camera:
  gige-cat | cv-cat view > /dev/null
-Do bayer conversion, resize, and view output from a firewire camera:
+Do bayer conversion, resize, and view output from a gige camera:
  gige-cat | cv-cat "bayer=1;resize=512,360;view" > /dev/null
 Collect a log from gige camera; replay and view:
  gige-cat > gige.bin
