@@ -12,7 +12,7 @@ The serialized image complies with opencv cv::Mat class: [<header>]<pixels>.
 
 The full header is: [<t>][<rows>][<cols>][<type>] in any order; all the fields optional, where <t> is timestamp; <type> is the same as cv::Mat type in opencv.
 
-The missing header fields need to be specified in the command line. The whole header can be missing with the values specified in the command line.
+The missing header fields need to be specified in the command line. The whole header can be missing with the values specified in the command line, allowing to achieve separation between the data and data description.
 
 === cv-cat examples ===
 View output from a gige camera:
