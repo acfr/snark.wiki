@@ -51,7 +51,7 @@ If building from source:
 Currently, you need to build release from source (see below)
 
 ==== Windows ====
-Installer: [https://github.com/acfr/snark/tree/bin/1.0/windows/snark-1.0.0-win32.exe]
+Installer: [http://acfr.github.com/snark/1.0/windows/snark-1.0.0-win32.exe]
 
 == installation from source ==
 === Linux ===
