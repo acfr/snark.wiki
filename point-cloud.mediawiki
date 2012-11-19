@@ -19,9 +19,7 @@ Given two partitioned point clouds, make their labels consistent, using a simple
 === points-to-voxels ===
 Take a stream of points, output voxel indices, centroids, and point count for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin.
 
-==== example ====
-
-Assume, we would like to visualise timestamped raw velodyne data published on a socket. Velodyne data is big and to reduce it, we would like to voxelize it first.
+For example, assume, we would like to visualise timestamped raw velodyne data published on a socket. Velodyne data is big and to reduce it, we would like to voxelize it first.
 
 Acquire velodyne data and convert to csv:
  netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan
