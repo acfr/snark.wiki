@@ -57,7 +57,9 @@ Voxelize:
 Append colours (in fact append the whole point from coloured.indexed.csv):
  cat plain.indexed.csv | csv-join --fields=,,,i,j,k "coloured.indexed.csv;fields=,,,,,,i,j,k" --first-matching > plain.joined.csv
 
-'''plain.joined.csv''' will have columns: <font color=blue>x,y,z,i,j,k</font>,<font color=green>x,y,z,r,g,b,i,j,k</font>; where the blue fields come from '''plain.indexed.csv''' and the green from '''coloured.indexed.csv'''.
+Note that if there are no points from '''coloured.csv''' in the vicinity of a point from '''plain.csv''', this point naturally will be missing '''plain.joined.csv'''.
+
+'''plain.joined.csv''' will have columns: '''<font color=blue>x,y,z,i,j,k</font>,<font color=green>x,y,z,r,g,b,i,j,k</font>'''; where the blue fields come from '''plain.indexed.csv''' and the green from '''coloured.indexed.csv'''.
 
 If you would like to clean up the final file:
  cat plain.joined.csv | cut --delimiter=, --fields=1-3,10-12 > plain.coloured.csv
