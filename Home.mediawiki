@@ -33,6 +33,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[math math-deg2rad]]''': convert degrees to radians
 * '''[[math math-rad2deg]]''': convert radians to degrees
 * '''[[math math-rotation-convert]]''': convert between roll-pitch-yaw and quaternions
+* '''[[point-cloud|points-to-partitions]]''': take a stream of points, partition, output points with partition ids
 * '''[[point-cloud|points-to-voxels]]''': take a stream of points, output voxel indices and centroids
 * '''[[point-cloud|points-to-voxel-indices]]''': take a stream of points, decorate with voxel indices
 * '''[[sensors|fire-cat]]''': stream image data from a firewire camera
