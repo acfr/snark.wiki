@@ -41,16 +41,31 @@ Now, ascii will be too slow for velodyne, therefore, once made sure that your co
                        | points-to-voxels --fields=x,y,z,block --binary=3d,ui \
                        | view-points --fields=,,,x,y,z,,block --binary=3ui,3d,2ui
 
-<font color=red>todo</font>
-
 === points-to-voxel-indices ===
 Take a stream of points, decorate with voxel indices for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin (a command line parameter).
 
+Assume we have two different point clouds from the same location:
+* '''plain.csv''' with columns x,y,z
+* '''coloured.csv''' with columns x,y,z,r,g,b
+
+We would like to append colours to the points of '''plain.csv'''. For simplicity's sake, for each point '''plain.csv''' we will take the colour of the first point from '''coloured.csv''' from the same voxel.
+
+Voxelize:
+ cat plain.csv | points-to-voxel-indices --resolution=0.2 > plain.indexed.csv
+ cat coloured.csv | points-to-voxel-indices --resolution=0.2 > coloured.indexed.csv
+
+Append colours (in fact append the whole point from coloured.indexed.csv):
+ cat plain.indexed.csv | csv-join --fields=,,,i,j,k "coloured.indexed.csv;fields=,,,,,,i,j,k" --first-matching > plain.joined.csv
+
+'''plain.joined.csv''' will have columns: <font color=blue>x,y,z,i,j,k</font>,<font color=green>x,y,z,r,g,b,i,j,k</font>; where the blue fields come from '''plain.indexed.csv''' and the green from '''coloured.indexed.csv'''.
+
+If you would like to clean up the final file:
+ cat plain.joined.csv | cut --delimiter=, --fields=1-3,10-12 > plain.coloured.csv
 
 === points-to-partitions ===
 take a stream of points, partition, output points with partition ids
 
-Continuing the example with displaying velodyne data published on a socket, view partitioned velodyne data:
+Continuing the example with velodyne data published on a socket, view partitioned velodyne data:
 
  netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan \
                        | points-to-partitions --fields=x,y,z,block \
@@ -78,5 +93,3 @@ Once checked that the above command line works, make it binary for performance:
                        | points-to-partitions --fields=x,y,z,block --binary=3d,ui \
                        | points-track-partitions --fields=x,y,z,block,id --binary=3d,2ui \
                        | view-points --fields=x,y,z,block,id --binary=3d,2ui
-
-It is convenient to use '''points-to-voxels''' and '''points-to-voxel-indices''' together.
