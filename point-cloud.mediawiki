@@ -14,13 +14,44 @@
 == utilities ==
 
 === points-to-partitions ===
+take a stream of points, partition, output points with partition ids
 <font color=red>todo</font>
 
 === points-track-partitions ===
+take a stream of blocks of points with ids (e.g. individually partitioned scans from velodyne) and make the partition ids consistent across scans, using a simple voting algorithm
 <font color=red>todo</font>
 
 === points-to-voxels ===
+Take a stream of points, output voxel indices, centroids, and point count for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin.
+
+==== example ====
+
+Assume, we would like to visualise timestamped raw velodyne data published on a socket. Velodyne data is big and to reduce it, we would like to voxelize it first.
+
+Acquire velodyne data and convert to csv:
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan
+
+Note: at any step below you always could take a look whether the data is there and what is their format, using '''head''':
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan | head
+
+Voxelize:
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan \
+                       | points-to-voxels --fields=x,y,z,block | head
+
+View:
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan \
+                       | points-to-voxels --fields=x,y,z,block \
+                       | view-points --fields=,,,x,y,z,,block
+
+Now, ascii will be too slow for velodyne, therefore, once made sure that your command line works as expected, switch to binary:
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan --binary \
+                       | points-to-voxels --fields=x,y,z,block --binary=3d,ui \
+                       | view-points --fields=,,,x,y,z,,block --binary=3ui,3d,2ui
+
 <font color=red>todo</font>
 
 === points-to-voxel-indices ===
+Take a stream of points, decorate with voxel indices for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin (a command line parameter).
 <font color=red>todo</font>
+
+It is convenient to use '''points-to-voxels''' and '''points-to-voxel-indices''' together.
