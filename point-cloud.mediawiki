@@ -1,25 +1,20 @@
 == rationale ==
-<font color=red>todo</font>
+This library has the intention to complement rather than replace PCL or alike.
 
 == classes ==
 === voxel_grid ===
-<font color=red>todo</font>
+Voxel grid with of limited extents.
+
 === voxel_map ===
-<font color=red>todo</font>
+Hash map-based voxel grid with unlimited extents (and thus all the advantages and disadvantages of hashed containers).
+
 === partition ===
-<font color=red>todo</font>
+Partition a point cloud based on adjacency
+
 === voted_tracking ===
-<font color=red>todo</font>
+Given two partitioned point clouds, make their labels consistent, using a simple voting algorithm.
 
 == utilities ==
-
-=== points-to-partitions ===
-take a stream of points, partition, output points with partition ids
-<font color=red>todo</font>
-
-=== points-track-partitions ===
-take a stream of blocks of points with ids (e.g. individually partitioned scans from velodyne) and make the partition ids consistent across scans, using a simple voting algorithm
-<font color=red>todo</font>
 
 === points-to-voxels ===
 Take a stream of points, output voxel indices, centroids, and point count for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin.
@@ -52,6 +47,38 @@ Now, ascii will be too slow for velodyne, therefore, once made sure that your co
 
 === points-to-voxel-indices ===
 Take a stream of points, decorate with voxel indices for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin (a command line parameter).
-<font color=red>todo</font>
+
+
+=== points-to-partitions ===
+take a stream of points, partition, output points with partition ids
+
+Continuing the example with displaying velodyne data published on a socket, view partitioned velodyne data:
+
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan \
+                       | points-to-partitions --fields=x,y,z,block \
+                       | view-points --fields=x,y,z,block,id
+
+Once checked that the above command line works, make it binary for performance:
+
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan --binary \
+                       | points-to-partitions --fields=x,y,z,block --binary=3d,ui \
+                       | view-points --fields=x,y,z,block,id --binary=3d,2ui
+
+=== points-track-partitions ===
+take a stream of blocks of points with ids (e.g. individually partitioned scans from velodyne) and make the partition ids consistent across scans, using a simple voting algorithm
+
+Continuing the example above, view tracked partitions:
+
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan \
+                       | points-to-partitions --fields=x,y,z,block \
+                       | points-track-partitions --fields=x,y,z,block,id \
+                       | view-points --fields=x,y,z,block,id
+
+Once checked that the above command line works, make it binary for performance:
+
+ netcat localhost 1234 | velodyne-to-csv --fields=x,y,z,scan --binary \
+                       | points-to-partitions --fields=x,y,z,block --binary=3d,ui \
+                       | points-track-partitions --fields=x,y,z,block,id --binary=3d,2ui \
+                       | view-points --fields=x,y,z,block,id --binary=3d,2ui
 
 It is convenient to use '''points-to-voxels''' and '''points-to-voxel-indices''' together.
