@@ -36,7 +36,8 @@ Apply your own filter (say, called detect-edges) and view result on the fly:
  gige-cat | cv-cat bayer=1 | detect-edges | cv-cat "resize=512,360;view" > /dev/null
 View a 2d byte array 200x300 as a grey-scale image (type=ub: a shorthand for opencv 8-bit grey type):
  cat array.bin | cv-cat --input="no-header;rows=300;cols=200;type=ub" view > /dev/null
-
+Encode the output from a gige camera as a .mkv video, using a standard linux utility 'avconv'
+ gige-cat | cv-cat "encode=ppm" --output=no-header | avconv -y -f image2pipe -vcodec ppm -r 25 -i pipe: -vcodec libx264  -threads 0 -b 2000k -r 25 video.mkv
 <font color=red>todo</font>: more examples
 
 === image-accumulate ===
