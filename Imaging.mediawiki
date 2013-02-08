@@ -43,4 +43,8 @@ Encode the output from a logged file (gige.bin as above) a compressed .mp4 video
 <font color=red>todo</font>: more examples
 
 === image-accumulate ===
-<font color=red>todo</font>
+Turn matrix style data into rectangular cv style images and view them
+ cat radar.bin | image-accumulate --binary=t,2f,ui,256f --degrees --fields=t,angle,,block,values --size=200,256 --output="rows=200;cols=256;type=3ub;header" --polar --dirty --colourmap=hot --scale=75,110 | cv-cat "view;null"
+Combine the examples above to create an .mp4 video from matrix style data. Note: resize image to a multiple of 2, or avconv will complain.
+ cat radar.bin | image-accumulate --binary=t,2f,ui,256f --degrees --fields=t,angle,,block,values --size=200,256 --output="rows=200;cols=256;type=3ub;header" --polar --dirty --colourmap=hot --scale=75,110 | cv-cat "resize=512,512;timestamp;encode=ppm" --output="no-header" | avconv -y -f image2pipe -vcodec ppm -r 2 -i pipe: -vcodec libx264  -threads 0 -b 2000k -r 2 -pre slow -crf 22 hss-radar-spectrum.mp4
+<font color=red>todo</font>: more examples
