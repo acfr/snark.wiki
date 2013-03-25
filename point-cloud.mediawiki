@@ -95,3 +95,10 @@ Once checked that the above command line works, make it binary for performance:
                        | points-to-partitions --fields=x,y,z,block --binary=3d,ui \
                        | points-track-partitions --fields=x,y,z,block,id --binary=3d,2ui \
                        | view-points --fields=x,y,z,block,id --binary=3d,2ui
+
+=== points-detect-change ===
+detect change (additions and subtractions) between two point clouds, using ray tracing:
+
+load a point cloud in polar from file; for each point on stdin, output whether it is blocked in the ray or not by points of the point cloud, e.g.
+
+ cat points.csv | points-detect-change reference_points.csv > points.marked-as-blocked.csv
