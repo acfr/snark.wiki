@@ -54,7 +54,15 @@ If building from source:
 Currently, you need to build release from source (see below)
 
 ==== Windows ====
-Installer: [https://github.com/downloads/acfr/snark/snark-1.0.0-win32.exe]
+Pre-built installer: [https://github.com/downloads/acfr/snark/snark-1.0.0-win32.exe]
+
+Download and run the executable, which will unpack include, lib, bin and cmake files.
+
+It is recommended to add the full bin path (e.g. c:\libraries\snark\bin) to your system path environment variable.
+
+Open a command window (after changing your system path) and type ' math-deg2rad.exe -h', if you see the usage for this app then the installation was successful.
+
+The snark applications should all work from the standard command window, however, we suggest installing cygwin ([http://www.cygwin.com/]) and using that terminal in order to run more complicated pipelines, which may also use linux style utilities and concepts (e.g. cut, grep, mkfifo, etc). This has the added advantage that identical shell scripts can be used in both linux and cygwin environments.
 
 == installation from source ==
 === Linux ===
@@ -72,5 +80,20 @@ Something like:
  make
  sudo make install
 === Windows ===
-Use cmake and visual studio (VS9 and later should work) as usual...
-<font color=red>todo</font>: write a better doc
+Use git, cmake [http://www.cmake.org/] and Visual Studio (VS9 and later should work). 
+
+You may find 'tortoise git' useful to pull the source: [https://code.google.com/p/tortoisegit/] but any git client will do the job.
+
+Build out of source, make a build directory that is not a subdirectory of the source.
+
+Run cmake and point it to the top level source folder (that contains CMakeLists.txt) and select your build environment (e.g. Visual Studio).
+
+Configure and point to the installed locations of your dependencies such as boost. Note that you can turn off many parts of snark using the cmake build menu, so I suggest turning many things off first to minimise external dependencies on windows and to minimise build time. Then turn back on only the things you need.
+
+Configure, then Generate and cmake will generate a solution file (snark.sln) for Visual Studio. Double click to load it. 
+
+In Visual Studio, build the "BUILD_ALL" project.
+
+If successful (no errors), build the "INSTALL" project and the binaries will be placed in the install path chosen in cmake (by default, it installs to 'program files').
+
+Add the bin path (e.g. ...program files\snark\bin) to your system path. To test the installation, refer to the windows downloads section above.
