@@ -64,6 +64,20 @@ Open a command window (after changing your system path) and type ' math-deg2rad.
 
 The snark applications should all work from the standard command window, however, we suggest installing cygwin ([http://www.cygwin.com/]) and using that terminal in order to run more complicated pipelines, which may also use linux style utilities and concepts (e.g. cut, grep, mkfifo, etc). This has the added advantage that identical shell scripts can be used in both linux and cygwin environments.
 
+===== Building windows packages yourself =====
+This is not necessary, but should you wish to create your own windows packages of comma, here's how.
+
+These pre-built packages are built using Visual Studio 2010 and NSIS, all via cmake/cpack.
+
+You will need to install the Nullsoft Scriptable Install System (NSIS). There's nothing to build, just download the installer:
+[http://nsis.sourceforge.net/Main_Page]
+
+Follow the instructions on installation from source for windows below: i.e. obtain the comma source using git, run cmake, load the .sln into visual studio, and build it. 
+
+Now to create the pre-built package, simply find the "PACKAGE" project in Visual Studio (default on the left window pane, e.g. where BUILD and INSTALL projects are located. Right click "PACKAGE" and in the menu that appears next to the mouse, click "BUILD".
+
+Once completed, this will have created a package executable file like those available for download from this site. The file is located in your top level build directory.
+
 == installation from source ==
 === Linux ===
 Currently, only building from source.
