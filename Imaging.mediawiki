@@ -48,3 +48,39 @@ Turn matrix style data into rectangular cv style images and view them
 Combine the examples above to create an .mp4 video from matrix style data. Note: resize image to a multiple of 2, or avconv will complain.
  cat radar.bin | image-accumulate --binary=t,2f,ui,256f --degrees --fields=t,angle,,block,values --size=200,256 --output="rows=200;cols=256;type=3ub;header" --polar --dirty --colourmap=hot --scale=75,110 | cv-cat "resize=512,512;timestamp;encode=ppm" --output="no-header" | avconv -y -f image2pipe -vcodec ppm -r 2 -i pipe: -vcodec libx264  -threads 0 -b 2000k -r 2 -pre slow -crf 22 hss-radar-spectrum.mp4
 <font color=red>todo</font>: more examples
+
+=== stereo-to-points ===
+Read stereo images from files or stdin, outputs point cloud or disparity image or rectified image pair to stdout.
+
+input sgbm parameters:
+
+  -w [ --window-size ] arg (=5)         sgbm SADWindowSize (see OpenCV 
+                                        documentation)
+  -m [ --min-disparity ] arg (=0)       sgbm minDisparity
+  -n [ --num-disparity ] arg (=80)      sgbm numberOfDisparities
+  -u [ --uniqueness ] arg (=10)         sgbm uniquenessRatio
+  -s [ --speckle-window-size ] arg (=1000)
+                                        sgbm speckleWindowSize
+  -r [ --speckle-range ] arg (=16)      sgbm speckleRange
+  --disp12-max arg (=1)                 sgbm disp12MaxDiff
+  --pre-filter-cap arg (=63)            sgbm preFilterCap
+
+
+output and view point cloud from 2 image files:
+    stereo-to-points --left left.bmp --right right.bmp --config bumblebee.config --left-path left --right-path right --binary t,3d,3ub,ui \
+    | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui
+
+ output and view disparity from 2 image files: 
+    stereo-to-points --left left.bmp --right right.bmp --config bumblebee.config --left-path left --right-path right \
+    --disparity | cv-cat --output=no-header encode=ppm | display
+
+ output and view rectified image pair from 2 image files: 
+    stereo-to-points --left left.bmp --right right.bmp --config bumblebee.config --left-path left --right-path right \
+    --output-rectified | cv-cat --output=no-header encode=ppm | display
+
+split the stereo processing pipeline into two parts:
+
+ cat 20130319T052306.593000.bin | cv-cat "split;bayer=4" |
+ stereo-to-points --config=bb.matlab.config --left-path=left --right-path=right --roi="0,0,0,1920,1280,960" --output-rectified | stereo-to-points --config=bb.matlab.config --left-path=left --right-path=right --roi="0,0,1280,0,1280,960" --input-rectified --binary t,3d,3ub,ui | csv-select --binary=t,3d,3ub,ui --fields=,,,,,,,block --to=0 --sorted > pointcloud.bin
+
+Note the use of roi for the second stereo-to-points cmd with --input-rectified option, to accept as input rectified image pairs from the previous invocation of stereo-to-points with --output-rectified option.
