@@ -4,7 +4,7 @@ We slowly release into '''snark''' library parts of the large code base created 
 === why snark⸮ ===
 * '''[http://en.wikipedia.org/wiki/The_Hunting_of_the_Snark snark]''' is an unseen creature that can move on the land and in the water - that's what we work on in [http://www.acfr.usyd.edu.au ACFR], too
 * like '''[http://github.com/acfr/comma comma]''' used as a name for our other library, '''[http://en.wikipedia.org/wiki/Irony_punctuation snark]''' is a punctuation mark: '''⸮'''
-The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?personid=205 Dr. D. Johnson.]
+The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?personid=205 David Johnson.]
 
 == library overview ==
 See the doxygen documentation for more: [http://acfr.github.com/snark]
@@ -107,7 +107,9 @@ If successful (no errors), build the "INSTALL" project and the binaries will be 
 
 Add the bin path (e.g. ...program files\snark\bin) to your system path. To test the installation, refer to the windows downloads section above.
 
-== Authors ==
+== authors ==
 [http://db.acfr.usyd.edu.au/content.php/232.html?personid=325 Vsevolod Vlaskine]
+
 Cedric Wohlleber
+
 [http://db.acfr.usyd.edu.au/content.php/232.html?personid=163 James Underwood]
