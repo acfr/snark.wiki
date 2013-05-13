@@ -14,6 +14,7 @@
 == utilities ==
 * '''cv-cat''': transform, filter, and view cv::Mat-style images on the fly
 * '''image-accumulate''': accumulate cv::Mat-style images from the streams of numbers
+* '''stereo-to-points''': use opencv to produce rectified images, disparity images or point clouds
 
 === cv-cat ===
 '''cv-cat''' takes images on stdin, applys filters, and results to stdout. Of course, this all easily could be done by hand, using opencv in python, but cv-cat in many cases allow to avoid coding altogether.
@@ -77,6 +78,21 @@ output and view point cloud from 2 image files:
  output and view rectified image pair from 2 image files: 
     stereo-to-points --left left.bmp --right right.bmp --config bumblebee.config --left-path left --right-path right \
     --output-rectified | cv-cat --output=no-header encode=ppm | display
+
+output rectified image pairs as single png files for further external processing:
+ 
+ using the following config file bumblebee.config:
+ left=
+ {
+     image-size="1280,960"
+     map=/usr/local/etc/shrimp.bumblebee-left.bin
+ }
+ right=
+ {
+     image-size="1280,960"
+     map=/usr/local/etc/shrimp.bumblebee-right.bin
+ }
+ cat 20130319T052306.593000.bin | cv-cat "split;bayer=4" | stereo-to-points --config bumblebee.config --left-path left --right-path right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "file=png;null"
 
 split the stereo processing pipeline into two parts:
 
