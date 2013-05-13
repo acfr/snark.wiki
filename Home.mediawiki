@@ -46,9 +46,9 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[sensors|velodyne-thin]]''': thin down and compress velodyne data on the fly
 
 == downloads ==
-=== release 1.0 ===
+=== release 1.0.3 ===
 If building from source:
- git clone https://github.com/acfr/snark.git -b v1.0
+ git clone https://github.com/acfr/snark.git -b 1.0.3
 
 ==== Linux ====
 Currently, you need to build release from source (see below)
