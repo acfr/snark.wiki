@@ -102,3 +102,5 @@ detect change (additions and subtractions) between two point clouds, using ray t
 load a point cloud in polar from file; for each point on stdin, output whether it is blocked in the ray or not by points of the point cloud, e.g.
 
  cat points.csv | points-detect-change reference_points.csv > points.marked-as-blocked.csv
+
+See also: [http://www.acfr.usyd.edu.au/papers/icra13-underwood-changedetection.shtml]
