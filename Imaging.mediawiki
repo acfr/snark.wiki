@@ -97,7 +97,7 @@ output rectified image pairs as single png files for further external processing
 Note the following also provides the individual (left/right) rectified images separately:
 
  cat 20130319T052306.593000.bin | cv-cat "split;bayer=4;crop-tile=0,0,1,3;undistort=/usr/local/etc/shrimp.bumblebee-right.bin;view;file= right-undistort.png;null"
- cat 20130319T052306.593000.bin | cv-cat "split;bayer=4;crop-tile=0,1,1,3;undistort=/usr/local/etc/shrimp.bumblebee-left.bin;view;file=left-undistort.png;null"
+ cat 20130319T052306.593000.bin | cv-cat "split;bayer=4;crop-tile=0,2,1,3;undistort=/usr/local/etc/shrimp.bumblebee-left.bin;view;file=left-undistort.png;null"
 
 
 split the stereo processing pipeline into two parts:
