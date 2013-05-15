@@ -51,6 +51,9 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 If building from source:
  git clone https://github.com/acfr/snark.git -b 1.0.3
 
+The latest version usually is stable enough and has more new features and bug fixes. Get it as:
+ git clone https://github.com/acfr/snark.git
+
 ==== Linux ====
 Currently, you need to build release from source (see below)
 
