@@ -60,3 +60,25 @@ view both vehicle cad model from file vehicle.obj moving along the trajectory an
 
 == label-points ==
 <font color=red>todo</font>
+
+Suppose we have a csv file (xyz.csv) containing x,y,z point cloud data and we want to graphically label the points.
+
+first add an id (label) column (initialised as 0 in this instance) :
+ csv-paste "xyz.csv" "value=0" > xyz-labelled.csv
+
+view under label-points
+ label-points "xyz-labelled.csv;fields=x,y,z,id"
+
+select out an ID range
+ cat xyz-labelled.csv | csv-select --fields=x,y,z,id "id;from=1;to=10"
+
+If we were instead working with a binary file containing x,y,z points, we can stream it through to csv-paste
+
+first add an id (label) column (initialised as 0 in this instance) :
+ cat xyz.bin | csv-paste "-;binary=3d" "value=0;binary=ui" > xyz-labelled.bin
+
+view under label-points
+ label-points "xyz-labelled.bin;binary=3d,ui;fields=x,y,z,id"
+
+select out ID's
+ cat xyz-labelled.bin | csv-select --binary=3d,ui --fields=x,y,z,id "id;equals=1" > xyz-selected-label.bin
