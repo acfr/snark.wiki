@@ -59,7 +59,7 @@ view both vehicle cad model from file vehicle.obj moving along the trajectory an
  cat trajectory.csv | csv-play | view-points --fields=,x,y,z,roll,pitch,yaw "-;shape=vehicle.obj" trajectory.csv
 
 == label-points ==
-<font color=red>todo</font>
+'''CSV Files'''
 
 Suppose we have a csv file (xyz.csv) containing x,y,z point cloud data and we want to graphically label the points.
 
@@ -71,6 +71,8 @@ view under label-points
 
 select out an ID range
  cat xyz-labelled.csv | csv-select --fields=x,y,z,id "id;from=1;to=10"
+
+'''Binary Files'''
 
 If we were instead working with a binary file containing x,y,z points, we can stream it through to csv-paste
 
