@@ -19,6 +19,8 @@ Given two partitioned point clouds, make their labels consistent, using a simple
 === points-to-voxels ===
 Take a stream of points, output voxel indices, centroids, and point count for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin.
 
+Voxelisation refers to the following process: divide a three dimensional space up into rectangular prisms of a chosen fixed size (e.g it could just be cubes with the same resolution in x,y and z, or each dimension can have its own resolution, meaning the space is divided into tightly packed, axis aligned rectangular prisms). Now we feed individual 3D points with arbitrary coordinates in and each point falls within one and only one voxel (rectangular prism), but a voxel can have 0,1 or many points. Now for each voxel, we summarise the contents with the three dimensional mean (centre of gravity) of all points that lie within, as distinct from the voxel centre. This has the effect that the summarised voxelised points can still represent complex geometry (up to the Nyquist sampling rate at that sampling resolution), and there is no aliasing (stair step patterns) due to the voxelisation. points-to-voxels outputs the means, whereas points-to-voxle-indices outputs all the original points with integer i,j,k voxel associations, for further processing.
+
 For example, assume, we would like to visualise timestamped raw velodyne data published on a socket. Velodyne data is big and to reduce it, we would like to voxelize it first.
 
 Acquire velodyne data and convert to csv:
