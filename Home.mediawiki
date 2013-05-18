@@ -6,6 +6,11 @@ We slowly release into '''snark''' library parts of the large code base created 
 * like '''[http://github.com/acfr/comma comma]''' used as a name for our other library, '''[http://en.wikipedia.org/wiki/Irony_punctuation snark]''' is a punctuation mark: '''⸮'''
 The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?personid=205 David Johnson.]
 
+== tutorials ==
+If you already have installed snark (see below), here are some tutorials to demonstrate the usage its tools on real-life datasets.
+[[get started with point clouds]]: manipulations and visualization
+[[get started with data streams]]
+
 == library overview ==
 See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''actuators''': actuator adaptors
