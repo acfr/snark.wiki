@@ -28,7 +28,16 @@ or better
 colour only non-ground (fields=x,y,z is default)
  view-points rose.st.ground.csv "rose.st.nonground.csv;fields=x,y,z,r,g,b"
 
+Notice that the csv file does not contain field names or any header or meta-information. '''It is the user who renders meaning to the data'''.
+
+'''comma''' and '''snark''' utilities obviously will work even if you chop part of the file or process a stream of data, which by definition cannot have a header.
+
+And you can reinterpret the meaning of the fields the way you like. For example, try to swap red and green colour channels on ground data:
+ view-points "rose.st.ground.csv;fields=x,y,z,g,r,b" "rose.st.nonground.csv;fields=x,y,z,r,g,b"
+
+
 ''to be continued...''
+
 
 == binary format ==
 As you can see, loading such large files takes time, mostly because handling ASCII data is slow. Let us convert them into a simple binary format and see how it affects the performance.
