@@ -8,7 +8,7 @@ The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?perso
 
 == tutorials ==
 If you already have installed snark (see below), here are some tutorials to demonstrate the usage its tools on real-life datasets.
-*[[get started with point clouds]]: manipulations and visualization
+*'''[[get started with point clouds]]''': manipulations and visualization
 *[[get started with data streams]]
 
 == library overview ==
