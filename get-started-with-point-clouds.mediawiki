@@ -1,0 +1,68 @@
+Once you have '''snark''' installed, download datasets below (or use your own) and try the commands and pipelines of this tutorial.
+
+The examples are for Linux. On Windows, it all should work in cygwin and many things in the command prompt.
+
+== datasets ==
+Below is a single Riegl lidar scan of the courtyard in front of [http://www.acfr.usyd.edu.au Australian Centre for Field Robotics] ([http://www.acfr.usyd.edu.au ACFR]). The ground and non-ground were algorithmically extracted and put in separate files:
+*[http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz]:
+*[http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.ground.csv.gz]
+
+Uncompress the files and take a look inside:
+ gunzip rose.st.nonground.csv.gz
+ head rose.st.nonground.csv
+
+The files contain rgb-coloured cartesian points in csv format: x,y,z,r,g,b.
+
+== visualisation ==
+view uncoloured points
+ cat rose.st.nonground.csv | view-points
+ cat rose.st.nonground.csv | view-points --colour=blue
+view coloured points
+ cat rose.st.nonground.csv | view-points --fields=x,y,z,r,g,b
+by the way, view without unpacking
+ zcat rose.st.nonground.csv.gz | view-points --fields=x,y,z,r,g,b
+view both ground and non-ground
+ cat rose.st.ground.csv rose.st.nonground.csv | view-points --fields=x,y,z,r,g,b
+or better
+ view-points --fields=x,y,z,r,g,b rose.st.ground.csv rose.st.nonground.csv
+colour only non-ground (fields=x,y,z is default)
+ view-points rose.st.ground.csv "rose.st.nonground.csv;fields=x,y,z,r,g,b"
+
+''to be continued...''
+
+== binary format ==
+As you can see, loading such large files takes time, mostly because handling ASCII data is slow. Let us convert them into a simple binary format and see how it affects the performance.
+
+You are unlikely to worry about the binary representation of your data, but here it is:
+
+The binary format '''comma''' and '''snark''' is the csv counterpart. It is simple and homogeneous, having several types, which have endianness of your system (i.e. mostly they are little-endian):
+* byte, char
+* signed and unsigned 2-, 4-, and 8-byte integer
+* 4-byte float, 8-byte double
+* 8-byte time in microseconds since Linux epoch (midnight of 1 January 1970)
+* fixed string
+
+Since ASCII is human-readable and simple, I find it useful to start working with ASCII csv data first: get my pipelines working, debug problems, etc. Once everything works, I convert the whole pipeline to binary for performance (especially for heavy data streams, e.g. from lidars like Riegl or Velodyne).
+
+convert a csv file into binary as 3 doubles followed by 3 unsigned bytes for colour
+ cat rose.st.nonground.csv | csv-to-bin 3d,3ub > rose.st.nonground.bin
+ cat rose.st.ground.csv | csv-to-bin 3d,3ub > rose.st.ground.bin
+
+convert back to csv
+ cat rose.st.ground.bin | csv-from-bin 3d,3ub > rose.st.ground.csv
+
+or just take a look what is inside
+ cat rose.st.ground.bin | csv-from-bin 3d,3ub | head
+ cat rose.st.ground.bin | csv-from-bin 3d,3ub | less
+
+view binary files
+ view-points --fields=x,y,z,r,g,b --binary=3d,3ub rose.st.ground.bin rose.st.nonground.bin
+
+view a binary and a csv file
+ view-points --fields=x,y,z,r,g,b rose.st.ground.csv "rose.st.nonground.bin;binary=3d,3ub"
+
+convert to binary and view on the fly
+ cat rose.st.nonground.csv | csv-to-bin 3d,3ub | view-points --fields=x,y,z,r,g,b --binary=3d,3ub
+
+
+''to be continued...''
