@@ -4,7 +4,7 @@ We slowly release into '''snark''' library parts of the large code base created 
 === why snark⸮ ===
 * '''[http://en.wikipedia.org/wiki/The_Hunting_of_the_Snark snark]''' is an unseen creature that can move on the land and in the water - that's what we work on in [http://www.acfr.usyd.edu.au ACFR], too
 * like '''[http://github.com/acfr/comma comma]''' used as a name for our other library, '''[http://en.wikipedia.org/wiki/Irony_punctuation snark]''' is a punctuation mark: '''⸮'''
-The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?personid=205 David Johnson.]
+The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?personid=205 David Johnson].
 
 == tutorials ==
 If you already have installed snark (see below), here are some tutorials to demonstrate the usage its tools on real-life datasets.
