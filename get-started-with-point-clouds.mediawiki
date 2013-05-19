@@ -25,6 +25,10 @@ view both ground and non-ground
  cat rose.st.ground.csv rose.st.nonground.csv | view-points --fields=x,y,z,r,g,b
 or better
  view-points --fields=x,y,z,r,g,b rose.st.ground.csv rose.st.nonground.csv
+view both files with one fed on stdin
+ cat rose.st.ground.csv | view-points --fields=x,y,z,r,g,b rose.st.nonground.csv
+specify properties for stdin data ("-" conventionally stands for stdin)
+ cat rose.st.ground.csv | view-points "-;colour=magenta" "rose.st.nonground.csv;fields=x,y,z,r,g,b"
 colour only non-ground (fields=x,y,z is default)
  view-points rose.st.ground.csv "rose.st.nonground.csv;fields=x,y,z,r,g,b"
 
@@ -35,6 +39,8 @@ Notice that the csv file does not contain field names or any header or meta-info
 And you can reinterpret the meaning of the fields the way you like. For example, try to swap red and green colour channels on ground data:
  view-points "rose.st.ground.csv;fields=x,y,z,g,r,b" "rose.st.nonground.csv;fields=x,y,z,r,g,b"
 
+or swap y and z in one of the files:
+ view-points "rose.st.ground.csv;fields=x,z,y,r,g,b" "rose.st.nonground.csv;fields=x,y,z,r,g,b"
 
 ''to be continued...''
 
