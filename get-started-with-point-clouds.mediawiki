@@ -50,7 +50,7 @@ As you can see, loading such large files takes time, mostly because handling ASC
 
 You are unlikely to worry about the binary representation of your data, but here it is:
 
-The binary format '''comma''' and '''snark''' is the csv counterpart. It is simple and homogeneous, having several types, which have endianness of your system (i.e. mostly they are little-endian):
+The binary format in '''comma''' and '''snark''' is the csv counterpart. It is simple and homogeneous, having several types, which have endianness of your system (i.e. mostly they are little-endian):
 * byte, char
 * signed and unsigned 2-, 4-, and 8-byte integer
 * 4-byte float, 8-byte double
