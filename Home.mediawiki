@@ -9,8 +9,8 @@ The name was suggested by [http://db.acfr.usyd.edu.au/content.php/232.html?perso
 == tutorials ==
 If you already have installed snark (see below), here are some tutorials to demonstrate the usage its tools on real-life datasets.
 *'''[[get started with point clouds]]'''
-** [[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation visualisation]]
-** [[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-binary_format binary format]]
+** [https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation visualisation]
+** [https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-binary_format binary format]
 *'''[[get started with data streams]]'''
 *'''[[get started with image data]]'''
 
