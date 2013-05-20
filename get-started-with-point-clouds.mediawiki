@@ -1,8 +1,8 @@
+== datasets ==
 Once you have '''snark''' installed, download datasets below (or use your own) and try the commands and pipelines of this tutorial.
 
 The examples are for Linux. On Windows, it all should work in cygwin and many things in the command prompt.
 
-== datasets ==
 Below is a single Riegl lidar scan of the courtyard in front of [http://www.acfr.usyd.edu.au Australian Centre for Field Robotics] ([http://www.acfr.usyd.edu.au ACFR]). The ground and non-ground were algorithmically extracted and put in separate files:
 *[http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz]:
 *[http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.ground.csv.gz]
