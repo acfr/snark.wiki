@@ -25,7 +25,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 ** '''gige''': prosilica gige camera adaptor and streaming application; requires proprietary prosilica '''libAVI''', '''opencv''', '''tbb'''
 ** '''sick''': ldmrs sick lidar adaptors and streaming application; requires '''eigen3'''
 ** '''velodyne''': velodyne lidar adaptors and streaming application; requires '''eigen3''', '''pcap'''
-* '''tbb''': wrappers for intel tbb
+* '''tbb''': wrappers for intel '''tbb'''
 * '''timing''': time utilities
 * '''visiting''': visiting traits (for more info on visiting see [https://github.com/acfr/comma/wiki/visiting])
 
