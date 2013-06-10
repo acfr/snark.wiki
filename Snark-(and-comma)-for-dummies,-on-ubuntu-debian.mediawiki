@@ -1,0 +1,34 @@
+This guide has been tested on Ubuntu 13.04.
+
+* apt-get install build-essential perl python python-dev git libopencv-dev libopencv-highgui-dev libtbb-dev libz2-dev cmake-curses-gui cmake libqt4-dev libzmq-dev libpcap-dev
+* Install Eigen (latest is fine)
+** Download, extract to ~/src/eigen
+** mkdir -p ~/build/eigen
+** cd ~/build/eigen
+** ccmake ~/src/eigen
+** cmake . && make -j 4 && sudo make install
+** Install Boost 1.52 (1.53 does not work)
+** Download, extract, ./bootstrap.sh
+** ./b2
+** sudo ./b2 install
+* Install QT3D
+(See also http://doc-snapshot.qt-project.org/qt3d-1.0/qt3d-building.html)
+
+Despite the instructions on the above page, building Qt3D against the libqt4-dev package seems to work fine.
+** git clone git://gitorious.org/qt/qt3d.git qt3d
+** cd qt3d
+** git checkout --track -b qt4 origin/qt4
+** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
+** sudo make -j 4
+* (Test) ~/build/qt3d/bin/teapot
+* Install Comma
+** cd ~/src/
+** git clone https://github.com/acfr/comma.git
+** ccmake ~/src/comma
+** cmake . && make -j 4 && sudo make install
+** Install Snark
+** cd ~/src/
+** git clone https://github.com/acfr/snark.git
+** ccmake ~/src/snark
+** cmake . && make -j 4 && sudo make install
+** (test) Use view-points to visualise one of the Rose St datasets:  cat rose.st.nonground.xyzrgb.csv | view-points –fields=x,y,z,r,g,b
