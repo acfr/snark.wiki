@@ -16,6 +16,8 @@ For simplicity's sake, all the examples use csv. In real applications, you would
 
 === view-points ===
 
+Here is a '''[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation view-points tutorial]''' with downloadable datasets.
+
 view points from a file:
  cat xyz.csv | view-points
  view-points xyz.csv
