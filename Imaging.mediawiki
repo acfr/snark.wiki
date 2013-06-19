@@ -37,11 +37,15 @@ Apply your own filter (say, called detect-edges) and view result on the fly:
  gige-cat | cv-cat bayer=1 | detect-edges | cv-cat "resize=512,360;view" > /dev/null
 View a 2d byte array 200x300 as a grey-scale image (type=ub: a shorthand for opencv 8-bit grey type):
  cat array.bin | cv-cat --input="no-header;rows=300;cols=200;type=ub" view > /dev/null
-Encode the output from a gige camera as a .mkv video, using a standard linux utility 'avconv'
+Encode the output from a logged file (gige.bin as above) to a compressed .mp4 video, using a standard linux utility 'avconv'. Convert raw data to colour (bayer), and add a timestamp.
+ cat gige.bin | cv-cat "bayer=1;timestamp;encode=jpg" --output=no-header | avconv -y -f image2pipe -r 25 -c:v mjpeg -i pipe: -c:v libx264 -threads 0 -b 2000k -r 25 -pre slow -crf 22 gige.mp4
+Encode the output from a gige camera as a .mkv video, using a standard linux utility 'avconv' <font color=red>'''*'''</font>
  gige-cat | cv-cat "encode=ppm" --output=no-header | avconv -y -f image2pipe -vcodec ppm -r 25 -i pipe: -vcodec libx264  -threads 0 -b 2000k -r 25 video.mkv
-Encode the output from a logged file (gige.bin as above) a compressed .mp4 video, using a standard linux utility 'avconv'. Convert raw data to colour (bayer), resize, and add a timestamp.
+Encode the output from a logged file (gige.bin as above) a compressed .mp4 video, using a standard linux utility 'avconv'. Convert raw data to colour (bayer), resize, and add a timestamp. <font color=red>'''*'''</font>
  cat gige.bin | cv-cat "bayer=1;resize=640,480;timestamp;encode=ppm" --output=no-header | avconv -y -f image2pipe -vcodec ppm -r 25 -i pipe: -vcodec libx264  -threads 0 -b 2000k -r 25 -pre slow -crf 22 gige.mp4
 <font color=red>todo</font>: more examples
+
+<font color=red>'''*'''</font> An issue may be encountered when converting a large number of PPM images to video. The alternative is to try other encoding formats such as jpeg, png, etc.. See command above which encodes frames to jpg then to video.
 
 === image-accumulate ===
 Turn matrix style data into rectangular cv style images and view them
