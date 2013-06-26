@@ -16,6 +16,10 @@ Given two partitioned point clouds, make their labels consistent, using a simple
 
 == utilities ==
 
+=== points-slice ===
+
+Take a stream of points, output them with appended distance to a given plane defined by 3 points or a point and normal.
+
 === points-to-voxels ===
 Take a stream of points, output voxel indices, centroids, and point count for a voxel grid with the given origin and resolution. Indices are integers i, j, k relative to the voxel map origin.
 
