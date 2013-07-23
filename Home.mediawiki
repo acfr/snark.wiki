@@ -101,7 +101,7 @@ Something like:
  make
  sudo make install
 
-==== more details on installation ====
+==== more details on building from source ====
 [[snark (and comma) for dummies, on Ubuntu/Debian]]
 === Windows ===
 Use git, cmake [http://www.cmake.org/] and Visual Studio (VS9 and later should work). 
