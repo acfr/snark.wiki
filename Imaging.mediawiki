@@ -12,9 +12,11 @@
 * '''region_properties''': ...
 
 == utilities ==
-* '''cv-cat''': transform, filter, and view cv::Mat-style images on the fly
+* '''cv-cat''': aquire from camera, transform, filter, and view cv::Mat-style images on the fly
 * '''image-accumulate''': accumulate cv::Mat-style images from the streams of numbers
 * '''stereo-to-points''': use opencv to produce rectified images, disparity images or point clouds
+* '''gige-cat''': obtain images directly from a gigabit ethernet camera
+* '''fire-cat''': obtain images directly from a firewire camera
 
 === cv-cat ===
 '''cv-cat''' takes images on stdin, applys filters, and results to stdout. Of course, this all easily could be done by hand, using opencv in python, but cv-cat in many cases allow to avoid coding altogether.
