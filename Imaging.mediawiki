@@ -86,8 +86,9 @@ output and view point cloud from 2 image files:
     --output-rectified | cv-cat --output=no-header encode=ppm | display
 
 output rectified image pairs as single png files for further external processing:
- 
- using the following config file bumblebee.config:
+ cat 20130319T052306.593000.bin | cv-cat "split;bayer=4" | stereo-to-points --config bumblebee.config --left-path left --right-path right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "file=png;null" 
+
+where bumblebee.config contains:
  left=
  {
      image-size="1280,960"
@@ -98,7 +99,6 @@ output rectified image pairs as single png files for further external processing
      image-size="1280,960"
      map=/usr/local/etc/shrimp.bumblebee-right.bin
  }
- cat 20130319T052306.593000.bin | cv-cat "split;bayer=4" | stereo-to-points --config bumblebee.config --left-path left --right-path right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "file=png;null"
 
 Note the following also provides the individual (left/right) rectified images separately:
 
