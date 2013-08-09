@@ -89,15 +89,21 @@ output rectified image pairs as single png files for further external processing
  cat 20130319T052306.593000.bin | cv-cat "split;bayer=4" | stereo-to-points --config bumblebee.config --left-path left --right-path right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "file=png;null" 
 
 where bumblebee.config contains:
+
  left=
  {
-     image-size="1280,960"
-     map=/usr/local/etc/shrimp.bumblebee-left.bin
+    focal-length="1604.556763,1604.556763"
+    centre="645.448181,469.367188"
+    image-size="1280,960"
+    map=/usr/local/etc/shrimp.bumblebee-left.bin
  }
  right=
  {
-     image-size="1280,960"
-     map=/usr/local/etc/shrimp.bumblebee-right.bin
+    focal-length="1604.556763,1604.556763"
+    centre="645.448181,469.367188"
+    translation="-0.239928,0,0"
+    image-size="1280,960"
+    map=/usr/local/etc/shrimp.bumblebee-right.bin
  }
 
 Note the following also provides the individual (left/right) rectified images separately:
