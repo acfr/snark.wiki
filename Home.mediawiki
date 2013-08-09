@@ -102,7 +102,7 @@ Something like:
  make
  sudo make install
 
-==== more details on building from source ====
+==== more details ====
 [[snark (and comma) for dummies, on Ubuntu/Debian]]
 
 Instructions for building with [[Gige]]
@@ -124,6 +124,15 @@ In Visual Studio, build the "BUILD_ALL" project.
 If successful (no errors), build the "INSTALL" project and the binaries will be placed in the install path chosen in cmake (by default, it installs to 'program files').
 
 Add the bin path (e.g. ...program files\snark\bin) to your system path. To test the installation, refer to the windows downloads section above.
+
+==== more details ====
+===== building with opencv =====
+#download the pre-built windows package: [http://opencv.org/downloads.html]
+#run the installer to extract to somewhere/opencv
+#in cmake for snark, delete any previous references to opencv, hit configure
+#set OpenCV_DIR = somewhere/opencv/build
+#hit configure and everything should be set automatically
+
 
 == authors ==
 [http://db.acfr.usyd.edu.au/content.php/232.html?personid=325 Vsevolod Vlaskine]
