@@ -126,12 +126,9 @@ If successful (no errors), build the "INSTALL" project and the binaries will be 
 Add the bin path (e.g. ...program files\snark\bin) to your system path. To test the installation, refer to the windows downloads section above.
 
 ==== more details ====
-===== building with opencv =====
-#download the pre-built windows package: [http://opencv.org/downloads.html]
-#run the installer to extract to somewhere/opencv
-#in cmake for snark, delete any previous references to opencv, hit configure
-#set OpenCV_DIR = somewhere/opencv/build
-#hit configure and everything should be set automatically
+Instructions for building with [[OpenCV]]
+
+Instructions for building with [[Gige]]
 
 
 == authors ==
