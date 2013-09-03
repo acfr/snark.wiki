@@ -11,6 +11,7 @@ This guide has been tested on Ubuntu 13.04.
 ** cmake . && make -j 4 && sudo make install
 
 * Install Boost 1.52 (1.53 does not work)
+** (Instead of the following commands, can also just say: sudo apt-get install libboost1.52-all-dev)
 ** Download, extract, ./bootstrap.sh
 ** ./b2
 ** sudo ./b2 install
