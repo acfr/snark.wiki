@@ -24,7 +24,7 @@ This guide has been tested on Ubuntu 13.04.
 ** git checkout --track -b qt4 origin/qt4
 ** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
 ** sudo make -j 4
-** (Test) ~/build/qt3d/bin/teapot
+** test if it works: ~/build/qt3d/bin/teapot
 
 * Install Comma
 ** cd ~/src/
