@@ -37,4 +37,6 @@ This guide has been tested on Ubuntu 13.04.
 ** git clone https://github.com/acfr/snark.git
 ** ccmake ~/src/snark
 ** cmake . && make -j 4 && sudo make install
-** (test) Use view-points to visualise one of the Rose St datasets:  cat rose.st.nonground.xyzrgb.csv | view-points –fields=x,y,z,r,g,b
+** test
+*** download a test dataset [http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz]
+*** use view-points to visualise one of the Rose St datasets:  cat rose.st.nonground.xyzrgb.csv | view-points –fields=x,y,z,r,g,b
