@@ -3,19 +3,22 @@ This guide has been tested on Ubuntu 13.04.
 * apt-get install build-essential perl python python-dev git libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev cmake-curses-gui cmake libqt4-dev libzmq-dev libpcap-dev
 
 * Install Eigen (latest is fine; instead of the following commands, can also just say: sudo apt-get install libeigen3-dev)
-** Download, extract to ~/src/eigen
+** download
+** extract to ~/src/eigen
 ** mkdir -p ~/build/eigen
 ** cd ~/build/eigen
 ** ccmake ~/src/eigen
 ** cmake . && make -j 4 && sudo make install
 
 * Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev)
-** Download, extract, ./bootstrap.sh
+** download
+** extract
+** ./bootstrap.sh
 ** ./b2
 ** sudo ./b2 install
 
 * Install QT3D
-(See also http://doc-snapshot.qt-project.org/qt3d-1.0/qt3d-building.html)
+(See also http://doc-snapshot.qt-project.org/qt3d-1.0/qt3d-building.html; unfortunately the page may be unsupported or down; therefore first try the installation instructions below)
 
 Despite the instructions on the above page, building Qt3D against the libqt4-dev package seems to work fine.
 ** git clone git://gitorious.org/qt/qt3d.git qt3d
