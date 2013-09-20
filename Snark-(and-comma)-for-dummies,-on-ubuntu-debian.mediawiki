@@ -2,16 +2,14 @@ This guide has been tested on Ubuntu 13.04.
 
 * apt-get install build-essential perl python python-dev git libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev cmake-curses-gui cmake libqt4-dev libzmq-dev libpcap-dev
 
-* Install Eigen (latest is fine)
-** (Instead of the following commands, can also just say: sudo apt-get install libeigen3-dev)
+* Install Eigen (latest is fine; instead of the following commands, can also just say: sudo apt-get install libeigen3-dev)
 ** Download, extract to ~/src/eigen
 ** mkdir -p ~/build/eigen
 ** cd ~/build/eigen
 ** ccmake ~/src/eigen
 ** cmake . && make -j 4 && sudo make install
 
-* Install Boost 1.53
-** (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev)
+* Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev)
 ** Download, extract, ./bootstrap.sh
 ** ./b2
 ** sudo ./b2 install
