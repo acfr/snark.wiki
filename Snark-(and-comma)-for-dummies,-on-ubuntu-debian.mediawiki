@@ -24,6 +24,7 @@ This guide has been tested on Ubuntu 13.04.
 ** cd qt3d
 ** git checkout --track -b qt4 origin/qt4
 ** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
+** sudo mkdir /usr/include/qt4/Qt3D
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 
