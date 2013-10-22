@@ -51,18 +51,18 @@ TODO: how to include a screenshot?
 
 Let's georeference some laser data to make a more compelling backdrop.
 
-1) check the laser data format and test it works using head:
+1. check the laser data format and test it works using head:
  cat config/shrimp.config | name-value-get sick-v
  cat sick-v.bin | csv-from-bin t,2d,uw,ui | head -n3
-2) convert to cartesian using points-to-cartesian, and georeference using points-frame:
+2. convert to cartesian using points-to-cartesian, and georeference using points-frame:
  cat sick-v.bin | points-to-cartesian --binary=t,3d,uw,ui --fields=,r,b,e | points-frame --discard --binary=t,3d,uw,ui --fields=t,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + novatel.bin" > sick-v-geo.bin
 Note: points-frame is a powerful tool. Above, it transforms from sensor-to-body frame, then the body-to-world frame transform is done using the time-aligned trajectory. This can be used for arbitrary chains of static and dynamic transforms, just keep adding using '+' (e.g. imagine a laser on a robotic arm on a moving platform...)
 
 Now render the scene using the new backdrop, coloured by extents.
 
-1) calculate mean and standard deviation of georeferenced z height:
+1. calculate mean and standard deviation of georeferenced z height:
  cat sick-v-geo.bin | csv-calc mean,stddev --binary=t,3d,uw,ui --fields=,,,z, | csv-from-bin 2d
-2) render everything so far (using the line above to help set the colour scale):
+2. render everything so far (using the line above to help set the colour scale):
  cat novatel.bin | csv-play --binary=t,6d | view-points "-;fields=,x,y,z,roll,pitch,yaw;shape=config/shrimp.obj;flip;binary=t,6d;fields=,x,y,z" "novatel.bin;colour=red;binary=t,6d;fields=,x,y,z" "sick-v-geo.bin;binary=t,3d,uw,ui;fields=,x,y,z;colour=-644:-643"
 
 TODO: screenshot
@@ -77,15 +77,11 @@ TODO: screen shot
 
 The block above looks complicated, so let's break it down:
 
-1) we create a fifo, which is a file buffer and a convenient way to handle multiple streams (as there is only one stdin).
-
-2) we read the raw laser data, play it, convert to cartesian in sensor frame, convert to body then to the world frame, all as before (with the addition of 'play').
-
-3) we append 0,0,0 to the stream and georeference that (which means we are georeferencing the sensor origin) - together, the georeferenced origin and georeferenced end-points describe the laser beams.
-
-4) we output that into the FIFO, all as a background task.
-
-5) we visualise everything as we did before, with the addition of the FIFO, using shape=line.
+#we create a fifo, which is a file buffer and a convenient way to handle multiple streams (as there is only one stdin).
+#we read the raw laser data, play it, convert to cartesian in sensor frame, convert to body then to the world frame, all as before (with the addition of 'play').
+#we append 0,0,0 to the stream and georeference that (which means we are georeferencing the sensor origin) - together, the georeferenced origin and georeferenced end-points describe the laser beams.
+#we output that into the FIFO, all as a background task.
+#we visualise everything as we did before, with the addition of the FIFO, using shape=line.
 
 Note: the same setup works for live streaming live data too, where we typically have network sockets serving data (e.g. using socat/netcat) instead of cat from FIFO.
 
