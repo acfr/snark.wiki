@@ -13,10 +13,10 @@ TODO link to data.
 With the multi-sensor dataset, we have included a config file to describe it.
 
 take a look at the config file
- cat config/data.config
+ cat config/shrimp.config
 
 get a particular entry
- cat config/data.config | name-value-get sick-h/offset
+ cat config/shrimp.config | name-value-get sick-h/offset
 
 == playback ==
 As we will focus on streams, it makes sense to start by emulate real-time streaming data. We achieve using the timestamps in log files to meter out the data at the original rate.
@@ -25,15 +25,20 @@ view the whole vehicle trajectory
  view-points "novatel.bin;binary=t,6d;fields=,x,y,z"
 
 or using the command line input (and using the config file)
- cat novatel.bin | view-points --binary=$(cat config/data.config | name-value-get novatel/binary) --fields=$(cat config/data.config | name-value-get novatel/fields)
+ cat novatel.bin | view-points --binary=$(cat config/shrimp.config | name-value-get novatel/binary) --fields=$(cat config/shrimp.config | name-value-get novatel/fields)
 
-using the config file is cumbersome to type, but good for scripts
+using the config file can be cumbersome to type, but good for scripts
 
 don't forget this alternate syntax, referring to stdin as the file "-"
  cat novatel.bin | view-points "-;binary=t,6d;fields=,x,y,z"
 
 now let's play the position back in real time
  cat novatel.bin | csv-play --binary=t,6d | view-points "-;colour=yellow;point-size=5" "novatel.bin;colour=red" --binary=t,6d --fields=,x,y,z
+
+to make it more interesting, let's use the pseudo real-time position to render a CAD model of the vehicle
+ cat novatel.bin | csv-play --binary=t,6d | view-points "-;fields=,x,y,z,roll,pitch,yaw;shape=config/shrimp.obj;flip" "novatel.bin;colour=red" --binary=t,6d --fields=,x,y,z
+
+
 
 todo do something
  cat blah
