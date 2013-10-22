@@ -1,8 +1,10 @@
 This page is under construction!!
 
-This tutorial continues from the original TODO link [get started with point clouds]. Now we focus on data streams, which is where comma and snark really start to shine.
+This tutorial continues from the original TODO link "get started with point clouds". Now we focus on data streams, which is where comma and snark really start to shine.
 
-For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the dataset below. (TODO). It is advisable to first take a look at the TODO link [get started with point clouds] tutorial, but it's not strictly necessary. The main difference is that this tutorial will perform all actions on binary data (it's faster, more efficient), but all the pipelines work in ascii too.
+For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the dataset below. (TODO - make available). It is advisable to first take a look at the TODO link "get started with point clouds" tutorial, but it's not strictly necessary. The main difference is that this tutorial will perform all actions on binary data (it's faster, more efficient), but all the pipelines work in ascii too.
+
+This tutorial will cover playback of data, introduce aspects of stream manipulation, point georeferencing 
 
 The examples are for Linux. On Windows, it has largely been tested in cygwin and many things work in the native command prompt too.
 
@@ -39,6 +41,8 @@ to make it more interesting, let's use the pseudo real-time position to render a
  cat novatel.bin | csv-play --binary=t,6d | view-points "-;fields=,x,y,z,roll,pitch,yaw;shape=config/shrimp.obj;flip" "novatel.bin;colour=red" --binary=t,6d --fields=,x,y,z
 
 TODO: how to include a screenshot?
+
+== live georeferencing ==
 
 Let's georeference some laser data to make a compelling backdrop
 
@@ -79,7 +83,19 @@ The block above appears to be complicated, so let's break it down.
 5) we visualise everything as we did before, with the addition of the fifo, using shape=line.
 
 Note: the same setup works for live streaming live data too, where we might have network sockets serving data (e.g. using socat/netcat) instead of a fifo.
-Note: here we rely on the two separate csv-play apps running in sync, which is ok for a quick visualisation. For proper sync, csv-play has a multi-i/o functionality where multiple streams can be read in, and metered out in sync. See csv-play -h for details.
 
-todo do something
- cat blah
+In the example above we rely on the two separate csv-play apps running in sync, which is ok for a quick visualisation. To synchronise explicitly, csv-play has a multi-i/o functionality where multiple streams can be read in, and metered out in sync. See csv-play -h for details. Here's what it looks like for our example:
+ rm tmp/*
+ mkfifo tmp/novatel.play tmp/sick-v.play tmp/sick-v.out
+ csv-play "novatel.bin;tmp/novatel.play;binary=t,6d;fields=t," "sick-v.bin;tmp/sick-v.play;binary=t,3d,uw,ui;fields=t," &
+ cat tmp/sick-v.play | points-to-cartesian --binary=t,3d,uw,ui --fields=,r,b,e | points-frame --discard --binary=t,3d,uw,ui --fields=t,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + tmp/novatel.play" | csv-paste "-;binary=t,3d,uw,ui" "value=0,0,0;binary=3d" | points-frame --discard --binary=t,3d,uw,ui,3d --fields=t,,,,,,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + tmp/novatel.play" > tmp/sick-v.out &
+ view-points "tmp/novatel.play;fields=,x,y,z,roll,pitch,yaw;shape=config/shrimp.obj;flip;binary=t,6d;fields=,x,y,z" "novatel.bin;colour=red;binary=t,6d;fields=,x,y,z" "sick-v-geo.bin;binary=t,3d,uw,ui;fields=,x,y,z;colour=-644:-643" "tmp/sick-v.out;binary=t,3d,uw,ui,3d;fields=,second,,block,first;shape=line;colour=blue"
+Note a subtle difference I added to the lines above: points-frame is now using tmp/novatel.play instead of novatel.bin, to demonstrate that these pipelines run from live data. The same tool chain that helps us visualise logged data also serves as our real-time GUI.
+
+let's finish by adding the Velodyne 3D laser in stdin (the initial lines above are repeated):
+ rm tmp/*
+ mkfifo tmp/novatel.play tmp/sick-v.play tmp/sick-v.out
+ csv-play "novatel.bin;tmp/novatel.play;binary=t,6d;fields=t," "sick-v.bin;tmp/sick-v.play;binary=t,3d,uw,ui;fields=t," &
+ cat tmp/sick-v.play | points-to-cartesian --binary=t,3d,uw,ui --fields=,r,b,e | points-frame --discard --binary=t,3d,uw,ui --fields=t,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + novatel.bin" | csv-paste "-;binary=t,3d,uw,ui" "value=0,0,0;binary=3d" | points-frame --discard --binary=t,3d,uw,ui,3d --fields=t,,,,,,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + novatel.bin" > tmp/sick-v.out &
+ cat velodyne/*.bin | velodyne-to-csv -q --db=config/db.xml --fields=t,x,y,z,scan --binary | points-frame --discard --binary=t,3d,ui --fields=t,x,y,z --from="0.0215,0.0026,-0.8822,-0.0014,0.0087,3.1143 + novatel.bin" | view-points "tmp/novatel.play;fields=,x,y,z,roll,pitch,yaw;shape=config/shrimp.obj;flip;binary=t,6d;fields=,x,y,z" "novatel.bin;colour=red;binary=t,6d;fields=,x,y,z" "sick-v-geo.bin;binary=t,3d,uw,ui;fields=,x,y,z;colour=-644:-643" "tmp/sick-v.out;binary=t,3d,uw,ui,3d;fields=,second,,block,first;shape=line;colour=blue" "-;binary=t,3d,ui;fields=,x,y,z,block;colour=grey"
+
