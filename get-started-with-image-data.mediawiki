@@ -9,7 +9,7 @@ This tutorial covers:
 *conversion to video files (e.g. avi/mp4, requires avconv - formerly known as ffmpeg)
 *image manipulation (e.g. rotation, resizing, adding printed timestamps, bayer to rgb conversion)
 *selecting temporal windows of data
-*rectification
+*rectification / undistortion
 *stereo processing (output disparity images, output point coloured point clouds)
 
 For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the datasets below. Some of them are large, so I've split them into individual cameras. You may pick and choose.
@@ -148,5 +148,7 @@ Same png files in the same window:
  cat ir.bin | cv-cat | csv-select --binary=$IR_BIN --fields=t, "t;from=20120502T004124;to=20120502T004128" | cv-cat "timestamp;file=ir.png;null"
 ...look at the first and last png, to check they are within these bounds.
 
-== rectification ==
+== rectification / undistortion ==
+We have included undistortion map files as used in opencv:
+ cat ladybug.bin | cv-cat "bayer=1;crop-tile=0,0,1,6;thumb;undistort=config/shrimp.ladybug.camera-0.bin;thumb;transpose;flop;thumb;null"
 
