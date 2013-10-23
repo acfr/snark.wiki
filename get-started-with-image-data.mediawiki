@@ -7,7 +7,7 @@ This tutorial covers:
 *live camera data (visualisation, logging, requires a webcam or similar)
 *conversion to image files
 *conversion to video files (e.g. avi/mp4, requires avconv - formerly known as ffmpeg)
-*basic manipulation (e.g. rotation, resizing, adding printed timestamps, bayer to rgb conversion)
+*image manipulation (e.g. rotation, resizing, adding printed timestamps, bayer to rgb conversion)
 *selecting temporal windows of data
 *rectification
 *stereo processing (output disparity images, output point coloured point clouds)
@@ -76,6 +76,11 @@ First, let's log some data from out camera:
  cv-cat --id=0 "view" | pv > webcam.bin
 Note: on linux, "sudo apt-get install pv", or use cygwin package manager if on windows. This is one of many examples that shows off the benefit of streams and pipes. We can leverage third party tools, or tools from our other libraries, programming languages, scripts, without having to recompile a thing.
 
+Check the file by playing it back:
+ cat webcam.bin | cv-cat "view;null"
+...it will play as fast as possible, try using csv-play to play back the data, as seen in '''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-playback get started with data streams]''':
+ cat webcam.bin | csv-play --binary="t,3ui,57600ub" | cv-cat "view;null"
+
 == converstion to image files ==
 This section and beyond assumes you've downloaded one or more of the image datasets above, or you've followed the previous step to log data from your own webcam.
 
@@ -94,8 +99,45 @@ Create an mp4 (requires avconv, formerly ffmpeg)
  cat ir.bin | cv-cat "timestamp;encode=jpg" --output=no-header | avconv -y -f image2pipe -r 25 -c:v mjpeg -i pipe: -c:v libx264 -threads 0 -b 2000k -r 25 -pre slow -crf 22 ir.mp4
 ... where -r 25 (both instances) refers to the frame rate.
 
+== image manipulation ==
+We've already seen how cv-cat filters work, including flip,flop,resize,timestamp and also thumb,view and null. Here we'll cover a few more that allow us to deal with more complicated cameras, such as PointGrey Bumblebee and Ladybug which encode data from multiple cameras into one stream.
+
+View the raw ladybug stream (6 cameras in one. Press 'esc' to quit):
+ cat ladybug.bin | cv-cat "view;null"
+...that probably occupied more than your whole screen. Let's resize to see what we are dealing with:
+ cat ladybug.bin | cv-cat "resize=0.1;view;null"
+We could follow prior instructions to find the image size, but it's in the config file too. Play the data in pseudo real-time:
+ LB_BIN=$(cat config/shrimp.config | name-value-get ladybug/binary)
+ cat ladybug.bin | csv-play --binary=$LB_BIN | cv-cat "resize=0.1;view;null"
+
+Convert from bayer, shape it correctly, and inspect every step:
+ cat ladybug.bin | csv-play --binary=$LB_BIN | cv-cat  "thumb;bayer=1;thumb;transpose;thumb;flop;thumb;timestamp;thumb;null"
+
+The default thumbs are a bit small for this long thin image. Let's check the final stage with view:
+ cat ladybug.bin | csv-play --binary=$LB_BIN | cv-cat  "bayer=1;transpose;flop;resize=0.2;timestamp;view;null"
+...note: thumb doesn't change the data stream, resize does. The stream above is good to debug, but the output will be reduced in size.
+
+For such large data, a resized output is great for smaller mp4s:
+ cat ladybug.bin | cv-cat "bayer=1;resize=0.17;transpose;flop;timestamp;encode=jpg" --output=no-header | avconv -y -f image2pipe -r 5 -c:v mjpeg -i pipe: -c:v libx264 -threads 0 -b 2000k -r 5 -pre slow -crf 22 ladybug.mp4
+...note: resize=0.2 causes avconv to complain due to an odd image size. 0.17 works better:
+ cat ladybug.bin | cv-cat "bayer=1;resize=0.2;transpose;flop" --output="header-only;fields=rows,cols" | csv-from-bin 2ui | head -n1
+ 323,1478
+ csv-from-bin: interrupted by signal
+ cat ladybug.bin | cv-cat "bayer=1;resize=0.17;transpose;flop" --output="header-only;fields=rows,cols" | csv-from-bin 2ui | head -n1
+ 274,1256
+ csv-from-bin: interrupted by signal
+
+I prefer to guarantee the aspect ratio is preseved as above, but we could be explicit about the resolution:
+ cat ladybug.bin | cv-cat "bayer=1;resize=274,1256;transpose;flop;timestamp;encode=jpg" --output=no-header | avconv -y -f image2pipe -r 5 -c:v mjpeg -i pipe: -c:v libx264 -threads 0 -b 2000k -r 5 -pre slow -crf 22 ladybug.mp4
+
+I frequently follow steps similar to those above to 'work out' a new camera stream if I'm not familiar with it.
+
+Pull out one single camera (0 facing the front) from the six and save png files:
+ pv ladybug.bin | cv-cat "bayer=1;crop-tile=0,0,1,6;transpose;flop;timestamp;file=camera-0.png;null"
+... optionally use 'pv' instead of 'cat' to see progress, filenames include 'camera-0' so we don't get mixed up.
 
 
 
+ 
 
 
