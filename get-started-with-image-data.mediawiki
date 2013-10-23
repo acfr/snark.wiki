@@ -81,7 +81,7 @@ Check the file by playing it back:
 ...it will play as fast as possible, try using csv-play to play back the data, as seen in '''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-playback get started with data streams]''':
  cat webcam.bin | csv-play --binary="t,3ui,57600ub" | cv-cat "view;null"
 
-== converstion to image files ==
+== conversion to image files ==
 This section and beyond assumes you've downloaded one or more of the image datasets above, or you've followed the previous step to log data from your own webcam.
 
 Convert a raw log file to a set of timestamped png files:
