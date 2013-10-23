@@ -1,0 +1,78 @@
+This page is under construction!!
+
+This tutorial shows various ways that snark can be used to manipulate image data. For low level image manipulation, snark has a lot of functionality.
+
+This tutorial covers:
+
+*live camera data (visualisation, logging, requires a webcam or similar)
+*conversion to image files
+*conversion to video files (e.g. avi/mp4, requires avconv - formerly known as ffmpeg)
+*basic manipulation (e.g. rotation, resizing, adding printed timestamps, bayer to rgb conversion)
+*selecting temporal windows of data
+*rectification
+*stereo processing (output disparity images, output point coloured point clouds)
+
+For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the datasets below. Some of them are large, so I've split them into individual cameras. You may pick and choose.
+(TODO - make available).
+
+The examples run natively on Linux. On Windows, it has largely been tested in cygwin and many things work in the native command prompt too.
+
+== datasets ==
+Below is TODO describe dataset.
+TODO link to data.
+
+== cv-cat ==
+The main utility we will use is 'cv-cat', which has many options. Have a quick look at the help:
+ cv-cat -h
+ cv-cat -h -v
+
+== live camera data ==
+cv-cat is able to process any video feed that is supported by opencv, including usb, firewire and other cameras. Plug in a web cam.
+
+View the live feed from the camera:
+ cv-cat --id=0 "view;null"
+ cv-cat --id=0 "view" > /dev/null
+...both statements are identical. Access the opencv camera with id=0, view it, output the raw data to /dev/null.
+
+Note: interfaces other than opencv are supported for cameras. See 'fire-cat' for dc1394 firewire support and 'gige-cat' for Prosilica GigE cameras.
+
+cv-cat uses the concept of filters to process the data. We've already seen two: "view;null".
+
+View a live flipped image:
+ cv-cat --id=0 "flip;view;null"
+
+Make the image twice as large, view the result, then add a timestamp overlay and view that too:
+ cv-cat --id=0 "resize=2;view;timestamp;view;null"
+
+Multiple views are handy when debugging a filter chain. However, if you have a very high res camera, the images won't fit on your screen. You could resize, but that resizes the data through the remaining filters. Instead, use 'thumb' to display a small thumbnail without altering the data:
+ cv-cat --id=0 "thumb;flip;thumb;flop;thumb;flip;thumb;null"
+
+Without null termination, the data is output in a simple binary format, that cv-cat or other utilities can understand:
+ cv-cat --id=0 "view;timestamp" | cv-cat "view;null"
+
+Let's analyse the data:
+ cv-cat --id=0 --output="header-only;fields=t,cols,rows,type" | csv-from-bin t,3ui
+For my old webcam I see the following stream:
+ 20131023T074525.587721,160,120,16
+ 20131023T074525.598234,160,120,16
+ 20131023T074525.629360,160,120,16
+ 20131023T074525.673855,160,120,16
+The resolution is 160x120, leading to an (rgb) image size of 160x120x3 = 57600 bytes. So let's manipulate the full raw data to double check what's in the stream:
+ cv-cat --id=0 | csv-from-bin t,3ui,57600ub | cut -d, -f1
+...in the line above we treat the data as a raw binary stream, convert it to ascii, and cut the first column, which is time:
+ 20131023T074655.614252
+ 20131023T074655.636586
+ 20131023T074655.659381
+ 20131023T074655.704033
+So there's nothing different about how we treat image data. It's a regular binary stream of data.
+
+So at this point you know the exact format, you could write your own apps or loaders for matlab/python etc. However, the next section will show you how to create more useful outputs, like png, mp4, etc.
+
+First, let's log some data from out camera:
+ cv-cat --id=0 > webcam.bin
+...or we can view the output and log at the same time:
+ cv-cat --id=0 "view" > webcam.bin
+...and just for fun, let's throw in the standard linux utility 'pv' to track the file size:
+ cv-cat --id=0 "view" | pv > webcam.bin
+Note: on linux, "sudo apt-get install pv", or use cygwin package manager if on windows. This is one of many examples that shows off the benefit of streams and pipes. We can leverage third party tools, or tools from our other libraries, programming languages, scripts, without having to recompile a thing.
+
