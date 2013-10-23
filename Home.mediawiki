@@ -15,6 +15,13 @@ If you already have installed snark (see below), here are some tutorials to demo
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-playback playback]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-live_georeferencing live georeferencing]'''
 *'''[[get started with image data]]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-live_camera_data live camera data]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-conversion_to_image_files conversion to image files]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-image_manipulation image manipulation]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-selecting_temporal_windows_of_data selecting temporal windows of data]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-undistortion undistortion]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-stereo_processing stereo processing]'''
+
 
 == library overview ==
 See the doxygen documentation for more: [http://acfr.github.com/snark]
