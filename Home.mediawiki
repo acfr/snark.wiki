@@ -12,6 +12,8 @@ If you already have installed snark (see below), here are some tutorials to demo
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation visualisation]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-binary_format binary format]'''
 *'''[[get started with data streams]]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-playback playback]'''
+** '''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-live_georeferencing live georeferencing]'''
 *'''[[get started with image data]]'''
 
 == library overview ==
