@@ -76,3 +76,26 @@ First, let's log some data from out camera:
  cv-cat --id=0 "view" | pv > webcam.bin
 Note: on linux, "sudo apt-get install pv", or use cygwin package manager if on windows. This is one of many examples that shows off the benefit of streams and pipes. We can leverage third party tools, or tools from our other libraries, programming languages, scripts, without having to recompile a thing.
 
+== converstion to image files ==
+This section and beyond assumes you've downloaded one or more of the image datasets above, or you've followed the previous step to log data from your own webcam.
+
+Convert a raw log file to a set of timestamped png files:
+ cat ir.bin | cv-cat "file=png;null"
+...dumps all the images as iso-string-time.png in the current directory.
+ cat ir.bin | cv-cat "flip;timestamp;view;file=jpg;null"
+...flips the images, adds the timestamp overlay, visualises, and writes them as iso-string-time.jpg files.
+
+You may want an accompanying ascii files with the timestamps for processing:
+ cat ir.bin | cv-cat --output="header-only;fields=t,cols,rows,type" | csv-from-bin t,3ui > ir-images.csv
+...but then once you have the png files, you could achieve a similar thing with native commands:
+ ls -1 *.png | cut -d. -f1,2 > ir-images.csv
+
+Create an mp4 (requires avconv, formerly ffmpeg)
+ cat ir.bin | cv-cat "timestamp;encode=jpg" --output=no-header | avconv -y -f image2pipe -r 25 -c:v mjpeg -i pipe: -c:v libx264 -threads 0 -b 2000k -r 25 -pre slow -crf 22 ir.mp4
+... where -r 25 (both instances) refers to the frame rate.
+
+
+
+
+
+
