@@ -1,4 +1,5 @@
 This page is under construction!!
+Nearing completion - just need to upload, host and describe the data!
 
 This tutorial continues from '''[[get started with point clouds]]'''. Now we focus on data streams, which is where comma and snark really start to shine.
 
