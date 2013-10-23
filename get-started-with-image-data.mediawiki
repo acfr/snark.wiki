@@ -132,7 +132,7 @@ I prefer to guarantee the aspect ratio is preseved as above, but we could be exp
 
 I frequently follow steps similar to those above to 'work out' a new camera stream if I'm not familiar with it.
 
-Pull out one single camera (0 facing the front) from the six and save png files:
+Pull out one single camera (camera 0 is facing the front) from the six and save png files:
  pv ladybug.bin | cv-cat "bayer=1;crop-tile=0,0,1,6;transpose;flop;timestamp;file=camera-0.png;null"
 ... optionally use 'pv' instead of 'cat' to see progress, filenames include 'camera-0' so we don't get mixed up.
 
@@ -152,3 +152,5 @@ Same png files in the same window:
 We have included undistortion map files as used in opencv:
  cat ladybug.bin | cv-cat "bayer=1;crop-tile=0,0,1,6;thumb;undistort=config/shrimp.ladybug.camera-0.bin;thumb;transpose;flop;thumb;null"
 
+== stereo processing ==
+TODO ;)
