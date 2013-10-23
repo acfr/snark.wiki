@@ -136,8 +136,17 @@ Pull out one single camera (0 facing the front) from the six and save png files:
  pv ladybug.bin | cv-cat "bayer=1;crop-tile=0,0,1,6;transpose;flop;timestamp;file=camera-0.png;null"
 ... optionally use 'pv' instead of 'cat' to see progress, filenames include 'camera-0' so we don't get mixed up.
 
+== selecting temporal windows of data ==
+This is not image specific, as it is based purely on streams. However, it's a useful example of an image workflow. For example, I typically create a lower res mp4 with the timestamp overlay to get a simple view of all of my data. Then if I find something interesting I use the timestamps to select the corresponding raw data. Below we'll see the syntax for image data, yet the same syntax works for all our (laser, navigation, etc) data too. This is how I chopped the first 10 seconds of the full image dataset to keep the downloads small.
 
+View images from 00:41:24 to 00:41:28 (a 4 second window): 
+ LB_BIN=$(cat config/shrimp.config | name-value-get ladybug/binary)
+ cat ladybug.bin | cv-cat | csv-select --binary=$LB_BIN --fields=t, "t;from=20120502T004124;to=20120502T004128" | cv-cat "view;null"
 
- 
+Same png files in the same window:
+ IR_BIN=$(cat config/shrimp.config | name-value-get ir/binary)
+ cat ir.bin | cv-cat | csv-select --binary=$IR_BIN --fields=t, "t;from=20120502T004124;to=20120502T004128" | cv-cat "timestamp;file=ir.png;null"
+...look at the first and last png, to check they are within these bounds.
 
+== rectification ==
 
