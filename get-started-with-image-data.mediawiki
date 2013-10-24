@@ -225,6 +225,6 @@ Put the following in a file called 'bumblebee.config'
  }
 
 Now view the coloured points again:
- cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config bb3.config --left-path camera-left --right-path camera-right --roi 0,1920,0,0,1280,960 --binary t,3d,3ub,ui --min-disparity=10 | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui 
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config bumblebee.config --left-path camera-left --right-path camera-right --roi 0,1920,0,0,1280,960 --binary t,3d,3ub,ui --min-disparity=10 | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui 
 
  
