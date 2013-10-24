@@ -163,21 +163,40 @@ Some logs are encoded as a colour image with the three bayer images stored separ
  cat bumblebee.bin | cv-cat "split;thumb;null"
 ...but it is not meaningful for this particular log.
 
-Convert to colour, separate and rectify left and right images, write png files:
+Convert to colour, separate left and right images, (do and don't undistort), write png files:
  BB_BAYER=$(cat config/shrimp.config | name-value-get bumblebee/bayer)
  BB_CROP_RIGHT=$(cat config/shrimp.config | name-value-get bumblebee/camera-right/crop-tile)
  BB_CROP_LEFT=$(cat config/shrimp.config | name-value-get bumblebee/camera-left/crop-tile)
- cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_RIGHT;undistort=config/shrimp.bumblebee-right.bin;view;file=right-undistort.png;null"
- cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_LEFT;undistort=config/shrimp.bumblebee-left.bin;view;file=left-undistort.png;null"
+ cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_RIGHT;view;file=right.png;null"
+ cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_LEFT;view;file=left.png;null"
+ cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_RIGHT;undistort=config/shrimp.bumblebee-right.bin;view;file=right-undistored.png;null"
+ cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_LEFT;undistort=config/shrimp.bumblebee-left.bin;view;file=left-undistored.png;null"
 
-Keep the first left and right image and discard the rest:
+Keep the first left and right image (and undistorted pair) and discard the rest:
  mkdir images
- mv $(ls -1 | head -n2) images
+ mv $(ls -1 | head -n4) images
  rm *.png
  ls images
-...check you have a left and right image with identical timestamps.
+...check you have two left and right images with identical timestamps.
+
+Produce a disparity image from the first two png files (rectifies images internally):
+ stereo-to-points --left images/20120502T004122.936617.left.png --right images/20120502T004122.936617.right.png --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --disparity | cv-cat "file=disp.png;null"
+...Note: it's getting a lot of information out of the config file here.
+
+Produce a disparity image from the first two png files that were already rectified:
+ stereo-to-points --left images/20120502T004122.936617.left-undistored.png --right images/20120502T004122.936617.right-undistored.png --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --disparity --input-rectified | cv-cat "file=disp.png;null"
+
+Produce a disparity image stream from the raw data:
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --disparity | cv-cat "resize=0.5;view;null"
+...this can be quite slow to process.
+
+Produce a stream of rectified image pairs:
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "resize=0.5;view;null"
+...you could use that to write rectified image pairs as png files for processing elsewhere.
+
+Produce a coloured point cloud stream:
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --binary t,3d,3ub,ui --min-disparity=10 | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui
+...also quite slow.
 
 
- 
- 
  
