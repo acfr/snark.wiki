@@ -153,4 +153,31 @@ We have included undistortion map files as used in opencv:
  cat ladybug.bin | cv-cat "bayer=1;crop-tile=0,0,1,6;thumb;undistort=config/shrimp.ladybug.camera-0.bin;thumb;transpose;flop;thumb;null"
 
 == stereo processing ==
-TODO ;)
+For this tutorial we will use the bumblebee three camera stereo log file 'bumblebee.bin'.
+
+View the data:
+ cat bumblebee.bin | cv-cat "thumb;null"
+...in this log we see three separated grey images, similar to the ladybug example above.
+
+Some logs are encoded as a colour image with the three bayer images stored separately in the 'r', 'g' and 'b' channels. In this case, use the filter 'split' to separate the channels:
+ cat bumblebee.bin | cv-cat "split;thumb;null"
+...but it is not meaningful for this particular log.
+
+Convert to colour, separate and rectify left and right images, write png files:
+ BB_BAYER=$(cat config/shrimp.config | name-value-get bumblebee/bayer)
+ BB_CROP_RIGHT=$(cat config/shrimp.config | name-value-get bumblebee/camera-right/crop-tile)
+ BB_CROP_LEFT=$(cat config/shrimp.config | name-value-get bumblebee/camera-left/crop-tile)
+ cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_RIGHT;undistort=config/shrimp.bumblebee-right.bin;view;file=right-undistort.png;null"
+ cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_LEFT;undistort=config/shrimp.bumblebee-left.bin;view;file=left-undistort.png;null"
+
+Keep the first left and right image and discard the rest:
+ mkdir images
+ mv $(ls -1 | head -n2) images
+ rm *.png
+ ls images
+...check you have a left and right image with identical timestamps.
+
+
+ 
+ 
+ 
