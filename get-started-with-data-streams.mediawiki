@@ -1,6 +1,3 @@
-This page is under construction!!
-Nearing completion - just need to upload, host and describe the data!
-
 This tutorial continues from '''[[get started with point clouds]]'''. Now we focus on data streams, which is where comma and snark really start to shine.
 
 For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the dataset below. It is advisable to first take a look at the '''[[get started with point clouds]]''' tutorial, but it's not strictly necessary. This tutorial will perform all actions on binary data (it's faster, more efficient), but all the pipelines work in ascii too.
