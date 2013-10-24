@@ -26,6 +26,12 @@ Take a look at the config file:
 Get a particular entry:
  cat config/shrimp.config | name-value-get sick-v/offset
 
+As an aside, there is nothing special about config files: they are just JSON-like name-value pairs. If you prefer JSON or XML, run:
+ cat config/shrimp.config | name-value-convert --to json > shrimp.json
+ cat config/shrimp.config | name-value-convert --to xml > shrimp.xml
+Path-value format often is very useful for extracting values with Linux utilities like grep and cut, e.g. try:
+  shrimp.json | name-value-convert --from json --to path-value | grep sick-v/offset | cut -d= -f2
+
 == playback ==
 As we will focus on streams, it makes sense to start by emulate real-time streaming data. We achieve using the timestamps in log files to meter out the data at the original rate.
 
@@ -100,4 +106,3 @@ Let's finish by adding the Velodyne 3D laser via stdin (the initial lines above 
  csv-play "novatel.bin;tmp/novatel.play;binary=t,6d;fields=t," "sick-v.bin;tmp/sick-v.play;binary=t,3d,uw,ui;fields=t," &
  cat tmp/sick-v.play | points-to-cartesian --binary=t,3d,uw,ui --fields=,r,b,e | points-frame --discard --binary=t,3d,uw,ui --fields=t,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + novatel.bin" | csv-paste "-;binary=t,3d,uw,ui" "value=0,0,0;binary=3d" | points-frame --discard --binary=t,3d,uw,ui,3d --fields=t,,,,,,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + novatel.bin" > tmp/sick-v.out &
  cat velodyne/*.bin | velodyne-to-csv -q --db=config/db.xml --fields=t,x,y,z,scan --binary | points-frame --discard --binary=t,3d,ui --fields=t,x,y,z --from="0.0215,0.0026,-0.8822,-0.0014,0.0087,3.1143 + novatel.bin" | view-points "tmp/novatel.play;fields=,x,y,z,roll,pitch,yaw;shape=config/shrimp.obj;flip;binary=t,6d;fields=,x,y,z" "novatel.bin;colour=red;binary=t,6d;fields=,x,y,z" "sick-v-geo.bin;binary=t,3d,uw,ui;fields=,x,y,z;colour=-644:-643" "tmp/sick-v.out;binary=t,3d,uw,ui,3d;fields=,second,,block,first;shape=line;colour=blue" "-;binary=t,3d,ui;fields=,x,y,z,block;colour=grey"
-
