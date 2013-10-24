@@ -1,5 +1,3 @@
-This page is under construction!!
-
 This tutorial shows various ways that snark can be used to manipulate image data. For low level image manipulation, snark has a lot of functionality.
 
 This tutorial covers:
