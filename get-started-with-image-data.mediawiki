@@ -12,14 +12,30 @@ This tutorial covers:
 *undistortion
 *stereo processing (output disparity images, output point coloured point clouds)
 
-For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the datasets below. Some of them are large, so I've split them into individual cameras. You may pick and choose.
-(TODO - make available).
+For this tutorial it is assumed that you have '''snark''' installed, and have downloaded the datasets below. Some of them are large, so I've split them into individual cameras. You may pick and choose. You can also use a webcam!
 
 The examples run natively on Linux. On Windows, it has largely been tested in cygwin and many things work in the native command prompt too.
 
 == datasets ==
-Below is TODO describe dataset.
-TODO link to data.
+Accompanying this tutorial is a single dataset where a sensor vehicle is driven in a circular trajectory. The Shrimp perception research ground vehicle has a variety of sensors covering many different modalities, and this was used to gather data at the Australian Centre for Field Robotics' (ACFR) Marulan test facility, in New South Wales, Australia. For this tutorial we provide the first ten seconds of video from each camera on Shrimp (just to keep the file sizes down). This includes: monocular colour (GigE), thermal LWIR, stereo Bumblebee and panospheric Ladybug). Localisation and LiDAR data is also available for this dataset as part of the '''[[get started with data streams]]''' tutorial.
+
+The data are split into separate downloads:
+*[http://perception.acfr.usyd.edu.au/data/samples/circle/config.tar.gz]: 80MB
+*[http://perception.acfr.usyd.edu.au/data/samples/circle/bumblebee.bin.gz]: 484MB
+*[http://perception.acfr.usyd.edu.au/data/samples/circle/gige.bin.gz]: 258MB
+*[http://perception.acfr.usyd.edu.au/data/samples/circle/ir.bin.gz]: 16MB
+*[http://perception.acfr.usyd.edu.au/data/samples/circle/ladybug.bin.gz]: 327MB
+If you want to save download time, plug in a web cam and start the tutorial. You could also get quite far with the small thermal infrared dataset.
+
+Once downloaded, unzip the data:
+ tar -xvf config.tar.gz
+ gunzip gige.bin.gz
+ gunzip ir.bin.gz
+ gunzip ladybug.bin.gz
+ gunzip bumblebee.bin.gz
+...or replace all instances of 'cat' below with 'zcat' directly on the .gz files.
+
+With the multi-sensor dataset, we have included a config file to describe it.
 
 == cv-cat ==
 The main utility we will use is 'cv-cat', which has many options. Have a quick look at the help:
