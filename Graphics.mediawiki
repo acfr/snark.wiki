@@ -16,7 +16,9 @@ For simplicity's sake, all the examples use csv. In real applications, you would
 
 === view-points ===
 
-Here is a '''[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation view-points tutorial]''' with downloadable '''[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation datasets]'''.
+In additional to the usage examples on this page, there are two step-by-step tutorials that cover view-points extensively, including downloadable data:
+*'''[https://github.com/acfr/snark/wiki/get-started-with-point-clouds#wiki-visualisation get started with point clouds]''' 
+*'''[https://github.com/acfr/snark/wiki/get-started-with-data-streams#wiki-visualisation get started with data streams]''' 
 
 view points from a file:
  cat xyz.csv | view-points
@@ -60,7 +62,7 @@ view both vehicle cad model from file vehicle.obj moving along the trajectory an
 
  cat trajectory.csv | csv-play | view-points --fields=,x,y,z,roll,pitch,yaw "-;shape=vehicle.obj" trajectory.csv
 
-== label-points ==
+=== label-points ===
 '''CSV Files'''
 
 Suppose we have a csv file (xyz.csv) containing x,y,z point cloud data and we want to graphically label the points.
