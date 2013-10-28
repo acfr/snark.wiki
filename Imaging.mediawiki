@@ -28,6 +28,8 @@ The full header is: [t][rows][cols][type] in any order; all the fields optional,
 The missing header fields need to be specified in the command line. The whole header can be missing with the values specified in the command line, allowing to achieve separation between the data and data description.
 
 ==== cv-cat examples ====
+In addition to the examples here, see the '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-visualisation step-by-step tutorial]''' including sample data.
+
 View output from a gige camera:
  gige-cat | cv-cat view > /dev/null
 Do bayer conversion, resize, and view output from a gige camera:
@@ -57,6 +59,8 @@ Combine the examples above to create an .mp4 video from matrix style data. Note:
 <font color=red>todo</font>: more examples
 
 === stereo-to-points ===
+In addition to the examples here, see the '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-visualisation step-by-step tutorial]''' including sample data.
+
 Read stereo images from files or stdin, outputs point cloud or disparity image or rectified image pair to stdout.
 
 input sgbm parameters:
