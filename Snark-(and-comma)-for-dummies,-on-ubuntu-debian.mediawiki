@@ -1,6 +1,6 @@
-This guide has been tested on Ubuntu 13.04.
+This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 
-* apt-get install build-essential perl python python-dev git libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev cmake-curses-gui cmake libqt4-dev libzmq-dev libpcap-dev
+* sudo apt-get install build-essential perl python python-dev git libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev cmake-curses-gui cmake libqt4-dev libzmq-dev libpcap-dev
 
 * Install Eigen (latest is fine; instead of the following commands, can also just say: sudo apt-get install libeigen3-dev)
 ** download
