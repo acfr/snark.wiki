@@ -35,7 +35,7 @@ This guide has been tested on Ubuntu 13.04.
 ** ccmake ~/src/comma
 ** cmake . && make -j 4 && sudo make install
 
-** Install Snark
+* Install Snark
 ** cd ~/src/
 ** git clone https://github.com/acfr/snark.git
 ** cd ~/build/snark
