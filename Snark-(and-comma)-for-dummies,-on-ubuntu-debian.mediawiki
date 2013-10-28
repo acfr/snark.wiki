@@ -10,7 +10,7 @@ This guide has been tested on Ubuntu 13.04.
 ** ccmake ~/src/eigen
 ** cmake . && make -j 4 && sudo make install
 
-* Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev)
+* Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev (libboost1.49-all-dev on Debian wheezy))
 ** download
 ** extract
 ** ./bootstrap.sh
