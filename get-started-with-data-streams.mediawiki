@@ -75,7 +75,7 @@ Let's georeference some laser data to make a more compelling backdrop.
 
 1. check the laser data format and test it works using head:
  cat config/shrimp.config | name-value-get sick-v
- cat sick-v.bin | csv-from-bin t,2d,uw,ui | head -n3
+ cat sick-v.bin | csv-from-bin t,3d,uw,ui | head -n3
 2. convert to cartesian using points-to-cartesian, and georeference using points-frame:
  cat sick-v.bin | points-to-cartesian --binary=t,3d,uw,ui --fields=,r,b,e | points-frame --discard --binary=t,3d,uw,ui --fields=t,x,y,z --from="0.2082,0.0020,-0.7094,1.5802,-0.0028,-0.0117 + novatel.bin" > sick-v-geo.bin
 Note: points-frame is a powerful tool. Above, it transforms from sensor-to-body frame, then the body-to-world frame transform is done using the time-aligned trajectory. This can be used for arbitrary chains of static and dynamic transforms, just keep adding using '+' (e.g. imagine a laser on a robotic arm on a moving platform...)
