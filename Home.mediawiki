@@ -77,7 +77,7 @@ The latest version usually is stable enough and has more new features and bug fi
 Currently, you need to build release from source (see below)
 
 ==== Windows ====
-Pre-built installer: [http://perception.acfr.usyd.edu.au/libraries/packages/win/32/snark-1.0.2-win32.exe]
+Pre-built installer: [http://perception.acfr.usyd.edu.au/libraries/packages/win/32/snark-1.0.3-win32.exe]
 
 #Download and run the executable, which will unpack include, lib, bin and cmake files.
 #It is recommended to add the full bin path (e.g. c:\libraries\snark\bin) to your system path environment variable.
