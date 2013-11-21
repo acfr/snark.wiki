@@ -69,6 +69,8 @@ To make it more interesting, let's use the pseudo real-time position to render a
 
 [[https://f.cloud.github.com/assets/2732192/1378637/60838160-3ad4-11e3-9d8b-a1948110d32e.png]]
 
+Note the command line term "flip". In this case the CAD model must be "flipped" because our data is typically in a "north, east, down" frame, but the model is stored with a "z up" frame of reference by default.
+
 == live georeferencing ==
 
 Let's georeference some laser data to make a more compelling backdrop.
