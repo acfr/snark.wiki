@@ -66,6 +66,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[sensors|velodyne-thin]]''': thin down and compress velodyne data on the fly
 
 == downloads ==
+Note: snark depends on the library '''[http://github.com/acfr/comma comma]''' - download and install that first
 === release 1.0.3 ===
 If building from source:
  git clone https://github.com/acfr/snark.git -b 1.0.3
@@ -96,6 +97,7 @@ Here's how.
 #Once completed, this will have created a package executable file like those available for download from this site. The file is located in your top level build directory.
 
 == installation from source ==
+Note: snark depends on the library '''[http://github.com/acfr/comma comma]''' - download and build that first
 === Linux ===
 Currently, only building from source.
 
