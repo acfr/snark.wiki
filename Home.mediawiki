@@ -84,6 +84,9 @@ Pre-built installer: [http://perception.acfr.usyd.edu.au/libraries/packages/win/
 #It is recommended to add the full bin path (e.g. c:\libraries\snark\bin) to your system path environment variable.
 #Open a command window (after changing your system path) and type ' math-deg2rad.exe -h', if you see the usage for this app then the installation was successful.
 #The snark applications should all work from the standard command window, however, we suggest installing cygwin ([http://www.cygwin.com/]) and using that terminal in order to run more complicated pipelines, which may also use linux style utilities and concepts (e.g. cut, grep, mkfifo, etc). This has the added advantage that identical shell scripts can be used in both linux and cygwin environments.
+#Cygwin treats carriage returns differently to linux by default, so for full compatibility with linux bash scripts, add the following two lines to your cygwin ~\.bashrc file:
+ export SHELLOPTS
+ set -o igncr
 
 ===== Building windows packages yourself =====
 You may want to create your own windows packages of snark, e.g. if you built snark from the latest source and want to pass it to someone as a package.
