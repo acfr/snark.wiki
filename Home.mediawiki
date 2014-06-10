@@ -29,6 +29,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 ** '''quickset''': quickset pantilt control
 * '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline; requires '''qt4''', '''qt3d''', '''eigen'''
 * '''[[imaging]]''': classes and utilities for realtime and offline image processing; requires '''opencv''', '''tbb'''
+* '''kml''': kml utilities
 * '''math''': generic utilities and algorithms
 * '''[[point_cloud]]''': 3d point cloud algorithms; requires '''eigen3'''
 * '''sensors''': adaptors for lidars, cameras, etc
@@ -48,6 +49,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[imaging|cv-cat]]''': transform, filter, and view cv::Mat-style images on the fly
 * '''[[imaging|image-accumulate]]''': accumulate cv::Mat-style images from the streams of numbers
 * '''[[imaging|stereo-to-points]]''': process stereo data to rectified pairs, disparity images or point clouds
+* '''[[kml csv-to-kml]]''': convert csv files into kml snippets
 * '''[[math points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
 * '''[[math points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
 * '''[[math math-deg2rad]]''': convert degrees to radians
