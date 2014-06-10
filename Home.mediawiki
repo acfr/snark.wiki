@@ -49,12 +49,12 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[imaging|cv-cat]]''': transform, filter, and view cv::Mat-style images on the fly
 * '''[[imaging|image-accumulate]]''': accumulate cv::Mat-style images from the streams of numbers
 * '''[[imaging|stereo-to-points]]''': process stereo data to rectified pairs, disparity images or point clouds
-* '''[[kml csv-to-kml]]''': convert csv files into kml snippets
-* '''[[math points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
-* '''[[math points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
-* '''[[math math-deg2rad]]''': convert degrees to radians
-* '''[[math math-rad2deg]]''': convert radians to degrees
-* '''[[math math-rotation-convert]]''': convert between roll-pitch-yaw and quaternions
+* '''[[kml|csv-to-kml]]''': convert csv files into kml snippets
+* '''[[math|points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
+* '''[[math|points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
+* '''[[math|math-deg2rad]]''': convert degrees to radians
+* '''[[math|math-rad2deg]]''': convert radians to degrees
+* '''[[math|math-rotation-convert]]''': convert between roll-pitch-yaw and quaternions
 * '''[[point-cloud|points-detect-change]]''': detect change (additions and subtractions) between two point clouds, using ray tracing
 * '''[[point-cloud|points-to-partitions]]''': take a stream of points, partition, output points with partition ids
 * '''[[point-cloud|points-track-partitions]]''': take a stream of blocks of points with ids (e.g. individually partitioned scans from velodyne) and make the partition ids consistent across scans, using a simple voting algorithm
