@@ -70,18 +70,19 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 
 == downloads ==
 Note: snark depends on the library '''[http://github.com/acfr/comma comma]''' - download and install that first
-=== release 1.0.3 ===
-If building from source:
- git clone https://github.com/acfr/snark.git -b 1.0.3
 
-The latest version usually is stable enough and has more new features and bug fixes. Get it as:
+The latest version is usually stable enough and has new features and bug fixes. Get it as:
  git clone https://github.com/acfr/snark.git
+
+=== release 1.0.4 ===
+If building from source:
+ git clone https://github.com/acfr/snark.git -b 1.0.4
 
 ==== Linux ====
 Currently, you need to build release from source (see below)
 
 ==== Windows ====
-Pre-built installer: [http://perception.acfr.usyd.edu.au/libraries/packages/win/32/snark-1.0.3-win32.exe]
+Pre-built installer: [http://perception.acfr.usyd.edu.au/libraries/packages/win/32/snark-1.0.4-win32.exe]
 
 #Download and run the executable, which will unpack include, lib, bin and cmake files.
 #It is recommended to add the full bin path (e.g. c:\libraries\snark\bin) to your system path environment variable.
