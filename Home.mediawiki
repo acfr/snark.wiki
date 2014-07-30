@@ -124,6 +124,9 @@ Something like:
 [[snark (and comma) for dummies, on Ubuntu/Debian]]
 
 Instructions for building with [[Gige]]
+
+Instructions for building with [[Xenics Gobi]]
+
 === Windows ===
 Use git, cmake [http://www.cmake.org/] and Visual Studio (VS9 and later should work). 
 
