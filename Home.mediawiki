@@ -59,6 +59,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[math|math-rotation-convert]]''': convert between roll-pitch-yaw and quaternions
 * '''[[point-cloud|points-detect-change]]''': detect change (additions and subtractions) between two point clouds, using ray tracing
 * '''[[point-cloud|points-to-partitions]]''': take a stream of points, partition, output points with partition ids
+* '''[[point-cloud|points-to-centroids]]''': take a stream of partitioned points output centroids with optional partition size field
 * '''[[point-cloud|points-track-partitions]]''': take a stream of blocks of points with ids (e.g. individually partitioned scans from velodyne) and make the partition ids consistent across scans, using a simple voting algorithm
 * '''[[point-cloud|points-to-voxels]]''': take a stream of points, output voxel indices and centroids
 * '''[[point-cloud|points-to-voxel-indices]]''': take a stream of points, decorate with voxel indices
