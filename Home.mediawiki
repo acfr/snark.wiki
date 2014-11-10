@@ -45,6 +45,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 == applications overview ==
 * '''[[actuators|quickset-pantilt-control]]''': control quickset pantilt
 * '''[[actuators|quickset-pantilt-from-console]]''': convert console key presses to pantilt control commands
+* '''[[graphics|csv-plot]]''': 2D plotting for csv files and streams
 * '''[[graph|graph-search]]''': search graph with vertices as cartesian coordinates
 * '''[[graphics|view-points]]''': view multiple point cloud streams in realtime and offline
 * '''[[graphics|label-points]]''': manually label multiple point clouds
