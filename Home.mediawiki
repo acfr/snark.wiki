@@ -30,9 +30,9 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[graph]]''': classes and utilities for graphs
 * '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline; requires '''qt4''', '''qt3d''', '''eigen'''
 * '''[[imaging]]''': classes and utilities for realtime and offline image processing; requires '''opencv''', '''tbb'''
-* '''kml''': kml utilities
 * '''math''': generic utilities and algorithms
 * '''[[point_cloud]]''': 3d point cloud algorithms; requires '''eigen3'''
+* '''render''': utilities for rendering shapes in various formats such as [[kml]], [[svg]]
 * '''sensors''': adaptors for lidars, cameras, etc
 ** '''dc1394''': firewire camera adaptor and streaming application; requires '''libdc1394''', '''opencv''', '''tbb'''
 ** '''[[gige]]''': prosilica gige camera adaptor and streaming application; requires proprietary prosilica '''libAVI''', '''opencv''', '''tbb'''
@@ -53,6 +53,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[imaging|image-accumulate]]''': accumulate cv::Mat-style images from the streams of numbers
 * '''[[imaging|stereo-to-points]]''': process stereo data to rectified pairs, disparity images or point clouds
 * '''[[kml|csv-to-kml]]''': convert csv files into kml snippets
+* '''[[svg|csv-to-svg]]''': convert csv files into svg snippets
 * '''[[math|points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
 * '''[[math|points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
 * '''[[math|math-deg2rad]]''': convert degrees to radians
