@@ -31,6 +31,11 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[graphics]]''': classes and utilities for editing and viewing 3d data, both realtime streaming and offline; requires '''qt4''', '''qt3d''', '''eigen'''
 * '''[[imaging]]''': classes and utilities for realtime and offline image processing; requires '''opencv''', '''tbb'''
 * '''math''': generic utilities and algorithms
+** '''fft''': some fft stuff
+** '''filter''': Kalman filters, etc
+** '''gaussian_process''': some Gaussian process classes and utilities
+** '''geometry''': planar geometry classes, e.g. polytope
+** '''spherical_geometry''': spherical and ellipsoid classes
 * '''[[point_cloud]]''': 3d point cloud algorithms; requires '''eigen3'''
 * '''render''': utilities for rendering shapes in various formats such as [[kml]], [[svg]]
 * '''sensors''': adaptors for lidars, cameras, etc
