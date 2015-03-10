@@ -96,4 +96,10 @@ publish a real time playback of georeferenced velodyne data on port 12345, visua
 similar to above but uses different colours for the shown points and adds labels next to the points indicating the click order
  cat velodyne-georeferenced.bin | csv-play --binary t,3d,ui | io-publish --size $( csv-size t,3d,ui ) -m 10000 tcp:12345
  rm -rf pipe && mkfifo pipe && cat pipe | view-points "tcp:localhost:12345;binary=t,3d,ui;fields=,x,y,z,block" "-;fields=x,y,z,id,label;weight=10" | csv-paste "-" line-number line-number > pipe
+
+note: to make georeferenced data, run the following command on raw velodyne and novatel data 
+ cat novatel-raw.bin | novatel-to-csv --binary > novatel.bin
+ velodyne_offset="0.0215,0.0026,-0.8822,-0.0014,0.0087,3.1143"
+ cat velodyne-raw.bin | velodyne-to-csv -q --fields=t,x,y,z,scan --binary | points-frame --fields=t,x,y,z --binary=t,3d,ui --from $velodyne_offset --from "novatel.bin;binary=t,6d" | csv-from-bin t,3d,ui > velodyne-georeferenced.bin
+
 ''to be continued...''
