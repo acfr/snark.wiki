@@ -17,7 +17,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** ./b2
 ** sudo ./b2 install
 
-* Install '''qt3d''' (see also http://doc-snapshot.qt-project.org/qt3d-1.0/qt3d-building.html; unfortunately the page may be unsupported or down; therefore first try the installation instructions below; despite the instructions on the above page, building Qt3D against the libqt4-dev package seems to work fine)
+* If you intend to use snark/graphics, install '''qt3d''' (see also http://doc-snapshot.qt-project.org/qt3d-1.0/qt3d-building.html; unfortunately the page may be unsupported or down; therefore first try the installation instructions below; despite the instructions on the above page, building Qt3D against the libqt4-dev package seems to work fine); '''important note''': [http://gitorious.org] shut down in May 2015; [http://gitlab.com] takes over; '''qt3d''' repository hopefully will be moved there, but we cannot tell
 ** install '''qt4''': sudo apt-get install libqt4-dev
 ** cd ~/src/
 ** git clone git://gitorious.org/qt/qt3d.git qt3d (if this does not work, try git clone https://git.gitorious.org/qt/qt3d.git qt3d)
