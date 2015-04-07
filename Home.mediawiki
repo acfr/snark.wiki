@@ -58,7 +58,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[imaging|image-accumulate]]''': accumulate cv::Mat-style images from the streams of numbers
 * '''[[imaging|stereo-to-points]]''': process stereo data to rectified pairs, disparity images or point clouds
 * '''[[kml|csv-to-kml]]''': convert csv files into kml snippets
-* '''[[las|las-to-csv]]''': convert las ([http://www.asprs.org/Committee-General/LASer-LAS-File-Format-Exchange-Activities.html | laser exchange format] to csv
+* '''[[las|las-to-csv]]''': convert las ([http://www.asprs.org/Committee-General/LASer-LAS-File-Format-Exchange-Activities.html laser exchange format]) to csv
 * '''[[svg|csv-to-svg]]''': convert csv files into svg snippets
 * '''[[math|points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
 * '''[[math|points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
