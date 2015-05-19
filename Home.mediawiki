@@ -21,7 +21,7 @@ If you already have installed snark (see below), here are some tutorials to demo
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-selecting_temporal_windows_of_data selecting temporal windows of data]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-undistortion undistortion]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-stereo_processing stereo processing]'''
-
+*'''[[get started with sensors website]]'''
 
 == library overview ==
 See the doxygen documentation for more: [http://acfr.github.com/snark]
@@ -46,6 +46,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''tbb''': wrappers for intel '''tbb'''
 * '''timing''': time utilities
 * '''visiting''': visiting traits (for more info on visiting see [https://github.com/acfr/comma/wiki/visiting])
+* '''web''': sensors display website
 
 == applications overview ==
 * '''[[actuators|quickset-pantilt-control]]''': control quickset pantilt
