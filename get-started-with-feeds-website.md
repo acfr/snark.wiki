@@ -1,6 +1,6 @@
 # overview
 
-The sensors website can be set up to display various live data in the browser. See also [live camera data](https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-live_camera_data).
+The feeds website can be set up to display various live data in the browser. See also [live camera data](https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-live_camera_data).
 
 ## backend
 
@@ -21,7 +21,7 @@ The `snark-frames` websocketd endpoint uses the same 3 configuration files above
 
 The frontend config specifies which sensor frames to display and how to connect to them. Different backends can be specified to retrieve sensor frames. 
 
-The frontend requires a simple http file server to be installed. It is installed to `<web_root>/sensors` (this path can be configured through the cmake setting `snark_web_frontend_dir` default: `/var/www/html/sensors`). The frontend configuration files should be placed in the directory: `<web_root>/sensors/config`.
+The frontend requires a simple http file server to be installed. It is installed to `<web_root>/feeds` (this path can be configured through the cmake setting `snark_web_frontend_dir` default: `/var/www/html/feeds`). The frontend configuration files should be placed in the directory: `<web_root>/feeds/config`.
 
 # build instructions
 
@@ -106,7 +106,7 @@ Simulate IR feed if required:
 
 ## frontend
 
-\<web_root>/sensors/config/web.frontend.json
+\<web_root>/feeds/config/web.frontend.json
 
     {
         "host": "http://localhost:7000",
@@ -116,7 +116,7 @@ Simulate IR feed if required:
         }
     }
 
-\<web_root>/sensors/config/stream.web.frontend.json
+\<web_root>/feeds/config/stream.web.frontend.json
 
     {
         "websocket": "ws://localhost:8888/snark-frames",
@@ -133,7 +133,7 @@ Start a simple http server if none is installed:
     cd <web_root>
     sudo python -m SimpleHTTPServer 80
 
-Go to <http://localhost/sensors>.
+Go to <http://localhost/feeds>.
 
 See also:
 
