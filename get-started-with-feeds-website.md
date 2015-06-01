@@ -150,4 +150,4 @@ It has a dependency on [Autobahn|Python](http://autobahn.ws/python/) which can b
 
     sudo pip install autobahn[twisted]
 
-The page expects a tcp data stream of 3 floats (x,y,z) in binary format.
+The page can be configured to connect to any tcp data stream of points where each point consists of 3 32-bit floats: x,y,z.
