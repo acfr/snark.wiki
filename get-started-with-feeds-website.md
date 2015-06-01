@@ -139,3 +139,15 @@ See also:
 
 * frontend config description: `<source>/web/frontend/readme.txt`
 * frontend config example: `<source>/web/frontend/examples/web.frontend.json`
+
+# point clouds
+
+The feeds website also has a page to view point clouds: <http://localhost/feeds/point-cloud.html>.
+
+This page requires `tcp-ws-server` (streams tcp data over websockets) to be running. An init script is provided for this service (`/etc/init.d/tcp-ws-server').
+
+It has a dependency on [Autobahn|Python](http://autobahn.ws/python/) which can be installed by:
+
+    sudo pip install autobahn[twisted]
+
+The page expects a tcp data stream of 3 floats (x,y,z) in binary format.
