@@ -144,7 +144,7 @@ See also:
 
 The feeds website also has a page to view point clouds: <http://localhost/feeds/point-cloud.html>.
 
-This page requires `tcp-ws-server` (streams tcp data over websockets) to be running. An init script is provided for this service (`/etc/init.d/tcp-ws-server').
+This page requires `tcp-ws-server` (streams tcp data over websockets) to be running. An init script is provided for this service (`/etc/init.d/tcp-ws-server`).
 
 It has a dependency on [Autobahn|Python](http://autobahn.ws/python/) which can be installed by:
 
