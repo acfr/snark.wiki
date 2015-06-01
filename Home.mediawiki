@@ -22,7 +22,7 @@ If you already have installed snark (see below), here are some tutorials to demo
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-undistortion undistortion]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-stereo_processing stereo processing]'''
 *'''[[get started with feeds website]]'''
-** '''[[get started with feeds website#point-clouds]]'''
+** '''[[get started with feeds website#point-clouds|point clouds]]'''
 
 == library overview ==
 See the doxygen documentation for more: [http://acfr.github.com/snark]
