@@ -168,6 +168,23 @@ each feed block may contain refresh options:
 
 * show_items: number of text "frames" to show
 
+`"type": "csv"` options:
+
+    "csv":
+    {
+        "min": "csv min values",
+        "min_color": "css-color",
+        "max": "csv max values",
+        "max_color": "css-color",
+        "alert": true
+    }
+
+* min: csv min values e.g. set min value of 3rd field: ,,40
+* min_color: css color, values below its specified min (if any) will be colored, default: orange
+* max: csv max values e.g. set max values of 5th and 7th fields: ,,,,100,,10
+* max_color: css color, values above its specified max (if any) will be colored, default: red
+* alert: values which are out of range will trigger a panel alert
+
 `"type": "graph"` options:
 
     "graph":
