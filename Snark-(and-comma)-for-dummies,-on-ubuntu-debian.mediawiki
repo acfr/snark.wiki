@@ -22,14 +22,14 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 
-* Install Comma
+* install comma
 ** cd ~/src/
 ** git clone https://github.com/acfr/comma.git
 ** cd ~/build/comma
 ** ccmake ~/src/comma
 ** cmake . && make -j 4 && sudo make install
 
-* Install Snark
+* install snark
 ** cd ~/src/
 ** git clone https://github.com/acfr/snark.git
 ** cd ~/build/snark
