@@ -11,16 +11,16 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** ./b2
 ** sudo ./b2 install
 
-* If you intend to use '''snark/graphics''', install '''qt3d''' (see also http://doc-snapshot.qt-project.org/qt3d-1.0/qt3d-building.html; unfortunately the page may be unsupported or down; therefore first try the installation instructions below; despite the instructions on the above page, building Qt3D against the libqt4-dev package seems to work fine); '''important note''': [http://gitorious.org] shut down in May 2015; [http://gitlab.com] takes over; '''qt3d''' repository hopefully will be moved there, but we don't know, yet
+* If you intend to use '''snark/graphics''', install '''qt3d'''
 ** install '''qt4''': sudo apt-get install libqt4-dev
 ** cd ~/src/
-** git clone https://github.com/chdinh/qt3d.git (the other repositories don't seem to be supported anymore: git clone git://gitorious.org/qt/qt3d.git qt3d; try git clone https://git.gitorious.org/qt/qt3d.git qt3d)
+** git clone https://github.com/acfr/qt3d.git
 ** cd qt3d
-** git checkout --track -b qt4 origin/qt4
 ** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
 ** sudo mkdir /usr/include/qt4/Qt3D
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
+'''note''': '''qt5.5''' and higher eventually seems to have included '''qt3d'''; we are working on making sure '''snark/graphics builds''' with '''qt5.5'''
 
 * install comma
 ** cd ~/src/
