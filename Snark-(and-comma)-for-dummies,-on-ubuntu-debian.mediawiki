@@ -11,7 +11,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** ./b2
 ** sudo ./b2 install
 
-* If you intend to use '''snark/graphics''', install '''qt3d''' ('''note''': '''qt5.5''' and higher eventually seems to have included '''qt3d'''; we are working on making sure '''snark/graphics builds''' with '''qt5.5''')
+* If you intend to use '''snark/graphics''', install '''qt3d''' ('''note''': '''qt5.5''' and higher eventually seems to have included '''qt3d'''; we are working on making sure '''snark/graphics''' builds with '''qt5.5''')
 ** install '''qt4''': sudo apt-get install libqt4-dev
 ** cd ~/src/
 ** git clone https://github.com/acfr/qt3d.git
