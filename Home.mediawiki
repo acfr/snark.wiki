@@ -166,6 +166,8 @@ Instructions for building with [[OpenCV]]
 
 Instructions for building with [[Gige]]
 
+Instructions for building with [[FlyCapture]]
+
 
 == authors ==
 [http://db.acfr.usyd.edu.au/content.php/232.html?personid=325 Vsevolod Vlaskine]
