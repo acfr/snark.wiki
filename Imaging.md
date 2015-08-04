@@ -129,3 +129,18 @@ Note, this is not so useful as a pipeline, but shows you can output rectified im
  cat 20130319T052306.593000.bin | cv-cat "split;bayer=4" | stereo-to-points --config=bumblebee.config --left-path=left --right-path=right --roi="0,1920,0,0,1280,960" --output-rectified | stereo-to-points --config=bumblebee.config --left-path=left --right-path=right --roi="0,0,1280,0,1280,960" --input-rectified --binary t,3d,3ub,ui | csv-select --binary=t,3d,3ub,ui --fields=,,,,,,,block --to=0 --sorted > pointcloud.bin
 
 Note the use of roi for the second stereo-to-points cmd with --input-rectified option, to accept as input rectified image pairs from the previous invocation of stereo-to-points with --output-rectified option. The first roi tells stereo-to-points that the left,right image from the bumblebee is at the bottom,top (respectively) of a column of three stacked images as output by the cv-cat split command. The output of stereo-to-points is arranged logically with the left,right images on the left and right of the combined paired image, so the second roi is specified accordingly.
+
+ == interfacing with programs ==
+You can use the cam-cat tools (gobi-cat, gige-cat, flycapture-cat, fire-cat and basler-cat) with filters and use them to input OpenCV Mat objects into your C++ programs.
+
+ static snark::cv_mat::serialization::options output_options;
+ static snark::cv_mat::serialization ser(output_options);
+ cv::namedWindow("image", cv::WINDOW_FREERATIO);
+ while (std::cin.good() && !std::cin.eof()) {
+  auto imPair = ser.read(std::cin);
+  cv::Mat& image = imPair.second;
+
+  cv::imshow("image", image);
+  cv::waitKey(1);
+ } 
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
