@@ -6,6 +6,7 @@
 * Sometimes, not the full image, but only its fragments are received (e.g. lines from a line camera); in these cases we would need tools to accumulate images.
 
 == classes ==
+* '''camera::pinhole''': basic pinhole camera model
 * '''cv_mat::filters''': simple cv::Mat filters
 * '''cv_mat::serialization''': a simple serialization/deserialization of timestamped cv::Mat
 * '''frequency_domain''': ...
@@ -14,9 +15,16 @@
 == utilities ==
 * '''cv-cat''': aquire from camera, transform, filter, and view cv::Mat-style images on the fly
 * '''image-accumulate''': accumulate cv::Mat-style images from the streams of numbers
+* '''image-pinhole''': operations on pinhole camera images
 * '''stereo-to-points''': use opencv to produce rectified images, disparity images or point clouds
+
+=== camera adapters in snark/sensors/cameras ===
+* '''basler-cat''': obtain images a basler gige camera
 * '''gige-cat''': obtain images directly from a gigabit ethernet camera
+* '''gobi-cat''': obtain images directly from a gobi gige camera
 * '''fire-cat''': obtain images directly from a firewire camera
+* '''flycapture-cat''': obtain images a flycapture gige camera
+* '''jai-cat''': obtain images a jai gige camera
 
 === cv-cat ===
 '''cv-cat''' takes images on stdin, applys filters, and results to stdout. Of course, this all easily could be done by hand, using opencv in python, but cv-cat in many cases allow to avoid coding altogether.
