@@ -1,26 +1,12 @@
 This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 
-* sudo apt-get install build-essential perl python python-dev git libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev cmake-curses-gui cmake libqt4-dev libzmq-dev libpcap-dev
-
-* Install Eigen: sudo apt-get install libeigen3-dev (if snark does not compile, it most likely means your eigen is out of date; then please sudo apt-get remove libeigen3-dev and then install the latest release of eigen from source: http://eigen.tuxfamily.org/index.php?title=Main_Page)
-
-* Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev (libboost1.49-all-dev on Debian wheezy))
-** download
-** extract
-** ./bootstrap.sh
-** ./b2
-** sudo ./b2 install
-
-* If you intend to use '''snark/graphics''', install '''qt3d''' ('''note''': '''qt5.5''' and higher eventually seems to have included '''qt3d'''; we are working on making sure '''snark/graphics''' builds with '''qt5.5''')
-** install '''qt4''': sudo apt-get install libqt4-dev
-** cd ~/src/
-** git clone https://github.com/acfr/qt3d.git
-** cd qt3d
-** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
-** sudo mkdir /usr/include/qt4/Qt3D
-** sudo make -j 4
-** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
-
+* install comma dependencies:
+** essentials:
+sudo apt-get install build-essential git cmake-curses-gui cmake libboost1.53-all-dev
+** optionally (some parts of comma may not build, if enabled in cmake):
+sudo apt-get install libzmq-dev python python-dev
+* install snark dependencies (most of them are not required, if corresponding snark components are disabled):
+sudo apt-get install libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev libqt5-dev libpcap-dev libeigen3-dev
 * install comma
 ** cd ~/src/
 ** git clone https://github.com/acfr/comma.git
@@ -49,3 +35,21 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 **** echo 1,1,0 >> test.csv
 **** echo 1,1,1 >> test.csv
 **** view-points test.csv --weight=5 (you should see 8 3d points forming a cube)
+
+'''notes'''
+* '''boost''': minimum required version of boost: 1.53. Obviously, if you want higher version, run: sudo apt-get install libboost<version>-all-dev Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev (libboost1.49-all-dev on Debian wheezy)). Or compile from source:
+** download
+** extract
+** ./bootstrap.sh
+** ./b2
+** sudo ./b2 install
+* '''Eigen''': sudo apt-get install libeigen3-dev (if snark does not compile, it most likely means your eigen is out of date; then please sudo apt-get remove libeigen3-dev and then install the latest release of eigen from source: http://eigen.tuxfamily.org/index.php?title=Main_Page)
+* '''qt''': if you intend to use '''snark/graphics''', and for some reason cannot use the qt5.5 or higher, you will need to install '''qt3d''':
+** install '''qt4''' or '''qt5''': sudo apt-get install libqt4-dev (or libqt5-dev)
+** cd ~/src/
+** git clone https://github.com/acfr/qt3d.git
+** cd qt3d
+** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
+** sudo mkdir /usr/include/qt4/Qt3D
+** sudo make -j 4
+** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
