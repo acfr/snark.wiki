@@ -121,7 +121,7 @@ View the raw ladybug stream (6 cameras in one. Press 'esc' to quit):
 ...that probably occupied more than your whole screen. Let's resize to see what we are dealing with:
  cat ladybug.bin | cv-cat "resize=0.1;view;null"
 We could follow prior instructions to find the image size, but it's in the config file too. Play the data in pseudo real-time:
- LB_BIN=$(cat config/shrimp.config | name-value-get ladybug/binary)
+ LB_BIN=$(cat config/shrimp.json | name-value-get ladybug/binary)
  cat ladybug.bin | csv-play --binary=$LB_BIN | cv-cat "resize=0.1;view;null"
 
 Convert from bayer, shape it correctly, and inspect every step:
@@ -154,11 +154,11 @@ Pull out one single camera (camera 0 is facing the front) from the six and save 
 This is not image specific, as it is based purely on streams. However, it's a useful example of an image workflow. For example, I typically create a lower res mp4 with the timestamp overlay to get a simple view of all of my data. Then if I find something interesting I use the timestamps to select the corresponding raw data. Below we'll see the syntax for image data, yet the same syntax works for all our (laser, navigation, etc) data too. This is how I chopped the first 10 seconds of the full image dataset to keep the downloads small.
 
 View images from 00:41:24 to 00:41:28 (a 4 second window): 
- LB_BIN=$(cat config/shrimp.config | name-value-get ladybug/binary)
+ LB_BIN=$(cat config/shrimp.json | name-value-get ladybug/binary)
  cat ladybug.bin | cv-cat | csv-select --binary=$LB_BIN --fields=t, "t;from=20120502T004124;to=20120502T004128" | cv-cat "view;null"
 
 Same png files in the same window:
- IR_BIN=$(cat config/shrimp.config | name-value-get ir/binary)
+ IR_BIN=$(cat config/shrimp.json | name-value-get ir/binary)
  cat ir.bin | cv-cat | csv-select --binary=$IR_BIN --fields=t, "t;from=20120502T004124;to=20120502T004128" | cv-cat "timestamp;file=ir.png;null"
 ...look at the first and last png, to check they are within these bounds.
 
@@ -178,9 +178,9 @@ Some logs are encoded as a colour image with the three bayer images stored separ
 ...but it is not meaningful for this particular log.
 
 Convert to colour, separate left and right images, (do and don't undistort), write png files:
- BB_BAYER=$(cat config/shrimp.config | name-value-get bumblebee/bayer)
- BB_CROP_RIGHT=$(cat config/shrimp.config | name-value-get bumblebee/camera-right/crop-tile)
- BB_CROP_LEFT=$(cat config/shrimp.config | name-value-get bumblebee/camera-left/crop-tile)
+ BB_BAYER=$(cat config/shrimp.json | name-value-get bumblebee/bayer)
+ BB_CROP_RIGHT=$(cat config/shrimp.json | name-value-get bumblebee/camera-right/crop-tile)
+ BB_CROP_LEFT=$(cat config/shrimp.json | name-value-get bumblebee/camera-left/crop-tile)
  cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_RIGHT;view;file=right.png;null"
  cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_LEFT;view;file=left.png;null"
  cat bumblebee.bin | cv-cat "bayer=$BB_BAYER;crop-tile=$BB_CROP_RIGHT;undistort=config/shrimp.bumblebee-right.bin;view;file=right-undistored.png;null"
@@ -194,27 +194,27 @@ Keep the first left and right image (and undistorted pair) and discard the rest:
 ...check you have two left and right images with identical timestamps.
 
 Produce a disparity image from the first two png files (rectifies images internally):
- stereo-to-points --left images/20120502T004122.936617.left.png --right images/20120502T004122.936617.right.png --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --disparity | cv-cat "file=disp.png;null"
+ stereo-to-points --left images/20120502T004122.936617.left.png --right images/20120502T004122.936617.right.png --config config/shrimp.json --left-path bumblebee/camera-left --right-path bumblebee/camera-right --disparity | cv-cat "file=disp.png;null"
 ...Note: it's getting a lot of information out of the config file here.
 
 Produce a disparity image from the first two png files that were already rectified:
- stereo-to-points --left images/20120502T004122.936617.left-undistored.png --right images/20120502T004122.936617.right-undistored.png --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --disparity --input-rectified | cv-cat "file=disp.png;null"
+ stereo-to-points --left images/20120502T004122.936617.left-undistored.png --right images/20120502T004122.936617.right-undistored.png --config config/shrimp.json --left-path bumblebee/camera-left --right-path bumblebee/camera-right --disparity --input-rectified | cv-cat "file=disp.png;null"
 
 Produce a disparity image stream from the raw data:
- cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --disparity | cv-cat "resize=0.5;view;null"
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.json --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --disparity | cv-cat "resize=0.5;view;null"
 ...this can be quite slow to process.
 
 Produce a stream of rectified image pairs:
- cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "resize=0.5;view;null"
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.json --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --output-rectified | cv-cat "resize=0.5;view;null"
 ...you could use that to write rectified image pairs as png files for processing elsewhere.
 
 Produce a coloured point cloud stream:
- cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.config --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --binary t,3d,3ub,ui --min-disparity=10 | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui
+ cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config config/shrimp.json --left-path bumblebee/camera-left --right-path bumblebee/camera-right --roi 0,1920,0,0,1280,960 --binary t,3d,3ub,ui --min-disparity=10 | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui
 ...also quite slow.
 
 [[https://f.cloud.github.com/assets/2732192/1396392/3cd9d462-3c5f-11e3-84cc-69dbb411d800.png]]
 
-Finally, let's condense the contents from shrimp.config that are required for stereo-to-points.
+Finally, let's condense the contents from shrimp.json that are required for stereo-to-points.
 
 Put the following in a file called 'bumblebee.config'
  camera-right=
