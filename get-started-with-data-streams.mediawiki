@@ -36,14 +36,14 @@ Once downloaded, unzip the data:
 With the multi-sensor dataset, we have included a config file to describe it. Most of the content describes the imagery which is not part of this tutorial.
 
 Take a look at the config file:
- cat config/shrimp.config
+ cat config/shrimp.json
 
 Get a particular entry:
- cat config/shrimp.config | name-value-get sick-v/offset
+ cat config/shrimp.json | name-value-get sick-v/offset
 
 As an aside, there is nothing special about config files: they are just JSON-like name-value pairs. If you prefer JSON or XML, run:
- cat config/shrimp.config | name-value-convert --to json > shrimp.json
- cat config/shrimp.config | name-value-convert --to xml > shrimp.xml
+ cat config/shrimp.json | name-value-convert --to json > shrimp.json
+ cat config/shrimp.json | name-value-convert --to xml > shrimp.xml
 Path-value format often is very useful for extracting values with Linux utilities like grep and cut, e.g. try:
  cat shrimp.json | name-value-convert --from json --to path-value | grep sick-v/offset | cut -d= -f2
 
