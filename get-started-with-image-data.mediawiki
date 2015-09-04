@@ -218,27 +218,27 @@ Finally, let's condense the contents from shrimp.json that are required for ster
 
 Put the following in a file called 'bumblebee.json'
  {
-	"camera-right":
-	{
-		"image-size": "1280,960",
-		"focal-length": "1604.556763,1604.556763",
-		"centre": "645.448181,469.367188",
-		"distortion": "-0.44416,0.23526,0.00127,-0.00017,0.00000",
-		"translation": "-0.239928,0,0",
-		"rotation": "0,0,0",
-		"map": "config/shrimp.bumblebee-right.bin"
-	},
-	"camera-left":
-	{
-		"image-size": "1280,960",
-		"focal-length": "1604.556763,1604.556763",
-		"centre": "645.448181,469.367188",
-		"distortion": "-0.43938,0.21826,-0.00001,0.00076,0.00000",
-		"translation": "0,0,0",
-		"rotation": "0,0,0",
-		"map": "config/shrimp.bumblebee-left.bin"
-	}
-}
+ 	"camera-right":
+ 	{
+ 		"image-size": "1280,960",
+ 		"focal-length": "1604.556763,1604.556763",
+ 		"centre": "645.448181,469.367188",
+ 		"distortion": "-0.44416,0.23526,0.00127,-0.00017,0.00000",
+ 		"translation": "-0.239928,0,0",
+ 		"rotation": "0,0,0",
+ 		"map": "config/shrimp.bumblebee-right.bin"
+ 	},
+ 	"camera-left":
+ 	{
+ 		"image-size": "1280,960",
+ 		"focal-length": "1604.556763,1604.556763",
+ 		"centre": "645.448181,469.367188",
+ 		"distortion": "-0.43938,0.21826,-0.00001,0.00076,0.00000",
+ 		"translation": "0,0,0",
+ 		"rotation": "0,0,0",
+ 		"map": "config/shrimp.bumblebee-left.bin"
+ 	}
+ }
 
 Now view the coloured points again:
  cat bumblebee.bin | cv-cat "bayer=4" | stereo-to-points --config bumblebee.json --left-path camera-left --right-path camera-right --roi 0,1920,0,0,1280,960 --binary t,3d,3ub,ui --min-disparity=10 | view-points --fields t,x,y,z,r,g,b,block --binary t,3d,3ub,ui 
