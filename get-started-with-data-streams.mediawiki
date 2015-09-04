@@ -41,8 +41,7 @@ Take a look at the config file:
 Get a particular entry:
  cat config/shrimp.json | name-value-get sick-v/offset
 
-As an aside, there is nothing special about config files: they are just JSON-like name-value pairs. If you prefer JSON or XML, run:
- cat config/shrimp.json | name-value-convert --to json > shrimp.json
+As an aside, there is nothing special about config files: they are just JSON name-value pairs. If you prefer XML, run:
  cat config/shrimp.json | name-value-convert --to xml > shrimp.xml
 Path-value format often is very useful for extracting values with Linux utilities like grep and cut, e.g. try:
  cat shrimp.json | name-value-convert --from json --to path-value | grep sick-v/offset | cut -d= -f2
