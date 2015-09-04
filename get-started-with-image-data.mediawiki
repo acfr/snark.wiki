@@ -217,7 +217,7 @@ Produce a coloured point cloud stream:
 Finally, let's condense the contents from shrimp.json that are required for stereo-to-points.
 
 Put the following in a file called 'bumblebee.json'
-{
+ {
 	"camera-right":
 	{
 		"image-size": "1280,960",
