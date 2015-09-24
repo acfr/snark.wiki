@@ -1,11 +1,11 @@
 # Using GigE Vision with Snark (Allied Prosilica)
 Step-by-step procedures for configuring the GigE Vision SDK for use with Snark:
 
-Download the SDK from http://www.alliedvisiontec.com/emea/products/legacy.html
+Download the SDK from http://www.alliedvision.com/en/support/software-downloads.html
 
-[linux version](http://www.alliedvisiontec.com/fileadmin/content/PDF/Software/Prosilica_software/Prosilica_SDK/AVT_GigE_SDK_Linux.tgz)
+[linux version](http://www.alliedvision.com/fileadmin/content/software/software/PvAPI/PvAPI_1.28_Linux.tgz)
 
-[windows version](http://www.alliedvisiontec.com/fileadmin/content/PDF/Software/Prosilica_software/Prosilica_SDK/Allied_Vision_Technologies_GigE_SDK_Installer.exe)
+[windows version](http://www.alliedvision.com/fileadmin/content/software/software/PvAPI/PvAPI_win_1.28.exe)
 
 Unpack, copy into a directory (/usr/local/lib/gige, for example)
 
