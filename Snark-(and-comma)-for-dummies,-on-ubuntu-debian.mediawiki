@@ -49,3 +49,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** sudo mkdir /usr/include/qt4/Qt3D
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
+* '''python''': to use python, install python 2.7, numpy 1.9, and python-opencv, then enable python in both comma and snark via ccmake.
+** sudo apt-get install python python-numpy python-opencv
+** If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /usr/local/jenkins, then PYTHONPATH should be set like this: export PYTHONPATH=/usr/local/jenkins/lib/python2.7/dist-packages, where lib/python2.7/dist-packages is a python specific relative path whose value depends on the python version installed and on the OS.
+** To find out what the relative path should be, run this command: python -c "from sys import prefix; from distutils.sysconfig import get_python_lib; print get_python_lib().lstrip(prefix)" 
