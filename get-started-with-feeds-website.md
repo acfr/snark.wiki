@@ -34,9 +34,8 @@ The frontend requires a simple http file server to be installed. It is installed
     cmake $src_dir
     
     # enable the cmake option snark_build_web
-    # enable the cmake option snark_build_web_frontend
-    # enable the cmake option snark_build_web_websocket
-    # configure the cmake option snark_web_frontend_dir
+    # enable the cmake option snark_build_web_feeds
+    # configure the cmake option snark_web_feeds_dir
 
     make
     sudo make install
