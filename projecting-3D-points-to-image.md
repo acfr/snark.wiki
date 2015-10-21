@@ -19,6 +19,7 @@ view dataset:
 
     view-points "cube.csv;fields=x,y,z,label;colour=white;weight=5"
 
+[[images/tutorial-project-3d-points-to-image-cube.png]]
 
 ## Project points in camera frame onto an image
 Suppose we want to project the cube onto an image.
