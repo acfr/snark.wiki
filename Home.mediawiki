@@ -21,7 +21,7 @@ If you already have installed snark (see below), here are some tutorials to demo
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-selecting_temporal_windows_of_data selecting temporal windows of data]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-undistortion undistortion]'''
 ** '''[https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-stereo_processing stereo processing]'''
-** '''[https://github.com/acfr/snark/wiki/projecting-3D-points-to-image]'''
+**'''[[projecting 3D points to image]]'''
 *'''[[get started with feeds website]]'''
 ** '''[[get started with feeds website#point-clouds|point clouds]]'''
 
