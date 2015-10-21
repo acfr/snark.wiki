@@ -19,7 +19,7 @@ view dataset:
 
 Suppose we want to project the cube onto an image.
 
-= Project points in camera frame onto an image =
+# Project points in camera frame onto an image
 
 == Project the points of the cube onto the image plane ==
 
