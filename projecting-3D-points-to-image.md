@@ -20,3 +20,4 @@ To calculate Rays connecting the points to a focus point at 2,0,0 and then proje
 To view the rays and their projection use following command:
 
     view-points "intersections.csv;fields=x,y,z,,,,label;weight=3;colour=yellow" "intersections.csv;shape=line;colour=yellow" "intersections.csv;shape=line;colour=red;fields=,,,first,,second" "intersections.csv;colour=red;fields=,,,,,,label,x,y,z" <(echo 2,0,0,focus)";fields=x,y,z,label;colour=green;weight=10"
+
