@@ -1,5 +1,7 @@
 This tutorial shows how to project 3D points from camera frame to image pixels.
 
+
+### Sample data
 To create sample data points representing a cube run following command:
 
     cat <<eof > cube.csv
@@ -15,13 +17,13 @@ To create sample data points representing a cube run following command:
 
 view dataset:
 
-    view-points "cube.csv;fields=x,y,z,label;colour=white"
+    view-points "cube.csv;fields=x,y,z,label;colour=white;weight=5"
 
+
+## Project points in camera frame onto an image
 Suppose we want to project the cube onto an image.
 
-# Project points in camera frame onto an image
-
-== Project the points of the cube onto the image plane ==
+### Project the points of the cube onto the image plane
 
 Assume that the image is from a camera with focal distance 2. In camera frame, the focal point will have coordinates (0,0,0) and image plane could be defined by point (0,0,-2) and normal (0,0,1).
 
@@ -30,23 +32,23 @@ To project points onto image plane, run:
     cat cube.csv | points-calc plane-intersection --fields=first --plane=0,0,-2,0,0,1 > projected.csv
     view-points "cube.csv;colour=white;weight=5;fields=x,y,z,label" <( echo 0,0,0,F )";colour=green;weight=10;fields=x,y,z,label" "projected.csv;colour=yellow;weight=5;fields=,,,label,x,y,z"
 
-== Convert the points on the image plane to pixel ==
+### Convert the points on the image plane to pixel 
 
-= Project points in world frame onto an image =
+## Project points in world frame onto an image 
 
-== Convert points from world frame to camera frame ==
+### Convert points from world frame to camera frame 
 
 todo: use points-frame
 
-== Project the points of the cube onto the image plane ==
+### Project the points of the cube onto the image plane 
 
 todo
 
-== Convert the points on the image plane to pixel ==
+### Convert the points on the image plane to pixel 
 
 todo
 
-= Distort image =
+## Distort image 
 
 todo?
 
