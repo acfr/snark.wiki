@@ -33,6 +33,47 @@ To project points onto image plane, run:
     view-points "cube.csv;colour=white;weight=5;fields=x,y,z,label" <( echo 0,0,0,F )";colour=green;weight=10;fields=x,y,z,label" "projected.csv;colour=yellow;weight=5;fields=,,,label,x,y,z"
 
 ### Convert the points on the image plane to pixel 
+Here is a sample config for camera:
+
+    cat <<EOF >config.json
+    {
+        "sensor_size":
+        {
+            "x": "12.8",
+            "y": "9.6"
+        },
+        "image_size":
+        {
+            "x": "1280",
+            "y": "960"
+        },
+        "focal_length": "1604.556762695312",
+        "principal_point":
+        {
+            "x": "645.4481811523438",
+            "y": "469.3671875"
+        },
+        "distortion":
+        {
+            "radial":
+            {
+                "k1": "0",
+                "k2": "0",
+                "k3": "0"
+            },
+            "tangential":
+            {
+                "p1": "0",
+                "p2": "0"
+            },
+            "map": ""
+        }
+    }
+    EOF
+
+To convert points from camera frame to image col,row use following command:
+
+    cat projected.csv | image-pinhole to-pixels --config=config.json >pixels.csv
 
 ## Project points in world frame onto an image 
 
