@@ -21,3 +21,5 @@ To view the rays and their projection use following command:
 
     view-points "intersections.csv;fields=x,y,z,,,,label;weight=3;colour=yellow" "intersections.csv;shape=line;colour=yellow" "intersections.csv;shape=line;colour=red;fields=,,,first,,second" "intersections.csv;colour=red;fields=,,,,,,label,x,y,z" <(echo 2,0,0,focus)";fields=x,y,z,label;colour=green;weight=10"
 
+[[images/Screenshot from 2015-10-21 12:05:36.png]]
+
