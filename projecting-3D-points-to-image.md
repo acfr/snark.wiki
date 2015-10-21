@@ -39,8 +39,8 @@ Here is a sample config for camera:
     {
         "sensor_size":
         {
-            "x": "12.8",
-            "y": "9.6"
+            "x": "1.28",
+            "y": "0.96"
         },
         "image_size":
         {
@@ -71,9 +71,10 @@ Here is a sample config for camera:
     }
     EOF
 
-To convert points from camera frame to image col,row use following command:
+To convert points from camera frame to image col,row and view use following command:
 
-    cat projected.csv | image-pinhole to-pixels --config=config.json >pixels.csv
+    cat projected.csv | image-pinhole to-pixels --config=config.json --fields=,,,,x,y,z >pixels.csv
+    view-points "pixels.csv;fields=,,,label,,,,x,y;colour=blue;weight=5"
 
 ## Project points in world frame onto an image 
 
