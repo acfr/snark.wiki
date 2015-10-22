@@ -31,7 +31,10 @@ Assume that the image is from a camera with focal distance 2. In camera frame, t
 To project points onto image plane, run:
 
     cat cube.csv | points-calc plane-intersection --fields=first --plane=0,0,-2,0,0,1 > projected.csv
-    view-points "cube.csv;colour=white;weight=5;fields=x,y,z,label" <( echo 0,0,0,F )";colour=green;weight=10;fields=x,y,z,label" "projected.csv;colour=yellow;weight=5;fields=,,,label,x,y,z"
+    view-points "cube.csv;colour=white;weight=5;fields=x,y,z,label"\
+        <( echo 0,0,0,F )";colour=green;weight=10;fields=x,y,z,label"\
+        "projected.csv;colour=yellow;weight=5;fields=,,,label,x,y,z" \
+        "projected.csv;shape=line;colour=yellow;fields=first,id,second"
 
 [[images/tutorial-project-3d-points-to-image-projected.png]]
 ### Convert the points on the image plane to pixel 
