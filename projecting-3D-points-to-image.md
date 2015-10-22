@@ -76,8 +76,11 @@ Here is a sample config for camera:
 To convert points from camera frame to image col,row and view use following command:
 
     cat projected.csv | image-pinhole to-pixels --config=config.json --fields=,,,,x,y,z >pixels.csv
-    view-points "pixels.csv;fields=,,,label,,,,x,y;colour=blue;weight=5"
+    csv-to-svg header --width=1280 --height=960 --viewbox "0 0 1280 960" >pixels.svg
+    cat pixels.csv | csv-to-svg point --fields=,,,,,,,x,y --colour=blue >>pixels.svg
+    csv-to-svg footer >>pixels.svg
 
+[[images/pixels.svg]]
 ## Project points in world frame onto an image 
 
 ### Convert points from world frame to camera frame 
