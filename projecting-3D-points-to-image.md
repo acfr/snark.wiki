@@ -7,7 +7,7 @@ This tutorial shows how to project 3D points from camera frame to image pixels.
 + [ Project points in world frame onto an image  ]	(#Project points in world frame onto an image )  
 * [ Convert points from world frame to camera frame  ]	(#Convert points from world frame to camera frame )  
 * [ Project the points onto the image plane  ]	(#Project the points onto the image plane )  
-+ [ Distort image  ]	(#Distort image )  
++ [ Distort image  ](#Distort image )  
 
 
 ### Sample data
