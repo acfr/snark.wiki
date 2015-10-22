@@ -80,7 +80,7 @@ To convert points from camera frame to image col,row and view use following comm
     cat pixels.csv | csv-to-svg point --fields=,,,,,,,x,y --colour=blue >>pixels.svg
     csv-to-svg footer >>pixels.svg
 
-[[images/pixels.svg]]
+[[images/pixels.png]]
 ## Project points in world frame onto an image 
 
 ### Convert points from world frame to camera frame 
