@@ -102,16 +102,3 @@ todo
 
 todo?
 
-
-
-Then, 
-
-To calculate rays connecting the points to a focus point at 2,0,0 and then project on a plane at 4,0,0 and perpendicular to x axis, we use points-calc plane-intersection as below:
-
-    cat cube.csv | csv-paste - value=2,0,0 line-number | points-calc plane-intersection --fields first,second --plane 4,0,0,1,0,0 > intersections.csv
-
-To view the rays and their projection use following command:
-
-    view-points "intersections.csv;fields=x,y,z,,,,label;weight=3;colour=yellow" "intersections.csv;shape=line;colour=yellow" "intersections.csv;shape=line;colour=red;fields=,,,first,,second" "intersections.csv;colour=red;fields=,,,,,,label,x,y,z" <(echo 2,0,0,focus)";fields=x,y,z,label;colour=green;weight=10"
-
-[[images/Screenshot from 2015-10-21 12:05:36.png]]
