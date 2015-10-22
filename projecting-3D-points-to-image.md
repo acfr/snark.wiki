@@ -125,6 +125,6 @@ To convert points from camera frame to image col,row and view use following comm
 
 [[images/pixels2.png]]
 
-## Distort image 
+## A real-life example
 
-todo?
+todo
