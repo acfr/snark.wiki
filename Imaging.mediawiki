@@ -13,8 +13,11 @@
 * '''region_properties''': ...
 
 == utilities ==
+* '''csv-to-svg''': take csv points and other primitives, convert to svg (although implemented not in snark/imaging, but in snark/render)
 * '''cv-cat''': aquire from camera, transform, filter, and view cv::Mat-style images on the fly
 * '''image-accumulate''': accumulate cv::Mat-style images from the streams of numbers
+* '''image-from-csv''': take pixels as csv, output cv-cat-style image
+* '''image-to-csv''': take cv-cat-style image, output pixels as csv
 * '''image-pinhole''': operations on pinhole camera images
 * '''stereo-to-points''': use opencv to produce rectified images, disparity images or point clouds
 
