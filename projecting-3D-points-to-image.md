@@ -98,7 +98,7 @@ We use points-frame to map from world to camera in this example camera is at -10
     cat cube.csv | points-frame --fields=x,y,z --to="$(echo "-10,-10,-10,30,0,30" | csv-units --from degrees --to radians --fields=,,,roll,pitch,yaw)" > points.csv
     echo "0,0,0,C" | view-points --fields=x,y,z,label --colour=yellow --weight=5 "points.csv;fields=x,y,z,label;colour=cyan;weight=5" "axis.csv;shape=line;fields=first,second,id"
 
-[[images/tutorial-project-3d-points-to-image-points.png]]
+[[images/tutorial-project-3d-points-to-image-points2.png]]
 
 ### Project the points onto the image plane 
 
