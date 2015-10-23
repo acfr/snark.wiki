@@ -126,4 +126,10 @@ To convert points from camera frame to image col,row and view use following comm
 
 ## A real-life example
 
-todo
+This example maps lidar 3D points to camera image and views them as overlay
+
+### Translate from lidar to camera framework
+
+    source $(which comma-application-util)
+    comma_path_value_to_var --prefix=config < <(cat shrimp.json | name-value-convert --from=json --to=path-value) 
+    cat velodyne.bin | points-frame --binary="t,5d,2ui,t" --fields=",x,y,z" --from="$config_velodyne_offset" --to="$config_ladybug_offset" --discard
