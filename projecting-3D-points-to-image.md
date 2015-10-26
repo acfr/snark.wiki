@@ -147,7 +147,10 @@ To convert points from camera frame to image col,row and view use following comm
 
 ## A real-life example
 
-This example maps lidar 3D points to camera image and views them as overlay
+This example maps lidar 3D points to camera image and views them as overlay  
+The data files are available from:  
+http://perception.acfr.usyd.edu.au/data/samples/tutorial/points-project.zip  
+which contains velodyne.bin (lidar sample data) and a png file from cameras  
 
 ### config.json
 
