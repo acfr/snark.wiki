@@ -79,6 +79,7 @@ To project points onto image plane, run:
         "projected.csv;shape=line;colour=yellow;fields=first,id,second"
 
 [[images/tutorial-project-3d-points-to-image-projected.png]]
+
 ### Convert the points on the image plane to pixel 
 
 To convert points from camera frame to image col,row and view use following command, with camera config sample above:
@@ -107,11 +108,17 @@ Assume that the image is from a camera with focal distance 0.4. In camera frame,
 To project points onto image plane, run:
 
     cat "points.csv" | points-calc plane-intersection --fields=first --plane="0,0,-0.4,0,0,1" > projected.csv
-    view-points "points.csv;colour=white;weight=5;fields=x,y,z,label"\
-        <( echo 0,0,0,F )";colour=green;weight=10;fields=x,y,z,label"\
-        "projected.csv;colour=yellow;weight=5;fields=,,,label,x,y,z" \
-        "projected.csv;shape=line;colour=yellow;fields=first,id,second" \
-        "axis.csv;shape=line;fields=first,second,id" &
+
+to view projected points in world frame run these commands:
+
+    cat "projected.csv" | points-frame --fields="x,y,z" --to="$(echo "10,10,10,-30,0,-30" | csv-units --from degrees --to radians --fields=,,,roll,pitch,yaw)"  \
+        | points-frame --fields=",,,,x,y,z" --to="$(echo "10,10,10,-30,0,-30" | csv-units --from degrees --to radians --fields=,,,roll,pitch,yaw)" >"projected-world.csv"
+
+    view-points "cube.csv;colour=white;weight=5;fields=x,y,z,label"\
+        <( echo 0,0,0,F | points_to_world )";colour=green;weight=10;fields=x,y,z,label"\
+        "projected-world.csv;colour=yellow;weight=5;fields=,,,label,x,y,z" \
+        "projected-world.csv;shape=line;colour=yellow;fields=first,id,second"\
+        "axis.csv;shape=line;fields=first,second,id"
 
 
 [[images/tutorial-project-3d-points-to-image-projected2.png]]
