@@ -1,5 +1,19 @@
 This tutorial shows how to project 3D points from camera frame to image pixels.
 
+* [Sample data](#sample-data)
+* [Project points in camera frame onto an image](#project-points-in-camera-frame-onto-an-image)
+    * [Project the points of the cube onto the image plane](#project-the-points-of-the-cube-onto-the-image-plane)
+    * [Convert the points on the image plane to pixel](#convert-the-points-on-the-image-plane-to-pixel)
+* [Project points in world frame onto an image](#project-points-in-world-frame-onto-an-image)
+    * [Convert points from world frame to camera frame](#convert-points-from-world-frame-to-camera-frame)
+    * [Project the points onto the image plane](#project-the-points-onto-the-image-plane)
+* [A real-life example](#a-real-life-example)
+    * [config.json](#configjson)
+    * [Translate from lidar to camera framework](#translate-from-lidar-to-camera-framework)
+    * [Project points to pixel](#project-points-to-pixel)
+    * [Putting all together](#putting-all-together)
+
+
 ### Sample data
 To create sample data points representing a cube run following command:
 
