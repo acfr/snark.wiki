@@ -296,7 +296,7 @@ Then it converts from 3D to pixel row,col and using image-pinhole to-pixels whic
     }
 
 ### Putting all together
-This script calls point project for each camera and views them on top of the image
+This script calls point project for each camera and views them on top of the image. The points are overlaid on the image and each points colour indicates its distance from the camera.
 
     rm projected
     for i in {0..5}; do
@@ -305,9 +305,11 @@ This script calls point project for each camera and views them on top of the ima
     done
 
     echo -6160,1616,5,$(math-deg2rad 180),0,0  \
-        | view-points "-;fields=x,y,z,roll,pitch,yaw;shape=20130813T035249.990303.png,1" \
-            "projected;binary=t,3d;fields=,x,y,scalar;point-size=3;colour=2:20,hot"
+        | view-points "projected;binary=t,3d;fields=,x,y,scalar;point-size=3;colour=2:20,hot"\
+        "-;fields=x,y,z,roll,pitch,yaw;shape=20130813T035249.990303.png,1"
+            
 
 
-[[images/real-sample.png]]
+[[images/real-example-1.png]]
 
+[[images/real-example-2.png]]
