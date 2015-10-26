@@ -121,7 +121,7 @@ to view projected points in world frame run these commands:
         "axis.csv;shape=line;fields=first,second,id"
 
 
-[[images/tutorial-project-3d-points-to-image-projected2.png]]
+[[images/projected-world.png]]
 To convert points from camera frame to image col,row and view use following command, with camera config sample above:
 
     cat projected.csv | image-pinhole to-pixels --config=config.json --fields=,,,,x,y,z >pixels.csv
