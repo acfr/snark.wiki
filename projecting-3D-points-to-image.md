@@ -11,7 +11,7 @@ This tutorial shows how to project 3D points from camera frame to image pixels.
     * [config.json](#configjson)
     * [Translate from lidar to camera framework](#translate-from-lidar-to-camera-framework)
     * [Project points to pixel](#project-points-to-pixel)
-    * [Putting all together](#putting-all-together)
+    * [Putting it all together](#putting-it-all-together)
 
 
 ### Sample data
@@ -309,7 +309,7 @@ Then it converts from 3D to pixel row,col and using image-pinhole to-pixels whic
             | points-frame --binary="t,3d" --fields=,x,y --to="$(bc <<< "${i} * 1232"),0,0,0,0,0"
     }
 
-### Putting all together
+### Putting it all together
 This script calls point project for each camera and views them on top of the image. The points are overlaid on the image and each points colour indicates its distance from the camera.
 
     rm projected
