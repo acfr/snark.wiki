@@ -121,7 +121,7 @@ to view projected points in world frame run these commands:
         "axis.csv;shape=line;fields=first,second,id"
 
 
-[[images/tutorial-project-3d-points-to-image-projected2.png]]
+[[images/projected-world.png]]
 To convert points from camera frame to image col,row and view use following command, with camera config sample above:
 
     cat projected.csv | image-pinhole to-pixels --config=config.json --fields=,,,,x,y,z >pixels.csv
@@ -135,8 +135,181 @@ To convert points from camera frame to image col,row and view use following comm
 
 This example maps lidar 3D points to camera image and views them as overlay
 
+### config.json
+
+This configuration file is used for following examples:
+
+    {
+        "velodyne":
+        {
+            "offset": "0.0215,0.0026,-0.8822,-0.0014,0.0087,3.1143",
+        },
+        "ladybug":
+        {
+            "offset": "0.0064,0,-1.2508,3.14159,-0.05,0.0",
+            "camera-0":
+            {
+                "offset": "0.042,-0.002,0.0,-1.575,-0.004,-1.573",
+                "focal-length": "403.431",
+                "image_size":
+                {
+                    "x": "1616",
+                    "y": "1232"
+                },
+                "principal_point":
+                {
+                    "x": "811.810",
+                    "y": "621"
+                },
+                "distortion":
+                {
+                    "map": "/usr/local/etc/shrimp.ladybug.camera-0.bin"
+                }
+            },
+            "camera-1":
+            {
+                "offset": "0.011,-0.04,0.0,-1.571,0.001,-2.832",
+                "focal-length": "410.810",
+                "image_size":
+                {
+                    "x": "1616",
+                    "y": "1232"
+                },
+                "principal_point":
+                {
+                    "x": "810.002",
+                    "y": "623"
+                },
+                "distortion":
+                {
+                    "map": "/usr/local/etc/shrimp.ladybug.camera-1.bin"
+                }
+            },
+            "camera-2":
+            {
+                "offset": "-0.035,-0.023,0.0,-1.571,0.005,2.197",
+                "focal-length": "412.206",
+                "image_size":
+                {
+                    "x": "1616",
+                    "y": "1232"
+                },
+                "principal_point":
+                {
+                    "x": "810.771",
+                    "y": "628"
+                },
+                "distortion":
+                {
+                    "map": "/usr/local/etc/shrimp.ladybug.camera-2.bin"
+                }
+            },
+            "camera-3":
+            {
+                "offset": "-0.033,0.026,0.0,-1.572,0.004,0.94",
+                "focal-length": "409.433",
+                "image_size":
+                {
+                    "x": "1616",
+                    "y": "1232"
+                },
+                "principal_point":
+                {
+                    "x": "816.045",
+                    "y": "609"
+                },
+                "distortion":
+                {
+                    "map": "/usr/local/etc/shrimp.ladybug.camera-3.bin"
+                }
+            },
+            "camera-4":
+            {
+                "offset": "0.015,0.039,0.0,-1.577,-0.003,-0.317",
+                "focal-length": "404.472",
+                "image_size":
+                {
+                    "x": "1616",
+                    "y": "1232"
+                },
+                "principal_point":
+                {
+                    "x": "826.407",
+                    "y": "627"
+                },
+                "distortion":
+                {
+                    "map": "/usr/local/etc/shrimp.ladybug.camera-4.bin"
+                }
+            },
+            "camera-5":
+            {
+                "offset": "0.001,-0.001,0.062,0.002,0.003,-1.57",
+                "focal-length": "408.488",
+                "image_size":
+                {
+                    "x": "1616",
+                    "y": "1232"
+                },
+                "principal_point":
+                {
+                    "x": "802.263",
+                    "y": "617"
+                },
+                "distortion":
+                {
+                    "map": "/usr/local/etc/shrimp.ladybug.camera-5.bin"
+                }
+            }
+        }
+    }
+
+
 ### Translate from lidar to camera framework
 
+Camera position and relative rotation is available in config.json for each camera. First we translate from lidar to camera framework using points-frame
+
     source $(which comma-application-util)
-    comma_path_value_to_var --prefix=config < <(cat shrimp.json | name-value-convert --from=json --to=path-value) 
-    cat velodyne.bin | points-frame --binary="t,5d,2ui,t" --fields=",x,y,z" --from="$config_velodyne_offset" --to="$config_ladybug_offset" --discard
+    comma_path_value_to_var --prefix=config < <(cat config.json | name-value-convert --from=json --to=path-value) 
+    cat velodyne.bin | points-frame --binary="t,5d,2ui,t" --fields=",x,y,z" --from="$config_velodyne_offset" --to="$config_ladybug_offset" --discard >tmp.bin
+
+### Project points to pixel
+
+Following function will project 3D points from world frame to pixels for a particular camera. There are six cameras to provide round view. The function parameter is camera number (between 0 and 5).  
+It first converts to this particular cameras frame work then (removing points behind the camera) projects them through camera using plane-intersection and the focal point. The plane is specified as perpendicular to z axis and at focal_length (in pixels) distance from focus point (0,0,0 in camera frame).  
+Then it converts from 3D to pixel row,col and using image-pinhole to-pixels which also distorts the image using distortion map file. Finally it offsets the pixels based on camera number for the final viewing as a mosaic.
+
+    function project_to_pixels()
+    {
+        local i="$1"
+        format="t,5d,2ui,t"
+        fields=",x,y,z"
+        offset="config_ladybug_camera_${i}_offset"
+        focal_length="config_ladybug_camera_${i}_focal_length"
+        echo "cam offset: ${!offset} focal length ${!focal_length}" >&2
+        points-frame --binary="$format" --fields="$fields" --to="${!offset}" \
+            | csv-select --binary="$format" --fields=,,,z "z;greater=0" \
+            | points-calc plane-intersection --binary="$format" --fields=",first/y,first/x,first/z" --plane="0,0,${!focal_length},0,0,1" \
+            | image-pinhole to-pixels --binary="$format,3d" --fields=",,,,,,,,,x,y,z" --config="config.json#ladybug/camera-${i}" $2 --verbose \
+            | csv-shuffle --binary="$format,5d" --fields=t,,,z,,,,,,,,,y,x --output=t,x,y,z \
+            | points-frame --binary="t,3d" --fields=,x,y --to="$(bc <<< "${i} * 1232"),0,0,0,0,0"
+    }
+
+### Putting all together
+This script calls point project for each camera and views them on top of the image. The points are overlaid on the image and each points colour indicates its distance from the camera.
+
+    rm projected
+    for i in {0..5}; do
+        echo new $i
+        cat tmp.bin | project_to_pixels $i >>projected
+    done
+
+    echo -6160,1616,5,$(math-deg2rad 180),0,0  \
+        | view-points "projected;binary=t,3d;fields=,x,y,scalar;point-size=3;colour=2:20,hot"\
+        "-;fields=x,y,z,roll,pitch,yaw;shape=20130813T035249.990303.png,1"
+            
+
+
+[[images/real-example-1.png]]
+
+[[images/real-example-2.png]]
