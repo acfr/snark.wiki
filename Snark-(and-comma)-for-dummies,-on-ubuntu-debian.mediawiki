@@ -2,7 +2,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 
 * install comma dependencies, essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost1.53-all-dev
 ** install comma dependencies, optionally (some parts of comma may not build, if enabled in cmake): sudo apt-get install libzmq-dev python python-dev
-* install snark dependencies (most of them are not required, if corresponding snark components are disabled): sudo apt-get install libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev libqt5-dev libpcap-dev libeigen3-dev
+* install snark dependencies (most of them are not required, if corresponding snark components are disabled): sudo apt-get install libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev qt5-default libpcap-dev libeigen3-dev
 * install comma
 ** cd ~/src/
 ** git clone https://github.com/acfr/comma.git
@@ -49,6 +49,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** sudo mkdir /usr/include/qt4/Qt3D
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
+** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
 
 '''python'''
 
