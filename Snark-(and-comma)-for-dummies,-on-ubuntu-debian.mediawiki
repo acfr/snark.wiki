@@ -41,7 +41,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** ./b2
 ** sudo ./b2 install
 * '''Eigen''': sudo apt-get install libeigen3-dev (if snark does not compile, it most likely means your eigen is out of date; then please sudo apt-get remove libeigen3-dev and then install the latest release of eigen from source: http://eigen.tuxfamily.org/index.php?title=Main_Page)
-* '''qt''': if you intend to use '''snark/graphics''', and for some reason cannot use the qt5.5 or higher, you will need to install '''qt3d''':
+* '''qt''': if you intend to use '''snark/graphics''', due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time); if your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5); you also will need to install '''qt3d''':
 ** install '''qt4''' or '''qt5''': sudo apt-get install libqt4-dev (or libqt5-dev)
 ** cd ~/src/
 ** git clone https://github.com/acfr/qt3d.git
