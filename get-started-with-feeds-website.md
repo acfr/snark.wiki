@@ -131,18 +131,26 @@ Simulate IR feed if required:
 
     {
         "host": "http://localhost:7000",
-        "ir":
+        "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
+        "feeds":
         {
-            "type": "image"
+            "ir":
+            {
+                "type": "image"
+            }
         }
     }
 
-* host - URL to feed source, in this setup it is the URL to `snark-webframes` on the backend
-* ir - name of the feed
-* type - type of data to be displayed (options: image, text, graph)
+
+* host: URL to feed source, in this setup it is the URL to `snark-webframes` on the backend
+* bing_maps_key: 
+* ir: name of the feed
+* type: type of data to be displayed (options: image, text, graph, track, map)
     * image: any browser-supported image format
     * text: plain text
     * graph: the data received is expected to be a single numerical value which will be graphed
+    * track: data received is plotted over an optional image; expected format: x,y
+    * map: alternate implementation of track, is able to plot data over maps (Bing Maps)
 
 optional:
 * url - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
@@ -200,13 +208,69 @@ each feed block may contain refresh options:
         ]
     }
 
-* min: graph min value
-* max: graph max value
+* min: graph min value (default: 0)
+* max: graph max value (default: 100)
 * units: units to display on graph
 * thresholds: array of thresholds
     * value: received values less than or equal to this value will colored by the corresponding color
     * color: any css recognized color string
     * alert: true or false, enables alert if a received value falls within this threshold
+
+`"type": "track"` options:
+
+    "track":
+    {
+        "image": <url>,
+        "extent": <array|url>,
+        "scale": <number>,
+        "trail": true|false,
+        "draw_interval": <number>,
+        "alpha_step": <number>,
+        "radius": <number>,
+        "fill: <color>,
+        "stroke": <color>,
+        "stroke_width": <number>
+    }
+
+* image: url of image
+* extent: extent of image as an array "[min x, min y, max x, max y]" or url to a csv or world file (default: [0, 0, image.width, image.height])
+* scale: image scale in % (default: 100)
+* trail: show trailing points (default: false)
+* draw_interval: canvas is constantly redrawn at this interval in milliseconds (default: 100)
+* alpha_step: alpha decrement step on each draw to create a fade out; values between 0 and 1 (deafult: 0)
+* radius: radius of each track point, (default: 5)
+* fill: fill color (default: "#10a81a")
+* stroke: stroke color (default: "#3aee23")
+* stroke_width: stroke width (default: 2)
+
+`"type": "map"` options:
+
+    "map":
+    {
+        "imagerset_set": "Aerial"|"AerialWithLabels"|"Road",
+        "image": <url>,
+        "extent": <array|url>,
+        "follow": true|false,
+        "trail": true|false,
+        "draw_interval": <number>,
+        "alpha_step": <number>,
+        "radius": <number>,
+        "fill: <color>,
+        "stroke": <color>,
+        "stroke_width": <number>
+    }
+
+* imagery_set: Bing Maps imagery set Aerial, AerialWithLabels, Road (default: "Road")
+* image: optional url of image to use instead of maps
+* extent: extent of image as an array "[min x, min y, max x, max y]" or url to a csv or world file (default: [0, 0, image.width, image.height])
+* follow: re-center map on each new track point (default: false)
+* trail: show trailing points (default: false)
+* draw_interval: canvas is constantly redrawn at this interval in milliseconds (default: 100)
+* alpha_step: alpha decrement step on each draw to create a fade out; values between 0 and 1 (deafult: 0)
+* radius: radius of each track point, (default: 5)
+* fill: fill color (default: "#10a81a")
+* stroke: stroke color (default: "#3aee23")
+* stroke_width: stroke width (default: 2)
 
 ### streaming example
 
@@ -226,10 +290,10 @@ each feed block may contain refresh options:
 
     "stream":
     {
-        "autoplay": false
+        "autoplay": true|false
     }
 
-* autoplay: true or false, autoplay stream on load
+* autoplay: autoplay stream on load (default: false)
 
 ## view
 
