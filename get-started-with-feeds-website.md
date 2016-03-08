@@ -247,7 +247,7 @@ each feed block may contain refresh options:
 
     "map":
     {
-        "imagerset_set": "Aerial"|"AerialWithLabels"|"Road",
+        "imagery_set": "Aerial"|"AerialWithLabels"|"Road",
         "image": <url>,
         "extent": <array|url>,
         "follow": true|false,
