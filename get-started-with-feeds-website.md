@@ -281,6 +281,10 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
 
     "grid":
     {
+        "axis_width": <number>,
+        "step_length": <number>,
+        "x_offset": <number>,
+        "y_offset": <number>,
         "x":
         {
             "min": <number>,
@@ -301,12 +305,18 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
             "color": <color>,
             "width": <number>
         },
-        "axis_width": <number>,
-        "step_length": <number>,
-        "x_offset": <number>,
-        "y_offset": <number>
+        "labels":
+        {
+            "show": true|false,
+            "color": <color>,
+            "font": <font>
+        }
     }
 
+* axis_width: x-/y-axis width (default: 2)
+* step_length: length of each step on the axis (default: 5)
+* x_offset: x offset in pixels (default: 0)
+* y_offset: y offset in pixels (default: 0)
 * x: x-axis options
   * min: min x value (default: 0)
   * max: max x value (default: 10)
@@ -321,10 +331,10 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
   * show: show grid lines (default: true)
   * color: grid line color (default: rgba(100, 100, 100, 0.4))
   * width: grid line width (default: 1)
-* axis_width: x-/y-axis width (default: 2)
-* step_length: length of each step on the axis (default: 5)
-* x_offset: x offset in pixels (default: 0)
-* y_offset: y offset in pixels (default: 0)
+* labels: label options
+  * show: show labels (default: true)
+  * color: label color (default: rgba(0, 0, 0, 0.9))
+  * font: label font (default: '18px sans-serif')
 
 ### streaming example
 
