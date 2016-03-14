@@ -17,7 +17,7 @@ See the [example setup - backend](#backend-1) section for configuration file syn
 
 Streaming images is supported through the use of websockets. This project uses [websocketd](http://websocketd.com).
 
-The `snark-frames` websocketd endpoint uses the same 3 configuration files above to connect and stream live data.
+The `snark-image-frames` websocketd endpoint uses the same 3 configuration files above to connect and stream live data.
 
 ## frontend
 
@@ -99,16 +99,19 @@ Start snark-webframes:
 
     snark-webframes --config=/usr/local/etc/example/web.backend.json --publish-config=/usr/local/etc/example/publish.json --robot-config=/usr/local/etc/example/robot.json --port=7000
 
-### streaming through websocketd
+### streaming images through websocketd
 
-/usr/local/etc/websocketd/snark-frames.json
+/usr/local/etc/websocketd.json
 
     {
-        "config":
+        "snark-image-frames":
         {
-            "backend": "/usr/local/etc/example/web.backend.json",
-            "robot": "/usr/local/etc/example/robot.json",
-            "publish": "/usr/local/etc/example/publish.json"
+            "config":
+            {
+                "backend": "/usr/local/etc/example/web.backend.json",
+                "robot": "/usr/local/etc/example/robot.json",
+                "publish": "/usr/local/etc/example/publish.json"
+            }
         }
     }
 
@@ -328,14 +331,14 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
 \<web_root>/feeds/config/stream.web.frontend.json
 
     {
-        "websocket": "ws://localhost:8888/snark-frames",
+        "websocket": "ws://localhost:8888/snark-image-frames",
         "ir":
         {
             "type": "stream"
         }
     }
 
-* websocket - URL to websocket server, in this setup it is the URL to websocketd on the backend using the snark-frames endpoint
+* websocket - URL to websocket server, in this setup it is the URL to websocketd on the backend using the snark-image-frames endpoint
 
 `"type": "stream"` options:
 
