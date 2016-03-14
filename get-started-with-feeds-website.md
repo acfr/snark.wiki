@@ -272,6 +272,57 @@ each feed block may contain refresh options:
 * stroke: stroke color (default: "#3aee23")
 * stroke_width: stroke width (default: 2)
 
+`grid` options:
+
+feeds of type "image", "track" or "stream" may optionally have a grid displayed
+
+    "grid":
+    {
+        "x":
+        {
+            "min": <number>,
+            "max": <number>,
+            "step": <number>,
+            "color": <color>
+        },
+        "y":
+        {
+            "min": <number>,
+            "max": <number>,
+            "step": <number>,
+            "color": <color>
+        },
+        "grid_lines":
+        {
+            "show": true|false,
+            "color": <color>,
+            "width": <number>
+        },
+        "axis_width": <number>,
+        "step_length": <number>,
+        "x_offset": <number>,
+        "y_offset": <number>
+    }
+
+* x: x-axis options
+  * min: min x value (default: 0)
+  * max: max x value (default: 10)
+  * step: x value steps relative to 0 (default: 1)
+  * color: x axis color (default: rgba(255, 0, 0, 0.5))
+* y: y-axis options
+  * min: min y value (default: 0)
+  * max: max y value (default: 10)
+  * step: y value steps relative to 0 (default: 1)
+  * color: y axis color (default: rgba(255, 0, 0, 0.5))
+* grid_lines: grid line options
+  * show: show grid lines (default: true)
+  * color: grid line color (default: rgba(100, 100, 100, 0.4))
+  * width: grid line width (default: 1)
+* axis_width: x-/y-axis width (default: 2)
+* step_length: length of each step on the axis (default: 5)
+* x_offset: x offset in pixels (default: 0)
+* y_offset: y offset in pixels (default: 0)
+
 ### streaming example
 
 \<web_root>/feeds/config/stream.web.frontend.json
