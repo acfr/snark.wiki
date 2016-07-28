@@ -51,6 +51,8 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 ** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
+* '''graphics card driver''': A fresh Ubuntu install will set graphics card driver to a generic xorg Nouvueav
+ which doesn't have the required GL version for view-points. To change the driver, open Software & Updates from system settings and under Additional Drivers select the latest version of propriety driver for your graphics card then select Apply Changes
 
 '''python'''
 
