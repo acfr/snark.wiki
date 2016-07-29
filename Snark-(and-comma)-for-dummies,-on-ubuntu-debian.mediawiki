@@ -1,4 +1,4 @@
-This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
+== Ubuntu 14.04 and Debian 7.0 (Wheezy) ==
 
 * install comma dependencies, essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
 ** install comma dependencies, optionally (some parts of comma may not build, if enabled in cmake): sudo apt-get install libzmq-dev python python-dev
@@ -33,7 +33,7 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 **** echo 1,1,1 >> test.csv
 **** view-points test.csv --weight=5 (you should see 8 3d points forming a cube)
 
-'''notes'''
+== notes ==
 * '''boost''': minimum required version of boost: 1.53. Obviously, if you want higher version, run: sudo apt-get install libboost<version>-all-dev Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev (libboost1.49-all-dev on Debian wheezy)). Or compile from source:
 ** download
 ** extract
@@ -51,9 +51,8 @@ This guide has been tested on Ubuntu 13.04 and Debian 7.0 (Wheezy)
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 ** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
-* '''graphics card driver''': A fresh Ubuntu install will set graphics card driver to a generic xorg Nouvuea which doesn't have the required GL version for view-points. To change the driver, open Software & Updates from system settings and under Additional Drivers select the latest version of propriety driver for your graphics card then select Apply Changes
 
-'''python'''
+== python ==
 
 To use python, install python 2.7, numpy 1.9, and python-opencv, then enable python in both comma and snark via ccmake.
   sudo apt-get install python python-numpy python-opencv
@@ -61,3 +60,8 @@ If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /usr/lo
   export PYTHONPATH=/usr/local/jenkins/lib/python2.7/dist-packages
 where lib/python2.7/dist-packages is a python specific relative path that depends on the python version and the OS. To find out what the relative path should be, run this command:
   python -c "import sys, distutils.sysconfig; print distutils.sysconfig.get_python_lib().lstrip(sys.prefix)" 
+
+== Ubuntu 16.04 ==
+Additionally to the sections above:
+* building '''graphics''':
+** '''graphics card driver''': A fresh Ubuntu install will set graphics card driver to a generic xorg Nouvuea which doesn't have the required GL version for view-points. To change the driver, open Software & Updates from system settings and under Additional Drivers select the latest version of propriety driver for your graphics card then select Apply Changes
