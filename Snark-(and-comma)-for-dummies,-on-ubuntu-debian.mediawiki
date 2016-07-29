@@ -33,7 +33,7 @@
 **** echo 1,1,1 >> test.csv
 **** view-points test.csv --weight=5 (you should see 8 3d points forming a cube)
 
-== notes ==
+=== notes ===
 * '''boost''': minimum required version of boost: 1.53. Obviously, if you want higher version, run: sudo apt-get install libboost<version>-all-dev Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev (libboost1.49-all-dev on Debian wheezy)). Or compile from source:
 ** download
 ** extract
@@ -52,7 +52,7 @@
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 ** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
 
-== python ==
+=== python ===
 
 To use python, install python 2.7, numpy 1.9, and python-opencv, then enable python in both comma and snark via ccmake.
   sudo apt-get install python python-numpy python-opencv
