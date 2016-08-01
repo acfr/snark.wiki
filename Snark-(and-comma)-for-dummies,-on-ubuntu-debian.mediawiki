@@ -1,7 +1,10 @@
 == Ubuntu 14.04 and Debian 7.0 (Wheezy) ==
 
-* install comma dependencies, essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
-** install comma dependencies, optionally (some parts of comma may not build, if enabled in cmake): sudo apt-get install libzmq-dev python python-dev
+* install comma dependencies
+** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
+** if you plan to use '''zmq applications''': sudo apt-get install libzmq-dev
+** if you plan to use '''python modules and applications''': python python-dev
+** if you plan to use comma '''bash utilities''': ???
 * install snark dependencies (most of them are not required, if corresponding snark components are disabled): sudo apt-get install libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev qt5-default libpcap-dev libeigen3-dev qtquick1-5-dev
 * if using Qt5, install Qt3D and dependencies: sudo apt-get install qt3d5-dev qtdeclarative5-dev
 * install comma
