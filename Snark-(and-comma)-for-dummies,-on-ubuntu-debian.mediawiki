@@ -4,7 +4,10 @@
 ** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
 ** if you plan to use '''zmq applications''': sudo apt-get install libzmq-dev
 ** if you plan to use '''python modules and applications''': python python-dev
-** if you plan to use comma '''bash utilities''': ???
+** if you plan to use comma '''bash utilities''':
+*** to use fancier signal handling:
+**** '''before''' running cmake first time on '''comma''': sudo apt-get install libprocps4-dev
+
 * install snark dependencies (most of them are not required, if corresponding snark components are disabled): sudo apt-get install libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev qt5-default libpcap-dev libeigen3-dev qtquick1-5-dev
 * if using Qt5, install Qt3D and dependencies: sudo apt-get install qt3d5-dev qtdeclarative5-dev
 * install comma
@@ -54,8 +57,6 @@
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 ** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
-* '''comma: fancier signal handling''':
-** '''before''' running cmake first time on '''comma''': sudo apt-get install libprocps4-dev
 
 === python ===
 
