@@ -1,7 +1,7 @@
 == Ubuntu 14.04 and Debian 7.0 (Wheezy) ==
 
 * install comma dependencies
-** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev libprocps4-dev
+** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
 ** if you plan to use '''zmq applications''': sudo apt-get install libzmq-dev
 ** if you plan to use '''python modules and applications''': python python-dev
 ** if you plan to use comma '''bash utilities''': ???
@@ -54,6 +54,8 @@
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
 ** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
+* '''comma: fancier signal handling''':
+** '''before''' running cmake first time on '''comma''': sudo apt-get install libprocps4-dev
 
 === python ===
 
