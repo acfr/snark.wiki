@@ -3,7 +3,7 @@
 * install comma dependencies
 ** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
 ** if you plan to use '''zmq applications''': sudo apt-get install libzmq-dev
-** if you plan to use '''python modules and applications''': python python-dev
+** if you plan to use '''python modules and applications''': sudo apt-get install python python-dev
 ** if you plan to use comma '''bash utilities''':
 *** full-fledged '''comma-timeout-group''': '''before''' running cmake first time on '''comma''': sudo apt-get install libprocps4-dev
 *** '''comma-test-run''' with '''junit''' support: sudo apt-get install recode
