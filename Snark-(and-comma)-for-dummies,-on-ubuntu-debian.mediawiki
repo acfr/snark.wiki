@@ -1,7 +1,7 @@
 == Ubuntu 14.04 and Debian 7.0 (Wheezy) ==
 
 * install comma dependencies
-** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
+** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev libprocps4-dev
 ** if you plan to use '''zmq applications''': sudo apt-get install libzmq-dev
 ** if you plan to use '''python modules and applications''': python python-dev
 ** if you plan to use comma '''bash utilities''': ???
