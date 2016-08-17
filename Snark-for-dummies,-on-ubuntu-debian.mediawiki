@@ -44,8 +44,8 @@
 
 To use python, install python 2.7, numpy 1.9, and python-opencv, then enable python in both comma and snark via ccmake.
   sudo apt-get install python python-numpy python-opencv
-If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /usr/local/jenkins, then PYTHONPATH should be set like this:
-  export PYTHONPATH=/usr/local/jenkins/lib/python2.7/dist-packages
+If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /opt/acfr, then PYTHONPATH should be set like this:
+  export PYTHONPATH=/opt/acfr/jenkins/lib/python2.7/dist-packages
 where lib/python2.7/dist-packages is a python specific relative path that depends on the python version and the OS. To find out what the relative path should be, run this command:
   python -c "import sys, distutils.sysconfig; print distutils.sysconfig.get_python_lib().lstrip(sys.prefix)" 
 Note that PYTHONPATH, if used, ought to be the same for both comma and snark.
