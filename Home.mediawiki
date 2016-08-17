@@ -138,7 +138,7 @@ Something like:
  sudo make install
 
 ==== more details ====
-[[snark (and comma) for dummies, on Ubuntu/Debian]]
+[[snark for dummies, on Ubuntu/Debian]]
 
 Instructions for building with [[Gige]]
 
