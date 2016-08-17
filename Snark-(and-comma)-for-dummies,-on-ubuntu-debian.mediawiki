@@ -1,21 +1,9 @@
 == Ubuntu 14.04 and Debian 7.0 (Wheezy) ==
 
-* install comma dependencies
-** essentials: sudo apt-get install build-essential git cmake-curses-gui cmake libboost-all-dev
-** if you plan to use '''zmq applications''': sudo apt-get install libzmq-dev
-** if you plan to use '''python modules and applications''': sudo apt-get install python python-dev
-** if you plan to use comma '''bash utilities''':
-*** full-fledged '''comma-timeout-group''': '''before''' running cmake first time on '''comma''': sudo apt-get install libprocps4-dev
-*** '''comma-test-run''' with '''junit''' support: sudo apt-get install recode
+* install comma (see https://github.com/acfr/comma/wiki/more-details-on-building-from-source)
 
 * install snark dependencies (most of them are not required, if corresponding snark components are disabled): sudo apt-get install libopencv-dev libopencv-highgui-dev libtbb-dev zlib1g-dev libbz2-dev qt5-default libpcap-dev libeigen3-dev qtquick1-5-dev
 * if using Qt5, install Qt3D and dependencies: sudo apt-get install qt3d5-dev qtdeclarative5-dev
-* install comma
-** cd ~/src/
-** git clone https://github.com/acfr/comma.git
-** cd ~/build/comma
-** ccmake ~/src/comma
-** cmake . && make -j 4 && sudo make install
 
 * install snark
 ** cd ~/src/
@@ -40,12 +28,6 @@
 **** view-points test.csv --weight=5 (you should see 8 3d points forming a cube)
 
 === notes ===
-* '''boost''': minimum required version of boost: 1.53. Obviously, if you want higher version, run: sudo apt-get install libboost<version>-all-dev Install Boost 1.53 (Instead of the following commands, can also just say: sudo apt-get install libboost1.53-all-dev (libboost1.49-all-dev on Debian wheezy)). Or compile from source:
-** download
-** extract
-** ./bootstrap.sh
-** ./b2
-** sudo ./b2 install
 * '''Eigen''': sudo apt-get install libeigen3-dev (if snark does not compile, it most likely means your eigen is out of date; then please sudo apt-get remove libeigen3-dev and then install the latest release of eigen from source: http://eigen.tuxfamily.org/index.php?title=Main_Page)
 * '''qt''': if you intend to use '''snark/graphics''', due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time); if your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5); you also will need to install '''qt3d''':
 ** install '''qt4''' or '''qt5''': sudo apt-get install libqt4-dev (or libqt5-dev)
@@ -66,6 +48,7 @@ If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /usr/lo
   export PYTHONPATH=/usr/local/jenkins/lib/python2.7/dist-packages
 where lib/python2.7/dist-packages is a python specific relative path that depends on the python version and the OS. To find out what the relative path should be, run this command:
   python -c "import sys, distutils.sysconfig; print distutils.sysconfig.get_python_lib().lstrip(sys.prefix)" 
+Note that PYTHONPATH, if used, ought to be the same for both comma and snark.
 
 == Ubuntu 16.04 ==
 Additionally to the sections above:
