@@ -71,6 +71,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''geo-sun-position''': determine sun azimuth and elevation for a given time and place
 * '''[[point-cloud|points-calc]]''': perform various calculations on a stream of points or point cloud, e.g. find the nearest points, local extrema, distances, etc
 * '''[[point-cloud|points-detect-change]]''': detect change (additions and subtractions) between two point clouds, using ray tracing
+* '''[[point-cloud|points-grep]]''': grep points from a point cloud stream, given a shape, which may be changing position, too
 * '''[[point-cloud|points-join]]''': join two point clouds by distance, it has limitations, but is much faster than kd-tree
 * '''[[point-cloud|points-to-partitions]]''': take a stream of points, partition, output points with partition ids
 * '''[[point-cloud|points-to-centroids]]''': take a stream of partitioned points output centroids with optional partition size field
