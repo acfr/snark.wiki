@@ -1,4 +1,4 @@
-== Ubuntu 14.04 and Debian 7.0 (Wheezy) ==
+== Ubuntu 14.04, 16.04, and Debian 7.0 (Wheezy) ==
 
 * install comma (see https://github.com/acfr/comma/wiki/more-details-on-building-from-source)
 
