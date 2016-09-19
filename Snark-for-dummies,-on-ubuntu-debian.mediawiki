@@ -38,7 +38,7 @@
 ** sudo mkdir /usr/include/qt4/Qt3D
 ** sudo make -j 4
 ** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
-** Note: Set snark cmake variable 'snark_QT_VERSION' appropriately
+** Note: Set snark cmake variable 'QT_QMAKE_EXECUTABLE' to point to the qmake executable for the appropriate Qt version
 
 === python ===
 
