@@ -7,7 +7,7 @@
     sudo apt-get install libtbb-dev
     sudo apt-get install zlib1g-dev libbz2-dev
 
-* install optional dependencies
+* install optional dependencies:
     # if you plan to use imaging (for example cv-cat)
     sudo apt-get install libopencv-dev libopencv-highgui-dev
 
@@ -20,28 +20,29 @@
 * if using Qt5, install Qt3D and dependencies:
     sudo apt-get install qt3d5-dev qtdeclarative5-dev
 
-* install snark
+* install snark:
 ** cd ~/src/
 ** git clone https://github.com/acfr/snark.git
 ** cd ~/build/snark
 ** ccmake ~/src/snark
 ** cmake . && make -j 4 && sudo make install
 
-* test snark
-*** a fancy dataset
-**** download a test dataset [http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz]
-**** unpack dataset: gunzip rose.st.nonground.csv.gz
-**** use view-points to visualise one of the Rose St datasets:  cat rose.st.nonground.xyzrgb.csv | view-points –fields=x,y,z,r,g,b
-*** a simple dataset:
-**** echo 0,0,0 > test.csv
-**** echo 0,0,1 >> test.csv
-**** echo 0,1,0 >> test.csv
-**** echo 0,1,1 >> test.csv
-**** echo 1,0,0 >> test.csv
-**** echo 1,0,1 >> test.csv
-**** echo 1,1,0 >> test.csv
-**** echo 1,1,1 >> test.csv
-**** view-points test.csv --weight=5 (you should see 8 3d points forming a cube)
+* test graphics:
+    # a fancy dataset
+    wget http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz
+    gunzip rose.st.nonground.csv.gz
+    cat rose.st.nonground.xyzrgb.csv | view-points – --fields=x,y,z,r,g,b # visualise one of the Rose St datasets
+
+    # a simple dataset:
+    echo 0,0,0 > test.csv
+    echo 0,0,1 >> test.csv
+    echo 0,1,0 >> test.csv
+    echo 0,1,1 >> test.csv
+    echo 1,0,0 >> test.csv
+    echo 1,0,1 >> test.csv
+    echo 1,1,0 >> test.csv
+    echo 1,1,1 >> test.csv
+    view-points test.csv --weight=5 # you should see 8 3d points forming a cube
 
 === notes ===
 * '''Eigen''': sudo apt-get install libeigen3-dev (if snark does not compile, it most likely means your eigen is out of date; then please sudo apt-get remove libeigen3-dev and then install the latest release of eigen from source: http://eigen.tuxfamily.org/index.php?title=Main_Page)
