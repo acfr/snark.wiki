@@ -3,50 +3,50 @@
 * install comma (see https://github.com/acfr/comma/wiki/more-details-on-building-from-source)
 
 * install dependencies: 
-    sudo apt-get install libeigen3-dev
-    sudo apt-get install libtbb-dev
-    sudo apt-get install zlib1g-dev libbz2-dev
+  sudo apt-get install libeigen3-dev
+  sudo apt-get install libtbb-dev
+  sudo apt-get install zlib1g-dev libbz2-dev
 
 * install optional dependencies:
-    # if you plan to use imaging (for example cv-cat)
-    sudo apt-get install libopencv-dev libopencv-highgui-dev
+  # if you plan to use imaging (for example cv-cat)
+  sudo apt-get install libopencv-dev libopencv-highgui-dev
 
-    # if you plan to use velodyne
-    sudo apt-get install libpcap-dev
+  # if you plan to use velodyne
+  sudo apt-get install libpcap-dev
 
-    # if you plan to use graphics
-    qt5-default qtquick1-5-dev
+  # if you plan to use graphics
+  qt5-default qtquick1-5-dev
 
 * if using Qt5, install Qt3D and dependencies:
-    sudo apt-get install qt3d5-dev qtdeclarative5-dev
+  sudo apt-get install qt3d5-dev qtdeclarative5-dev
 
 * install snark:
-** cd ~/src/
-** git clone https://github.com/acfr/snark.git
-** cd ~/build/snark
-** ccmake ~/src/snark
-** cmake . && make -j 4 && sudo make install
+  cd ~/src/
+  git clone https://github.com/acfr/snark.git
+  cd ~/build/snark
+  ccmake ~/src/snark
+  cmake . && make -j 4 && sudo make install
 
 * test graphics:
-    # a fancy dataset
-    wget http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz
-    gunzip rose.st.nonground.csv.gz
-    cat rose.st.nonground.xyzrgb.csv | view-points – --fields=x,y,z,r,g,b # visualise one of the Rose St datasets
+  # a fancy dataset
+  wget http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz
+  gunzip rose.st.nonground.csv.gz
+  cat rose.st.nonground.xyzrgb.csv | view-points – --fields=x,y,z,r,g,b # visualise one of the Rose St datasets
 
-    # a simple dataset:
-    echo 0,0,0 > test.csv
-    echo 0,0,1 >> test.csv
-    echo 0,1,0 >> test.csv
-    echo 0,1,1 >> test.csv
-    echo 1,0,0 >> test.csv
-    echo 1,0,1 >> test.csv
-    echo 1,1,0 >> test.csv
-    echo 1,1,1 >> test.csv
-    view-points test.csv --weight=5 # you should see 8 3d points forming a cube
+  # a simple dataset:
+  echo 0,0,0 > test.csv
+  echo 0,0,1 >> test.csv
+  echo 0,1,0 >> test.csv
+  echo 0,1,1 >> test.csv
+  echo 1,0,0 >> test.csv
+  echo 1,0,1 >> test.csv
+  echo 1,1,0 >> test.csv
+  echo 1,1,1 >> test.csv
+  view-points test.csv --weight=5 # you should see 8 3d points forming a cube
 
 === notes ===
 * '''Eigen''': if necessary, eigen can be installed from source by following instructions at http://eigen.tuxfamily.org/index.php?title=Main_Page. If installing from source, make sure to remove the installed version first:
-    sudo apt-get remove libeigen3-dev
+  sudo apt-get remove libeigen3-dev
 
 * '''qt''': if you intend to use '''snark/graphics''', due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time); if your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5); you also will need to install '''qt3d''':
 ** install '''qt4''' or '''qt5''': sudo apt-get install libqt4-dev (or libqt5-dev)
