@@ -26,7 +26,8 @@
 ** cd ~/build/snark
 ** ccmake ~/src/snark
 ** cmake . && make -j 4 && sudo make install
-** test
+
+* test snark
 *** a fancy dataset
 **** download a test dataset [http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz]
 **** unpack dataset: gunzip rose.st.nonground.csv.gz
