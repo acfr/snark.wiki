@@ -56,7 +56,6 @@ Test if it works:
   ~/src/qt3d/bin/teapot
 
 Before installing snark, make sure snark cmake variable QT_QMAKE_EXECUTABLE points to the qmake executable for the appropriate qt version (e.g., run it with --version).
-  
 
 === python ===
 
