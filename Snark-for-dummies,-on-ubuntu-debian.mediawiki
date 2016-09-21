@@ -48,14 +48,16 @@
   sudo apt-get remove libeigen3-dev
 
 * '''qt''': if you intend to use '''snark/graphics''', due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time); if your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5); you also will need to install '''qt3d''':
-** install '''qt4''' or '''qt5''': sudo apt-get install libqt4-dev (or libqt5-dev)
-** cd ~/src/
-** git clone https://github.com/acfr/qt3d.git
-** cd qt3d
-** sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
-** sudo mkdir /usr/include/qt4/Qt3D
-** sudo make -j 4
-** test if it works: ~/src/qt3d/bin/teapot  (Note that these instruction give an in-source build)
+** install '''qt4''' or '''qt5''': 
+  sudo apt-get install libqt4-dev (or libqt5-dev)
+  cd ~/src/
+  git clone https://github.com/acfr/qt3d.git
+  cd qt3d
+  sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
+  sudo mkdir /usr/include/qt4/Qt3D
+  sudo make -j 4
+** test if it works:
+  ~/src/qt3d/bin/teapot
 ** Note: Set snark cmake variable 'QT_QMAKE_EXECUTABLE' to point to the qmake executable for the appropriate Qt version
 
 === python ===
