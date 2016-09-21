@@ -55,7 +55,8 @@ This sections is relevant only if you intend to use snark/graphics. Due to a bre
 Test if it works:
   ~/src/qt3d/bin/teapot
 
-Set snark cmake variable 'QT_QMAKE_EXECUTABLE' to point to the qmake executable for the appropriate Qt version before installing snark.
+Before installing snark, make sure snark cmake variable QT_QMAKE_EXECUTABLE points to the qmake executable for the appropriate qt version (e.g., run it with --version).
+  
 
 === python ===
 
