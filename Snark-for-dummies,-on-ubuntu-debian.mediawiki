@@ -44,10 +44,13 @@
   view-points test.csv --weight=5 # you should see 8 3d points forming a cube
 
 === notes ===
-* '''Eigen''': if necessary, eigen can be installed from source by following instructions at http://eigen.tuxfamily.org/index.php?title=Main_Page. If installing from source, make sure to remove the installed version first:
+
+===eigen===
+If necessary, eigen can be installed from source by following instructions at http://eigen.tuxfamily.org/index.php?title=Main_Page. If installing from source, make sure to remove the installed version first:
   sudo apt-get remove libeigen3-dev
 
-* '''qt''': if you intend to use '''snark/graphics''', due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time); if your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5); you also will need to install '''qt3d''':
+===qt===
+This sections is relevant only if you intend to use snark/graphics. Due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time); if your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5); you also will need to install '''qt3d''':
   sudo apt-get install libqt4-dev # or libqt5-dev if it is version 5.4 or earlier
   cd ~/src/
   git clone https://github.com/acfr/qt3d.git
