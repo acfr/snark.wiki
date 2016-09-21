@@ -32,7 +32,7 @@
   wget http://perception.acfr.usyd.edu.au/data/samples/riegl/rose.st/rose.st.nonground.csv.gz
   gunzip rose.st.nonground.csv.gz
   cat rose.st.nonground.xyzrgb.csv | view-points – --fields=x,y,z,r,g,b # visualise one of the Rose St datasets
-  # a simple dataset:
+  # a simple dataset
   echo 0,0,0 > test.csv
   echo 0,0,1 >> test.csv
   echo 0,1,0 >> test.csv
