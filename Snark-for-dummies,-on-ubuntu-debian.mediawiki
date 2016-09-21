@@ -14,9 +14,8 @@
   # if you plan to use velodyne
   sudo apt-get install libpcap-dev
 
-  # if you plan to use graphics, follow instructions below to install qt4 and qt3d
+* if you plan to use graphics, follow instructions below to install qt4 and qt3d
   
- 
 * install snark:
   cd ~/src/
   git clone https://github.com/acfr/snark.git
