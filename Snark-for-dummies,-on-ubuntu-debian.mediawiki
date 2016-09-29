@@ -72,7 +72,9 @@ Note that PYTHONPATH, if used, ought to be the same for both comma and snark.
 To use ros utilities you need to install ROS Kinetic:
 http://wiki.ros.org/kinetic/Installation/Ubuntu
 
-then turn on snark_build_ros in cmake; you would also need to run source /opt/ros/kinetic/setup.bash (or included it in ~/.bashrc) before running the utilities
+then turn on snark_build_ros in cmake; you would also need to run
+  source /opt/ros/kinetic/setup.bash
+or included it in ~/.bashrc before running the utilities
 
 == Ubuntu 16.04 ==
 Additionally to the sections above:
