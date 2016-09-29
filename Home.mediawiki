@@ -40,6 +40,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 ** '''spherical_geometry''': spherical and ellipsoid classes
 * '''[[point_cloud]]''': 3d point cloud algorithms; requires '''eigen3'''
 * '''render''': utilities for rendering shapes in various formats such as [[kml]], [[svg]]
+* '''ros''': utilities for accessing data from ROS
 * '''sensors''': adaptors for lidars, cameras, etc
 ** '''dc1394''': firewire camera adaptor and streaming application; requires '''libdc1394''', '''opencv''', '''tbb'''
 ** '''[[gige]]''': prosilica gige camera adaptor and streaming application; requires proprietary prosilica '''libAVI''', '''opencv''', '''tbb'''
