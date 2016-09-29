@@ -67,6 +67,13 @@ where lib/python2.7/dist-packages is a python specific relative path that depend
   python -c "import sys, distutils.sysconfig; print distutils.sysconfig.get_python_lib().lstrip(sys.prefix)" 
 Note that PYTHONPATH, if used, ought to be the same for both comma and snark.
 
+=== ROS ===
+
+To use ros utilities you need to install ROS Kinetic:
+http://wiki.ros.org/kinetic/Installation/Ubuntu
+
+then turn on snark_build_ros in cmake; you would also need to run source /opt/ros/kinetic/setup.bash (or included it in ~/.bashrc) before running the utilities
+
 == Ubuntu 16.04 ==
 Additionally to the sections above:
 * building '''graphics''':
