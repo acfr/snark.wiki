@@ -167,7 +167,7 @@ This configuration file is used for following examples:
             "camera-0":
             {
                 "offset": "0.042,-0.002,0.0,-1.575,-0.004,-1.573",
-                "focal-length": "403.431",
+                "focal_length": "403.431",
                 "image_size":
                 {
                     "x": "1616",
@@ -186,7 +186,7 @@ This configuration file is used for following examples:
             "camera-1":
             {
                 "offset": "0.011,-0.04,0.0,-1.571,0.001,-2.832",
-                "focal-length": "410.810",
+                "focal_length": "410.810",
                 "image_size":
                 {
                     "x": "1616",
@@ -205,7 +205,7 @@ This configuration file is used for following examples:
             "camera-2":
             {
                 "offset": "-0.035,-0.023,0.0,-1.571,0.005,2.197",
-                "focal-length": "412.206",
+                "focal_length": "412.206",
                 "image_size":
                 {
                     "x": "1616",
@@ -224,7 +224,7 @@ This configuration file is used for following examples:
             "camera-3":
             {
                 "offset": "-0.033,0.026,0.0,-1.572,0.004,0.94",
-                "focal-length": "409.433",
+                "focal_length": "409.433",
                 "image_size":
                 {
                     "x": "1616",
@@ -243,7 +243,7 @@ This configuration file is used for following examples:
             "camera-4":
             {
                 "offset": "0.015,0.039,0.0,-1.577,-0.003,-0.317",
-                "focal-length": "404.472",
+                "focal_length": "404.472",
                 "image_size":
                 {
                     "x": "1616",
@@ -262,7 +262,7 @@ This configuration file is used for following examples:
             "camera-5":
             {
                 "offset": "0.001,-0.001,0.062,0.002,0.003,-1.57",
-                "focal-length": "408.488",
+                "focal_length": "408.488",
                 "image_size":
                 {
                     "x": "1616",
