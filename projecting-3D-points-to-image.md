@@ -159,7 +159,7 @@ This configuration file is used for following examples:
     {
         "velodyne":
         {
-            "offset": "0.0215,0.0026,-0.8822,-0.0014,0.0087,3.1143",
+            "offset": "0.0215,0.0026,-0.8822,-0.0014,0.0087,3.1143"
         },
         "ladybug":
         {
