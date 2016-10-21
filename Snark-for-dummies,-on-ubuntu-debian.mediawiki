@@ -72,7 +72,7 @@ Qt5.7:
   Select:
     Desktop gcc 64-bit
 
-Before installing snark, make sure snark cmake variable QT_QMAKE_EXECUTABLE points to the qmake executable for the appropriate qt version (test with "/path/to/qmake --version").
+If you have multiple installations either ensure that QT_QMAKE_EXECUTABLE points to the qmake executable for the appropriate qt version (test with "/path/to/qmake --version") or use the qt4-default / qt5-default packages to switch between versions and use /usr/bin/qmake as the QT_QMAKE_EXECUTABLE path.
 
 ==== Available versions ====
 
