@@ -45,7 +45,13 @@ If necessary, eigen can be installed from source by following instructions at ht
 
 === Qt ===
 
-This sections is relevant only if you intend to use snark/graphics. Due to a breaking change in qt5.5 and higher, snark/graphics does not work with it (we will fix it, once we have time). If your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5). You also will need to install qt3d:
+This sections is relevant only if you intend to use snark/graphics. Due to a breaking change in Qt5.5 and higher, snark/graphics does not work with it (we will fix it, once we have time). If your version of Qt is 5.5 or higher, please install Qt4 (it co-exists happily with Qt5).
+
+Qt4 is also currently the best tested version.
+
+==== Installation ====
+
+Qt4:
   sudo apt-get install libqt4-dev
   cd ~/src/
   git clone https://github.com/acfr/qt3d.git
@@ -56,7 +62,17 @@ This sections is relevant only if you intend to use snark/graphics. Due to a bre
 Test if it works:
   ~/src/qt3d/bin/teapot
 
-Before installing snark, make sure snark cmake variable QT_QMAKE_EXECUTABLE points to the qmake executable for the appropriate qt version (e.g., run it with --version).
+Qt5:
+  sudo apt-get install qtbase5-dev qt5-default qt3d5-dev
+
+Qt5.7:
+  Download Qt5.7 from Qt:
+  Download installer from http://www.qt.io/download-open-source/
+  $ ./qt-unified-linux-x64-2.0.3-1-online.run
+  Select:
+    Desktop gcc 64-bit
+
+Before installing snark, make sure snark cmake variable QT_QMAKE_EXECUTABLE points to the qmake executable for the appropriate qt version (test with "/path/to/qmake --version").
 
 ==== Available versions ====
 
