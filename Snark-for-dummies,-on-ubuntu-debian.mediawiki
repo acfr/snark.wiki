@@ -45,7 +45,7 @@ If necessary, eigen can be installed from source by following instructions at ht
 
 === Qt ===
 
-This sections is relevant only if you intend to use snark/graphics or snark/imaging. Due to a breaking change in qt5.5 and higher, snark/graphics  does not work with it (we will fix it, once we have time). If your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5). You also will need to install qt3d:
+This sections is relevant only if you intend to use snark/graphics. Due to a breaking change in qt5.5 and higher, snark/graphics does not work with it (we will fix it, once we have time). If your version of qt is 5.5 or higher, please install qt4 (it co-exists happily with qt5). You also will need to install qt3d:
   sudo apt-get install libqt4-dev
   cd ~/src/
   git clone https://github.com/acfr/qt3d.git
