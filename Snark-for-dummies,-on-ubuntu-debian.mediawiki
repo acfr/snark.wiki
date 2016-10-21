@@ -109,6 +109,8 @@ then turn on snark_build_ros in cmake; you would also need to run
   source /opt/ros/kinetic/setup.bash
 or included it in ~/.bashrc before running the utilities
 
+Note that ROS will install Qt5. If you currently have Qt4 installed see the Qt section above for the implications of this.
+
 == Ubuntu 16.04 ==
 Additionally to the sections above:
 * building '''graphics''':
