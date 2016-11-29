@@ -154,7 +154,7 @@ which contains velodyne.bin (lidar sample data), a png file from cameras, distor
 
 ### config.json
 
-This configuration file config.json is used for following examples, it is included in points-project.zip.
+This configuration file config.json is used for following examples.
 
 
 
