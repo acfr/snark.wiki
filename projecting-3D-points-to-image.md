@@ -307,9 +307,9 @@ Then it converts from 3D to pixel row,col and using image-pinhole to-pixels whic
         points-frame --binary="$format" --fields="$fields" --to="${!offset}" \
             | csv-select --binary="$format" --fields=,,,z "z;greater=0" \
             | points-calc plane-intersection --binary="$format" --fields=",first/y,first/x,first/z" --plane="0,0,${!focal_length},0,0,1" \
-            | image-pinhole to-pixels --binary="$format,3d" --fields=",,,,,,,,,x,y,z" --config="config.json#ladybug/camera-${i}" $2 --verbose \
+            | image-pinhole to-pixels --binary="$format,3d" --fields=",,,,,,,,,x,y,z" --config="config.json#ladybug/camera-${i}" --clip --verbose \
             | csv-shuffle --binary="$format,5d" --fields=t,,,z,,,,,,,,,y,x --output=t,x,y,z \
-            | points-frame --binary="t,3d" --fields=,x,y --to="$(bc <<< "${i} * 1232"),0,0,0,0,0"
+            | points-frame --binary="t,3d" --fields=,x,y --to="$(bc <<< "(${i}-1) * -1232"),0,0,0,$(math-deg2rad 180),0"
     }
 
 ### Putting it all together
@@ -321,7 +321,7 @@ This script calls point project for each camera and views them on top of the ima
         cat tmp.bin | project_to_pixels $i >>projected
     done
 
-    echo -6160,1616,5,$(math-deg2rad 180),0,0  \
+    echo -6160,0,5,0,0,0  \
         | view-points "projected;binary=t,3d;fields=,x,y,scalar;point-size=3;colour=2:20,hot"\
         "-;fields=x,y,z,roll,pitch,yaw;shape=20130813T035249.990303.png,1"
             
