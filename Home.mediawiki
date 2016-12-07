@@ -86,7 +86,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[sensors|sick-ldmrs-to-csv]]''': convert a stream sick ldmrs lidar data to 3d points in csv format
 * '''[[sensors|velodyne-to-csv]]''': convert velodyne data stream to 3d points in csv format
 * '''[[sensors|velodyne-thin]]''': thin down and compress velodyne data on the fly
-* '''[[utility|csv-time-adjust]''': adjust the time stamps for deviation
+* '''[[utility|csv-time-adjust]]''': adjust the time stamps for deviation
 
 == downloads ==
 Note: snark depends on the library '''[http://github.com/acfr/comma comma]''' - download and install that first
