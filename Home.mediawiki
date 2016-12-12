@@ -67,6 +67,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[math|points-frame]]''': transform a stream of 3d points into a different coordinate frame (e.g. georeferencing)
 * '''[[math|points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
 * '''[[math|math-deg2rad]]''': convert degrees to radians
+* '''[[math|math-eigen]]''': a thin swiss-knife wrapper for Eigen library operations: PCA, rotation representations, etc
 * '''[[math|math-rad2deg]]''': convert radians to degrees
 * '''[[math|math-rotation-convert]]''': removed, use math-eigen instead
 * '''geo-sun-position''': determine sun azimuth and elevation for a given time and place
