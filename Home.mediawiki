@@ -68,7 +68,7 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[math|points-calc]]''': various calculations for 3d points (e.g. distance, cumulative distance, etc)
 * '''[[math|math-deg2rad]]''': convert degrees to radians
 * '''[[math|math-rad2deg]]''': convert radians to degrees
-* '''[[math|math-rotation-convert]]''': convert between roll-pitch-yaw and quaternions
+* '''[[math|math-rotation-convert]]''': removed, use math-eigen instead
 * '''geo-sun-position''': determine sun azimuth and elevation for a given time and place
 * '''[[point-cloud|points-calc]]''': perform various calculations on a stream of points or point cloud, e.g. find the nearest points, local extrema, distances, etc
 * '''[[point-cloud|points-detect-change]]''': detect change (additions and subtractions) between two point clouds, using ray tracing
