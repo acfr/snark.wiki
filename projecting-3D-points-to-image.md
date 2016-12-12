@@ -48,7 +48,7 @@ Here is a sample config for camera:
             "x": "1280",
             "y": "960"
         },
-        "focal_length": "1604.556762695312",
+        "focal_length": "2",
         "principal_point":
         {
             "x": "645.4481811523438",
@@ -82,7 +82,7 @@ Suppose we want to project the cube onto an image.
 
 ### Project the points of the cube onto the image plane
 
-Assume that the image is from a camera with focal distance 2. In camera frame, the focal point will have coordinates (0,0,0) and image plane could be defined by point (0,0,-2) and normal (0,0,1).
+Assume that the image is from a camera with focal distance 2 as specified in config.json. In camera frame, the focal point will have coordinates (0,0,0) and image plane could be defined by point (0,0,-2) and normal (0,0,1).
 
 To project points onto image plane, run:
 
