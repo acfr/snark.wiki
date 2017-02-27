@@ -1,11 +1,20 @@
 # Table Of Contents
 * [Overview](#overview)
+   * [Backend](#backend)
+      * [Streaming](#streaming)
+   * [Fontend](#frontend)
+* [Build Instructions](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#build-instructions)
+* [Example Setup](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#example-setup)
+   * [Backend](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#backend-1)
+   * [Streaming Images through Websocketd](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#streaming-images-through-websocketd)
+   * [Data Stream](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#data-stream)
+* [Frontend](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#frontend-1)
 
 # Overview
 
 The feeds website can be set up to display various live data in the browser. See also [live camera data](https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-live_camera_data).
 
-## backend
+## Backend
 
 `snark-webframes` is a http server which can connect to various data streams and return a snapshot of data in different formats such as: text/plain and image/jpg.
 
@@ -16,19 +25,19 @@ It takes 3 json configuration files:
 
 See the [example setup - backend](#backend-1) section for configuration file syntax.
 
-### streaming
+### Streaming
 
 Streaming images is supported through the use of websockets. This project uses [websocketd](http://websocketd.com).
 
 The `snark-image-frames` websocketd endpoint uses the same 3 configuration files above to connect and stream live data.
 
-## frontend
+## Frontend
 
 The frontend config specifies which feeds to display and how to connect to them. Different backends can be specified to retrieve feed frames.
 
 The frontend requires a simple http file server to be installed. It is installed to `<web_root>/feeds` (this path can be configured through the cmake setting `snark_web_frontend_dir` default: `/var/www/html/feeds`). The frontend configuration files should be placed in the directory: `<web_root>/feeds/config`.
 
-# build instructions
+# Build Instructions
 
     src_dir=~/src/snark
     build_dir=~/build/snark
@@ -43,9 +52,9 @@ The frontend requires a simple http file server to be installed. It is installed
     make
     sudo make install
 
-# example setup
+# Example Setup
 
-## backend
+## Backend
 
 /usr/local/etc/example/robot.json
 
@@ -102,7 +111,7 @@ Start snark-webframes:
 
     snark-webframes --config=/usr/local/etc/example/web.backend.json --publish-config=/usr/local/etc/example/publish.json --robot-config=/usr/local/etc/example/robot.json --port=7000
 
-### streaming images through websocketd
+### Streaming Images through Websocketd
 
 /usr/local/etc/websocketd.json
 
@@ -122,7 +131,7 @@ Start websocketd:
 
     sudo service websocketd start
 
-### data stream
+### Data Stream
 
 Simulate IR feed if required:
 
@@ -131,12 +140,21 @@ Simulate IR feed if required:
     ir_port=$( name-value-get ir/port < /usr/local/etc/example/robot.json )
     cat ir.bin | csv-play --binary $ir_format | io-publish --size $ir_size tcp:$ir_port
 
-## frontend
+## Frontend
 
+### Frontend Configuration
+
+Frontend configurations are available in  \<web_root>/feeds/config and name of each configuration files ends with frontend.json
+E.g.
 \<web_root>/feeds/config/web.frontend.json
+\<web_root>/feeds/config/logging.frontend.json
+
+Configuration file structure:
+
 
     {
         "host": "http://localhost:7000",
+	"port":7000,
         "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
         "feeds":
         {
@@ -147,9 +165,16 @@ Simulate IR feed if required:
         }
     }
 
+Configuration should contains either host or port. 
+* host: URL to feed source, in this setup it is the URL to `snark-webframes` on the backend. 
+  Host name formats supported are:
+  1. `localhost:<port number>`  - E.g. localhost:8000
+  2. `<IP address>:<port number>` - E.g. 127.0.0.1:8000
+  3. `<ip address or localhost>` - E.g. 127.0.0.1 ,  localhost
 
-* host: URL to feed source, in this setup it is the URL to `snark-webframes` on the backend
+* port: port of feed source, in this setup it is port number of `snark-webframes` on the backend. 
 * bing_maps_key: 
+* Feeds: It is list of Feeds. Where each feed consists of following 
 * ir: name of the feed
 * type: type of data to be displayed (options: image, text, graph, track, map)
     * image: any browser-supported image format
