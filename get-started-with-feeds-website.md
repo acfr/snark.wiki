@@ -3,12 +3,12 @@
    * [Backend](#backend)
       * [Streaming](#streaming)
    * [Fontend](#frontend)
-* [Build Instructions](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#build-instructions)
-* [Example Setup](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#example-setup)
-   * [Backend](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#backend-1)
-   * [Streaming Images through Websocketd](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#streaming-images-through-websocketd)
-   * [Data Stream](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#data-stream)
-* [Frontend](https://github.com/acfr/snark/wiki/get-started-with-feeds-website/_edit#frontend-1)
+* [Build Instructions](#build-instructions)
+* [Example Setup](#example-setup)
+   * [Backend](#backend-1)
+   * [Streaming Images through Websocketd](#streaming-images-through-websocketd)
+   * [Data Stream](#data-stream)
+* [Frontend](#frontend-1)
 
 # Overview
 
