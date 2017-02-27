@@ -175,9 +175,10 @@ Configuration should contains either host or port.
 
 * port: port of feed source, in this setup it is port number of `snark-webframes` on the backend. 
 * bing_maps_key: 
-* Feeds: It is list of Feeds. Where each feed consists of following 
+* feeds: List of feeds, where in each feed consists of following 
    * ir: name of the feed
-   * type: type of data to be displayed (options: image, text, graph, track, map)
+   * type: type of feed. Types of Feeds lists all the feeds available with settings applicable for each feed.
+     data to be displayed (options: image, text, graph, track, map)
        * image: any browser-supported image format
        * text: plain text
        * graph: the data received is expected to be a single numerical value which will be graphed
