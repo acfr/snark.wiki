@@ -9,6 +9,7 @@
    * [Streaming Images through Websocketd](#streaming-images-through-websocketd)
    * [Data Stream](#data-stream)
 * [Frontend](#frontend-1)
+   * [Frontend Configuration](#frontend-configuration)
 
 # Overview
 
@@ -175,13 +176,13 @@ Configuration should contains either host or port.
 * port: port of feed source, in this setup it is port number of `snark-webframes` on the backend. 
 * bing_maps_key: 
 * Feeds: It is list of Feeds. Where each feed consists of following 
-* ir: name of the feed
-* type: type of data to be displayed (options: image, text, graph, track, map)
-    * image: any browser-supported image format
-    * text: plain text
-    * graph: the data received is expected to be a single numerical value which will be graphed
-    * track: data received is plotted over an optional image; expected format: x,y
-    * map: alternate implementation of track, is able to plot data over maps (Bing Maps)
+   * ir: name of the feed
+   * type: type of data to be displayed (options: image, text, graph, track, map)
+       * image: any browser-supported image format
+       * text: plain text
+       * graph: the data received is expected to be a single numerical value which will be graphed
+       * track: data received is plotted over an optional image; expected format: x,y
+       * map: alternate implementation of track, is able to plot data over maps (Bing Maps)
 
 optional:
 * url - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
