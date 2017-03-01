@@ -184,16 +184,15 @@ Configuration should contains either host or port.
        * graph: the data received is expected to be a single numerical value which will be graphed
        * track: data received is plotted over an optional image; expected format: x,y
        * map: alternate implementation of track, is able to plot data over maps (Bing Maps)
-     * properties: Feed contains properties some of them can be optional.
-Feeds configuration specify more details on each feed.where in each 
-  
-## Types of Feeds
 
 
-optional:
+### properties
+Feed contains properties some of them can be optional.
+
+**optional properties:**
 * url - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
 
-each feed block may contain refresh options:
+* each feed block may contain refresh options:
 
     "refresh":
     {
@@ -201,38 +200,44 @@ each feed block may contain refresh options:
         "auto": true
     }
 
-* auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
-* interval: the auto refresh interval in seconds
+    * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
+    * interval: the auto refresh interval in seconds
 
-`"type": "text"` options:
+  
+## Types of Feeds
 
-    "text":
-    {
-        "show_items": <number>
-    }
+### csv feed
+csv feed can be used to display data in tabular format. The below properties are optional and can be specified for csv feed.
 
-* show_items: number of text "frames" to show
+"csv":
+{
+    "fields":"col1,col2,col3"
+    "min": "csv min values",
+    "min_color": "css-color",
+    "max": "csv max values",
+    "max_color": "css-color",
+    "alert": true
+}
 
-`"type": "csv"` options:
-
-    "csv":
-    {
-        "min": "csv min values",
-        "min_color": "css-color",
-        "max": "csv max values",
-        "max_color": "css-color",
-        "alert": true
-    }
-
+* fields: The field headings.
 * min: csv min values e.g. set min value of 3rd field: ,,40
 * min_color: css color, values below its specified min (if any) will be colored, default: orange
 * max: csv max values e.g. set max values of 5th and 7th fields: ,,,,100,,10
 * max_color: css color, values above its specified max (if any) will be colored, default: red
 * alert: values which are out of range will trigger a panel alert
 
-`"type": "graph"` options:
+### text feed
+'text' feed can be used to display pre-formatted text.
+"text":
+{
+    "show_items": <number>,
+    "height": 100
+}
+* show_items: number of text "frames" to show.
+* height: height of the text element in pixels.
 
-    "graph":
+### graph feed
+"graph":
     {
         "min": <number>,
         "max": <number>,
@@ -254,7 +259,8 @@ each feed block may contain refresh options:
     * color: any css recognized color string
     * alert: true or false, enables alert if a received value falls within this threshold
 
-`"type": "track"` options:
+
+### track feed
 
     "track":
     {
@@ -281,7 +287,7 @@ each feed block may contain refresh options:
 * stroke: stroke color (default: "#3aee23")
 * stroke_width: stroke width (default: 2)
 
-`"type": "map"` options:
+### map feed:
 
     "map":
     {
@@ -310,7 +316,7 @@ each feed block may contain refresh options:
 * stroke: stroke color (default: "#3aee23")
 * stroke_width: stroke width (default: 2)
 
-`grid` options:
+### grid feed:
 
 feeds of type "image", "track" or "stream" may optionally have a grid displayed
 
@@ -370,6 +376,22 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
   * show: show labels (default: true)
   * color: label color (default: rgba(0, 0, 0, 0.9))
   * font: label font (default: '18px sans-serif')
+
+### start-stop feed
+
+
+        {
+            "type": "start_stop",
+			"form":
+				{					
+					"fields":
+					{
+						"1":"/var/www/html",
+						"2":"config.json",
+						"3": ""
+					}
+				}
+        }
 
 ### streaming example
 
