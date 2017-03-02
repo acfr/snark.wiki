@@ -10,6 +10,10 @@
    * [Data Stream](#data-stream)
 * [Frontend](#frontend-1)
    * [Frontend Configuration](#frontend-configuration)
+      * [Properties](#properties)
+   * [Types of feeds](#types-of-feeds)
+      * [csv feed](#csv-feed)
+      * [text feed](#text-feed)
 
 # Overview
 
