@@ -18,6 +18,7 @@
       * [track feed](#track-feed)
       * [map feed](#map-feed)
       * [grid feed](#grid-feed)
+      * [start-stop feed](#start-stop-feed)
 
 # Overview
 
