@@ -10,7 +10,7 @@
    * [Data Stream](#data-stream)
 * [Frontend](#frontend-1)
    * [Frontend Configuration](#frontend-configuration)
-      * [Properties](#properties)
+      * [Feeds](#feeds)
    * [Types of feed widgets](#types-of-feeds)
       * [csv feed](#csv-feed)
       * [text feed](#text-feed)
@@ -235,10 +235,10 @@ Any feed can have optional form.
         }
 
 
-* form : Contains all form related configuration parameters.
-   * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
-   * buttons: This section specify all the configuration parameters for buttons.
-      * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
+   * form : Contains all form related configuration parameters.
+      * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
+      * buttons: This section specify all the configuration parameters for buttons.
+         * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
 
 
 
