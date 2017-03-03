@@ -215,24 +215,25 @@ Each feed consists name, type and list of optional parameters.
 * **Form options**  
 Any feed can have optional form.
 
-       "log-time":
-               {
-                   "type": "text",
-       		   "height":300,
-                   "form":
-                   {
-              		"fields":
-       			{
-       		            "1":"/time.log",
-       		            "2":"",
-       		            "3": "0"
-       			},
-                       "buttons": 
-                       {
-                            "show": "true" 
-                       }
-                   }
-               }
+    "log-time":
+        {
+            "type": "text",
+            "height":300,
+            "form":
+             {
+                "fields":
+                {
+                   "1":"/time.log",
+       	           "2":"",
+       	           "3": "0"
+       		},
+                "buttons": 
+                {
+                   "show": "true" 
+                }
+            }
+        }
+
 
 * form : Contains all form related configuration parameters.
    * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
