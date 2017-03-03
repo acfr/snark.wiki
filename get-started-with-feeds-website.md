@@ -12,12 +12,12 @@
    * [Frontend Configuration](#frontend-configuration)
       * [Properties](#properties)
    * [Types of feed widgets](#types-of-feeds)
-      * [csv widget](#csv-feed)
-      * [text widget](#text-feed)
-      * [graph widget](#graph-feed)
-      * [track widget](#track-feed)
-      * [map widget](#map-feed)
-      * [grid widget](#grid-feed)
+      * [csv feed](#csv-feed)
+      * [text feed](#text-feed)
+      * [graph feed](#graph-feed)
+      * [track feed](#track-feed)
+      * [map feed](#map-feed)
+      * [grid feed](#grid-feed)
       * [start-stop form widget](#start-stop-feed)
 
 # Overview
@@ -393,7 +393,7 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
   * color: label color (default: rgba(0, 0, 0, 0.9))
   * font: label font (default: '18px sans-serif')
 
-### start-stop feed
+### start-stop form widget:
 
 
         {
