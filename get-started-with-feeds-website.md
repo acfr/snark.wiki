@@ -250,8 +250,9 @@ csv feed can be used to display data in tabular format. The below properties are
 * height: height of the text element in pixels.
 
 ### graph feed
-"graph":
 
+
+"graph":
     {
         "min": <number>,
         "max": <number>,
