@@ -203,13 +203,11 @@ Feed contains properties some of them can be optional.
 
 * each feed block may contain refresh options:
 
-       "refresh":
-           {
-               "interval": <number>,
-               "auto": true
-           }
-    
-    
+    "refresh":
+        {
+           "interval": <number>,
+           "auto": true
+        }
 
     * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
     * interval: the auto refresh interval in seconds
