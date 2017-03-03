@@ -212,16 +212,15 @@ Each feed consists name, type and list of optional parameters.
            }
 `
 
-   * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
-   * interval: the auto refresh interval in seconds
+    * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
+     * interval: the auto refresh interval in seconds
 
 * **Form options**  
 Any feed can have optional form. 
 E.g.  The below feed with name 'feed1' is of type 'text' but can have form if form section is defined in the 
 configuration as below.
 
-`
-       "feed1":
+    "feed1":
         {
             "type": "text",
             "height":300,
@@ -238,8 +237,8 @@ configuration as below.
                    "show": "true" 
                 }
             }
-        }
-`
+    }
+
 
 
    * form : Contains all form related configuration parameters.
