@@ -204,12 +204,12 @@ Feed contains properties some of them can be optional.
 * each feed block may contain refresh options:
 
 
-   "refresh":
-       {
-           "interval": <number>,
-           "auto": true
-       }
-
+       "refresh":
+           {
+               "interval": <number>,
+               "auto": true
+           }
+    
     
 
     * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
@@ -222,15 +222,15 @@ Feed contains properties some of them can be optional.
 csv feed can be used to display data in tabular format. The below properties are optional and can be specified for csv feed.
 
 
-   "csv":
-   {
-       "fields":"col1,col2,col3"
-       "min": "csv min values",
-       "min_color": "css-color",
-       "max": "csv max values",
-       "max_color": "css-color",
-       "alert": true
-   }
+       "csv":
+       {
+           "fields":"col1,col2,col3"
+           "min": "csv min values",
+           "min_color": "css-color",
+           "max": "csv max values",
+           "max_color": "css-color",
+           "alert": true
+       }
 
 
 * fields: The field headings.
@@ -243,11 +243,11 @@ csv feed can be used to display data in tabular format. The below properties are
 ### text feed
 'text' feed can be used to display pre-formatted text.
 
-   "text":
-   {
-       "show_items": <number>,
-       "height": 100
-   }
+       "text":
+       {
+           "show_items": <number>,
+           "height": 100
+       }
 
 * show_items: number of text "frames" to show.
 * height: height of the text element in pixels.
