@@ -195,13 +195,13 @@ Configuration should contains either host or port.
        * map: alternate implementation of track, is able to plot data over maps (Bing Maps)
 
 
-### properties
-Feed contains properties some of them can be optional.
+### Feeds
+Each feed consists name, type and list of optional parameters. 
 
-**optional properties:**
-* url - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
+**optional parameters:**
+* **url** - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
 
-* each feed block may contain refresh options:
+* **Refresh options** - each feed block may contain refresh options:
 
     "refresh":
         {
@@ -212,7 +212,35 @@ Feed contains properties some of them can be optional.
     * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
     * interval: the auto refresh interval in seconds
 
-  
+* **Form options**  
+Any feed can have optional form.
+
+       "log-time":
+               {
+                   "type": "text",
+       		   "height":300,
+                   "form":
+                   {
+              		"fields":
+       			{
+       		            "1":"/time.log",
+       		            "2":"",
+       		            "3": "0"
+       			},
+                       "buttons": 
+                       {
+                            "show": "true" 
+                       }
+                   }
+               }
+
+* form : Contains all form related configuration parameters.
+   * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
+   * buttons: This section specify all the configuration parameters for buttons.
+      * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
+
+
+
 ## Types of Feeds
 
 ### csv feed
@@ -398,16 +426,25 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
 
         {
             "type": "start_stop",
-			"form":
-				{					
-					"fields":
-					{
-						"1":"/var/www/html",
-						"2":"config.json",
-						"3": ""
-					}
-				}
+	     "form":
+		{					
+		   "fields":
+		   {
+			"1":"/var/www/html",
+			"2":"config.json",
+			"3": ""
+		   }
+		}
         }
+
+* form : Contains all form related configuration parameters.
+   * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
+
+start-stop widget is displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each of these buttons fire 'start action' , 'stop action' and 'clear action' respectively.
+
+* start action: this action calls backend, sends all form fields are request parameters alone with one more parameter 'command' with value 'start'.
+* stop action:this action calls backend, sends all form fields are request parameters alone with one more parameter 'command' with value 'stop'.
+* clear action: clears the form field values.
 
 ### streaming example
 
