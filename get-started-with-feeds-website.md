@@ -255,19 +255,19 @@ csv feed can be used to display data in tabular format. The below properties are
 ### graph feed
 
 
-"graph":
-    {
-        "min": <number>,
-        "max": <number>,
-        "units": "<unit>",
-        "thresholds": [
-            {
-                "value": <number>,
-                "color": "<css-color>",
-                "alert": true
-            }
-        ]
-    }
+    "graph":
+        {
+            "min": <number>,
+            "max": <number>,
+            "units": "<unit>",
+            "thresholds": [
+                {
+                    "value": <number>,
+                    "color": "<css-color>",
+                    "alert": true
+                }
+            ]
+        }
 
 
 * min: graph min value (default: 0)
