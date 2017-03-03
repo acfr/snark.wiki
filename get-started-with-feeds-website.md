@@ -212,7 +212,7 @@ Each feed consists name, type and list of optional parameters.
     }
 
 
-***
+
 
     * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true.
 
