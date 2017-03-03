@@ -203,23 +203,6 @@ Each feed consists name, type and list of optional parameters.
 
 * **Refresh options** - each feed block may contain refresh options:
 
-
-
-
-    {
-        "host": "http://localhost:7000",
-	"port":7000,
-        "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
-        "feeds":
-        {
-            "ir":
-            {
-                "type": "image"
-            }
-        }
-    }
-
-
     "refresh":
     {
         "interval": <number>,
@@ -227,8 +210,8 @@ Each feed consists name, type and list of optional parameters.
     }
 
 
-    * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
-     * interval: the auto refresh interval in seconds
+**auto**: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true
+**interval**: the auto refresh interval in seconds
 
 * **Form options**  
 Any feed can have optional form. 
