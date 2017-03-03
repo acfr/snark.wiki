@@ -11,14 +11,14 @@
 * [Frontend](#frontend-1)
    * [Frontend Configuration](#frontend-configuration)
       * [Properties](#properties)
-   * [Types of feeds](#types-of-feeds)
-      * [csv feed](#csv-feed)
-      * [text feed](#text-feed)
-      * [graph feed](#graph-feed)
-      * [track feed](#track-feed)
-      * [map feed](#map-feed)
-      * [grid feed](#grid-feed)
-      * [start-stop feed](#start-stop-feed)
+   * [Types of feed widgets](#types-of-feeds)
+      * [csv widget](#csv-feed)
+      * [text widget](#text-feed)
+      * [graph widget](#graph-feed)
+      * [track widget](#track-feed)
+      * [map widget](#map-feed)
+      * [grid widget](#grid-feed)
+      * [start-stop form widget](#start-stop-feed)
 
 # Overview
 
