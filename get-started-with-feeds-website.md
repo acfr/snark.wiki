@@ -18,7 +18,7 @@
       * [track feed](#track-feed)
       * [map feed](#map-feed)
       * [grid feed](#grid-feed)
-      * [start-stop form widget](#start-stop-feed)
+      * [start-stop form widget](#start-stop-form-widget)
 
 # Overview
 
