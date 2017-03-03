@@ -202,6 +202,8 @@ Each feed consists name, type and list of optional parameters.
 * **url** - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
 
 * **Refresh options** - each feed block may contain refresh options:
+
+
 `
        "refresh":
            {
@@ -215,7 +217,9 @@ Each feed consists name, type and list of optional parameters.
 
 * **Form options**  
 Any feed can have optional form. 
-E.g.  The below feed with name 'feed1' is of type 'text' but can have form if form section is defined in the configuration as below.
+E.g.  The below feed with name 'feed1' is of type 'text' but can have form if form section is defined in the 
+configuration as below.
+
 `
        "feed1":
         {
@@ -236,6 +240,7 @@ E.g.  The below feed with name 'feed1' is of type 'text' but can have form if fo
             }
         }
 `
+
 
    * form : Contains all form related configuration parameters.
       * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
