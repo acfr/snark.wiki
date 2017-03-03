@@ -203,7 +203,6 @@ Feed contains properties some of them can be optional.
 
 * each feed block may contain refresh options:
 
-
        "refresh":
            {
                "interval": <number>,
