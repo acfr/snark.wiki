@@ -80,7 +80,6 @@ See the doxygen documentation for more: [http://acfr.github.com/snark]
 * '''[[point-cloud|points-track-partitions]]''': take a stream of blocks of points with ids (e.g. individually partitioned scans from velodyne) and make the partition ids consistent across scans, using a simple voting algorithm
 * '''[[point-cloud|points-to-voxels]]''': take a stream of points, output voxel indices and centroids
 * '''[[point-cloud|points-to-voxel-indices]]''': take a stream of points, decorate with voxel indices
-* '''[[point-cloud|points-slice]]''': take a stream of points, decorate with distance from a given plane
 * '''[[sensors|fire-cat]]''': stream image data from a firewire camera
 * '''[[sensors|gige-cat]]''': stream image data from a prosilica gige camera
 * '''[[sensors|sick-ldmrs-stream]]''': configure and stream lidar data from sick ldmrs lidar
