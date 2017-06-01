@@ -1,7 +1,3 @@
-##### Table of Contents  
-[Headers](#headers)  
-[Emphasis](#emphasis) 
-
 # Table Of Contents
 * [Overview](#overview)
    * [Backend](#backend)
