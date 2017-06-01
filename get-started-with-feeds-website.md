@@ -261,11 +261,11 @@ csv feed can be used to display data in tabular format. The below properties are
 
        "csv":
        {
-           "fields":"col1,col2,col3"
-           "min": "csv min values",
-           "min_color": "css-color",
-           "max": "csv max values",
-           "max_color": "css-color",
+           "fields": "<col1>,<col2>,<col3>"
+           "min": "<csv min values>",
+           "min_color": "<css-color>",
+           "max": "<csv max values>",
+           "max_color": "<css-color>",
            "alert": true
        }
 
