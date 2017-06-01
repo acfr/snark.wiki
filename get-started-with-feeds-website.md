@@ -233,8 +233,8 @@ configuration as below.
                 "fields":
                 {
                    "1":"/time.log",
-       	           "2":"",
-       	           "3": "0"
+                   "2":"",
+                   "3": "0"
        		},
                 "buttons": 
                 {
