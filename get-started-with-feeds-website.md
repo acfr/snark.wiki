@@ -235,7 +235,7 @@ configuration as below.
                    "1":"/time.log",
                    "2":"",
                    "3": "0"
-       		},
+                },
                 "buttons": 
                 {
                    "show": "true" 
