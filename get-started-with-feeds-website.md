@@ -169,6 +169,7 @@ E.g.
 
 Configuration file structure:
 
+Configuration file contains host and feeds to be displayed.
 
     {
         "host": "http://localhost:7000",
@@ -182,6 +183,7 @@ Configuration file structure:
     }
 
 
+Configuration file might have port instead of host, in this case host is always considers localhost (the same machine). Example is as below:
 
 
     {
@@ -197,7 +199,8 @@ Configuration file structure:
     }
 
 
-Configuration should contains either host or port. 
+Configuration should contain at least host or port.
+ 
 * host: URL to feed source, in this setup it is the URL to `snark-webframes` on the backend. 
   Host name formats supported are:
   1. `localhost:<port number>`  - E.g. localhost:8000
