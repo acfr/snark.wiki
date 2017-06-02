@@ -77,7 +77,7 @@ The frontend requires a simple http file server to be installed. It is installed
 /usr/local/etc/example/robot.json
 
     {
-        "ir":
+        "my_camera":
         {
             "address": "localhost",
             "port": 10000,
@@ -89,7 +89,7 @@ The frontend requires a simple http file server to be installed. It is installed
 /usr/local/etc/example/publish.json
 
     {
-        "ir":
+        "my_camera":
         {
             "command": "cv-cat --id=3"
         }
@@ -98,14 +98,14 @@ The frontend requires a simple http file server to be installed. It is installed
 /usr/local/etc/example/web.backend.json
 
     {
-        "ir":
+        "my_camera":
         {
             "content-type": "image/jpg",
             "command": "cv-cat 'timestamp;encode=jpg;head=1' --output=no-header"
         }
     }
 
-* ir - name of the feed
+* my_camera - name of the feed
 * content-type - the content-type of the command output
 * command - command to be run to output a frame
 
@@ -115,15 +115,15 @@ If the feed source address, port and size are found, a connection will first be 
 There is an optional `xpath` entry which can be used to look up the feed information in the publish and robot config.
 
     {
-        "ir":
+        "my_camera":
         {
-            "xpath": "ir/publisher/data",
+            "xpath": "my_camera/publisher/data",
             "content-type": "image/jpg",
             "command": "cv-cat 'timestamp;encode=jpg;head=1' --output=no-header"
         }
     }
 
-The feed source address, port and packet size will be looked up following the xpath "ir/publisher/data" in the publish and robot config.
+The feed source address, port and packet size will be looked up following the xpath "my_camera/publisher/data" in the publish and robot config.
 
 Start snark-webframes:
 
@@ -172,6 +172,19 @@ Configuration file structure:
 
     {
         "host": "http://localhost:7000",
+        "feeds":
+        {
+            "ir":
+            {
+                "type": "image"
+            }
+        }
+    }
+
+
+
+
+    {
 	"port":7000,
         "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
         "feeds":
@@ -182,6 +195,7 @@ Configuration file structure:
             }
         }
     }
+
 
 Configuration should contains either host or port. 
 * host: URL to feed source, in this setup it is the URL to `snark-webframes` on the backend. 
