@@ -187,7 +187,7 @@ Configuration file might have port instead of host, in this case host is always 
 
 
     {
-	"port":7000,
+        "port":7000,
         "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
         "feeds":
         {
