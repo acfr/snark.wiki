@@ -183,7 +183,7 @@ Configuration file contains host and feeds to be displayed.
     }
 
 
-Configuration file might have port instead of host, in this case host is always considers localhost (the same machine). Example is as below:
+Configuration file might have port instead of host, in this case host is localhost (the same machine for deployment). Example is as below:
 
 
     {
