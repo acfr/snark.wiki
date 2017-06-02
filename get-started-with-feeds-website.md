@@ -27,27 +27,6 @@ Table of Contents
       * [view](#view)
    * [point clouds](#point-clouds)
 
-# Table Of Contents
-* [Overview](#overview)
-   * [Backend](#backend)
-      * [Streaming](#streaming)
-   * [Fontend](#frontend)
-* [Build Instructions](#build-instructions)
-* [Example Setup](#example-setup)
-   * [Backend](#backend-1)
-   * [Streaming Images through Websocketd](#streaming-images-through-websocketd)
-   * [Data Stream](#data-stream)
-* [Frontend](#frontend-1)
-   * [Frontend Configuration](#frontend-configuration)
-      * [Feeds](#feeds)
-   * [Types of feed widgets](#types-of-feeds)
-      * [csv feed](#csv-feed)
-      * [text feed](#text-feed)
-      * [graph feed](#graph-feed)
-      * [track feed](#track-feed)
-      * [map feed](#map-feed)
-      * [grid feed](#grid-feed)
-      * [start-stop form widget](#start-stop-form-widget)
 
 # Overview
 
