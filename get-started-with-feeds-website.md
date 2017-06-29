@@ -502,24 +502,23 @@ Map feed can be used to display map.
 
 ***
 
-
-   {
-    "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
-    "map":
     {
-        "imagery_set": "Aerial"|"AerialWithLabels"|"Road",
-        "image": <url>,
-        "extent": <array|url>,
-        "follow": true|false,
-        "trail": true|false,
-        "draw_interval": <number>,
-        "alpha_step": <number>,
-        "radius": <number>,
-        "fill: <color>,
-        "stroke": <color>,
-        "stroke_width": <number>
+        "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
+        "map":
+        {
+		"imagery_set": "Aerial"|"AerialWithLabels"|"Road",
+		"image": <url>,
+		"extent": <array|url>,
+		"follow": true|false,
+		"trail": true|false,
+		"draw_interval": <number>,
+		"alpha_step": <number>,
+		"radius": <number>,
+		"fill: <color>,
+		"stroke": <color>,
+		"stroke_width": <number>
+        }
     }
-   }
 
 
 ***
