@@ -211,7 +211,7 @@ Configuration should contain at least host or port.
 * port: port of feed source, in this setup it is port number of `snark-webframes` on the backend. 
 * bing_maps_key: 
 * feeds: List of feeds. Each feed consists of following:
-    * ir: name of the feed
+    * my_camera: name of the feed
     * type: type of feed. Types of Feeds lists all the feeds available with properties applicable.
      data to be displayed (options: image, text, graph, track, map)
        * image: any browser-supported image format
@@ -385,6 +385,8 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
   * color: label color (default: rgba(0, 0, 0, 0.9))
   * font: label font (default: '18px sans-serif')
 
+Example:
+![](https://github.com/acfr/snark/blob/master/images/grid_options.png)
 
 ## Types of Feeds
 
