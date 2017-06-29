@@ -469,6 +469,7 @@ Graph feed can be used to display data in graphical format.
 
 ### track feed
 Track feed is used to show tracks.
+
     "track":
     {
         "image": <url>,
@@ -482,6 +483,7 @@ Track feed is used to show tracks.
         "stroke": <color>,
         "stroke_width": <number>
     }
+
 
 * image: url of image
 * extent: extent of image as an array "[min x, min y, max x, max y]" or url to a csv or world file (default: [0, 0, image.width, image.height])
@@ -497,7 +499,9 @@ Track feed is used to show tracks.
 ### map feed:
 
 Map feed can be used to display map.
+
 ***
+
 
    {
     "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
@@ -516,6 +520,7 @@ Map feed can be used to display map.
         "stroke_width": <number>
     }
    }
+
 
 ***
 
@@ -538,15 +543,15 @@ Map feed can be used to display map.
 
 Start-stop widget is a form widget, displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each of these buttons fire 'start action' , 'stop action' and 'clear action' respectively.
 
+
         {
             "type": "start_stop",
 	     "form":
 		{					
 		   "fields":
 		   {
-			"1":"/var/www/html",
-			"2":"config.json",
-			"3": ""
+			<field_name>:<field-value>,
+			<field_name>:<field-value>
 		   }
 		}
         }
@@ -562,7 +567,7 @@ start-stop widget is displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each
 
 Example:
 
-
+"log":
         {
             "type": "start_stop",
 	     "form":
