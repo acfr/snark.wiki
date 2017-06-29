@@ -386,6 +386,7 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
   * font: label font (default: '18px sans-serif')
 
 Example:
+  
 ![](https://github.com/acfr/snark/blob/master/images/grid_options.png)
 
 ## Types of Feeds
