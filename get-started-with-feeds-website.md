@@ -336,7 +336,7 @@ Example:
         },
 
 ***
-![Example form.](https://github.com/acfr/snark/blob/master/images/log-time.png)
+![Example form.](images/tutorial/web-frames/log-time.png)
 
 * **grid options:**
 
