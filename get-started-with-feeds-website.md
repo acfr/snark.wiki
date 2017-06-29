@@ -292,6 +292,13 @@ configuration as below.
             }
     }
 ***
+
+
+   + form : Contains all form related configuration parameters.
+      * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
+      * buttons: This section specify all the configuration parameters for buttons.
+         * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
+
 Example:
 
 ***
@@ -317,12 +324,66 @@ Example:
 ***
 ![Example form.](https://github.com/acfr/snark/blob/master/images/log-time.png)
 
+* **grid options:**
 
-   + form : Contains all form related configuration parameters.
-      * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
-      * buttons: This section specify all the configuration parameters for buttons.
-         * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
+feeds of type "image", "track" or "stream" may optionally have a grid displayed
 
+    "grid":
+    {
+        "axis_width": <number>,
+        "step_length": <number>,
+        "x_offset": <number>,
+        "y_offset": <number>,
+        "x":
+        {
+            "min": <number>,
+            "max": <number>,
+            "step": <number>,
+            "color": <color>
+        },
+        "y":
+        {
+            "min": <number>,
+            "max": <number>,
+            "step": <number>,
+            "color": <color>
+        },
+        "grid_lines":
+        {
+            "show": true|false,
+            "color": <color>,
+            "width": <number>
+        },
+        "labels":
+        {
+            "show": true|false,
+            "color": <color>,
+            "font": <font>
+        }
+    }
+
+* axis_width: x-/y-axis width (default: 2)
+* step_length: length of each step on the axis (default: 5)
+* x_offset: x offset in pixels (default: 0)
+* y_offset: y offset in pixels (default: 0)
+* x: x-axis options
+  * min: min x value (default: 0)
+  * max: max x value (default: 10)
+  * step: x value steps relative to 0 (default: 1)
+  * color: x axis color (default: rgba(255, 0, 0, 0.5))
+* y: y-axis options
+  * min: min y value (default: 0)
+  * max: max y value (default: 10)
+  * step: y value steps relative to 0 (default: 1)
+  * color: y axis color (default: rgba(255, 0, 0, 0.5))
+* grid_lines: grid line options
+  * show: show grid lines (default: true)
+  * color: grid line color (default: rgba(100, 100, 100, 0.4))
+  * width: grid line width (default: 1)
+* labels: label options
+  * show: show labels (default: true)
+  * color: label color (default: rgba(0, 0, 0, 0.9))
+  * font: label font (default: '18px sans-serif')
 
 
 ## Types of Feeds
@@ -355,14 +416,15 @@ csv feed can be used to display data in tabular format. The below properties are
        "text":
        {
            "show_items": <number>,
-           "height": 100
+           "height": <number>
        }
 
 * show_items: number of text "frames" to show.
-* height: height of the text element in pixels.
+* height: height of the text element in pixels. e.g. 100
 
 ### graph feed
 
+Graph feed can be used to display data in graphical format.
 
     "graph":
         {
