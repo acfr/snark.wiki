@@ -336,6 +336,7 @@ Example:
         },
 
 ***
+[[images/tutorial/web-frames/log-time.png]]
 ![Example form.](images/tutorial/web-frames/log-time.png)
 
 * **grid options:**
