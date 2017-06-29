@@ -175,7 +175,7 @@ Configuration file contains host and feeds to be displayed.
         "host": "http://localhost:7000",
         "feeds":
         {
-            "ir":
+            "my_camera":
             {
                 "type": "image"
             }
@@ -185,18 +185,19 @@ Configuration file contains host and feeds to be displayed.
 
 Configuration file might have port instead of host, in this case host is localhost (the same machine for deployment). Example is as below:
 
-
     {
         "port":7000,
         "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
         "feeds":
         {
-            "ir":
+            "my_camera":
             {
                 "type": "image"
             }
         }
     }
+
+When configuration file have port and host both specified, host settings override port
 
 
 Configuration should contain at least host or port.
@@ -223,8 +224,31 @@ Configuration should contain at least host or port.
 ### Feeds
 Each feed consists name, type and list of optional parameters. 
 
+***
+
+     <feed_name>:
+        {
+            "type": <feed_type>,
+            "url" : <"host:port/<feed name>">
+            "height":<number>,
+            "form":
+             {
+                "fields":
+                {
+                   <field_name>:<field-value>,
+                   <field_name>:<field-value>,
+                },
+                "buttons": 
+                {
+                   "show": <true|false> 
+                }
+            }
+    }
+
+***
+
 **optional parameters:**
-* **url** - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/ir
+* **url** - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/my_camera
 
 * **Refresh options** - each feed block may contain refresh options:
 
@@ -249,26 +273,49 @@ configuration as below.
 
 ***
 
-     "feed1":
+     <feed_name>:
         {
-            "type": "text",
-            "height":300,
+            "type": <feed_type>,
+            "url" : <"host:port/<feed name>">
+            "height":<number>,
             "form":
              {
                 "fields":
                 {
-                   "1":"/time.log",
-                   "2":"",
-                   "3": "0"
+                   <field_name>:<field-value>,
+                   <field_name>:<field-value>,
                 },
                 "buttons": 
                 {
-                   "show": "true" 
+                   "show": <true|false> 
                 }
             }
     }
+***
+Example:
 
 ***
+     "log-time":
+        {
+            "type": "text",
+            "height":300,
+            "form":
+            {
+                "fields":
+                {
+                   "path":"/log/time.log",
+                   "comment":"abc",
+                   "reset": "0"
+                },
+                "buttons": 
+                { 
+                   "show": "true" 
+                }
+            }
+        },
+
+***
+![Example form.](https://github.com/acfr/snark/blob/master/images/log-time.png)
 
 
    + form : Contains all form related configuration parameters.
