@@ -187,7 +187,6 @@ Configuration file might have port instead of host, in this case host is localho
 
     {
         "port":7000,
-        "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
         "feeds":
         {
             "my_camera":
@@ -230,6 +229,7 @@ Each feed consists name, type and list of optional parameters.
         {
             "type": <feed_type>,
             "url" : <"host:port/<feed name>">
+            "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
             "height":<number>,
             "form":
              {
@@ -265,6 +265,20 @@ Each feed consists name, type and list of optional parameters.
    + auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true.
    + interval: the auto refresh interval in seconds
 
+* **Map options** - map feed block should contain map key option:
+
+***
+
+     <map_feed_name>:
+        {
+            "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
+            "map":
+            {
+            }    
+        }
+
+***
+ + bing_maps_key: Bing Maps API key. Get yours at http://bingmapsportal.com/.
 
 * **Form options**  
 Any feed can have optional form. 
@@ -291,8 +305,8 @@ configuration as below.
                 }
             }
     }
-***
 
+***
 
    + form : Contains all form related configuration parameters.
       * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
@@ -438,7 +452,7 @@ Graph feed can be used to display data in graphical format.
                 {
                     "value": <number>,
                     "color": "<css-color>",
-                    "alert": true
+                    "alert": true|false
                 }
             ]
         }
@@ -454,7 +468,7 @@ Graph feed can be used to display data in graphical format.
 
 
 ### track feed
-
+Track feed is used to show tracks.
     "track":
     {
         "image": <url>,
@@ -482,6 +496,11 @@ Graph feed can be used to display data in graphical format.
 
 ### map feed:
 
+Map feed can be used to display map.
+***
+
+   {
+    "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
     "map":
     {
         "imagery_set": "Aerial"|"AerialWithLabels"|"Road",
@@ -496,7 +515,11 @@ Graph feed can be used to display data in graphical format.
         "stroke": <color>,
         "stroke_width": <number>
     }
+   }
 
+***
+
+* bing_maps_key : Bing Maps API key. Get yours at http://bingmapsportal.com/
 * imagery_set: Bing Maps imagery set Aerial, AerialWithLabels, Road (default: "Road")
 * image: optional url of image to use instead of maps
 * extent: extent of image as an array "[min x, min y, max x, max y]" or url to a csv or world file (default: [0, 0, image.width, image.height])
@@ -509,69 +532,11 @@ Graph feed can be used to display data in graphical format.
 * stroke: stroke color (default: "#3aee23")
 * stroke_width: stroke width (default: 2)
 
-### grid feed:
 
-feeds of type "image", "track" or "stream" may optionally have a grid displayed
-
-    "grid":
-    {
-        "axis_width": <number>,
-        "step_length": <number>,
-        "x_offset": <number>,
-        "y_offset": <number>,
-        "x":
-        {
-            "min": <number>,
-            "max": <number>,
-            "step": <number>,
-            "color": <color>
-        },
-        "y":
-        {
-            "min": <number>,
-            "max": <number>,
-            "step": <number>,
-            "color": <color>
-        },
-        "grid_lines":
-        {
-            "show": true|false,
-            "color": <color>,
-            "width": <number>
-        },
-        "labels":
-        {
-            "show": true|false,
-            "color": <color>,
-            "font": <font>
-        }
-    }
-
-* axis_width: x-/y-axis width (default: 2)
-* step_length: length of each step on the axis (default: 5)
-* x_offset: x offset in pixels (default: 0)
-* y_offset: y offset in pixels (default: 0)
-* x: x-axis options
-  * min: min x value (default: 0)
-  * max: max x value (default: 10)
-  * step: x value steps relative to 0 (default: 1)
-  * color: x axis color (default: rgba(255, 0, 0, 0.5))
-* y: y-axis options
-  * min: min y value (default: 0)
-  * max: max y value (default: 10)
-  * step: y value steps relative to 0 (default: 1)
-  * color: y axis color (default: rgba(255, 0, 0, 0.5))
-* grid_lines: grid line options
-  * show: show grid lines (default: true)
-  * color: grid line color (default: rgba(100, 100, 100, 0.4))
-  * width: grid line width (default: 1)
-* labels: label options
-  * show: show labels (default: true)
-  * color: label color (default: rgba(0, 0, 0, 0.9))
-  * font: label font (default: '18px sans-serif')
 
 ### start-stop form widget:
 
+Start-stop widget is a form widget, displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each of these buttons fire 'start action' , 'stop action' and 'clear action' respectively.
 
         {
             "type": "start_stop",
@@ -595,13 +560,36 @@ start-stop widget is displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each
 * stop action:this action calls backend, sends all form fields are request parameters alone with one more parameter 'command' with value 'stop'.
 * clear action: clears the form field values.
 
+Example:
+
+
+        {
+            "type": "start_stop",
+	     "form":
+		{					
+		   "fields":
+		   {
+			"log-config":"/var/www/html/feeds/config/log.json",
+			"sensor-config":"/var/www/html/feeds/config/config.json",
+			"log-path": ""
+		   }
+		}
+	     "refresh": 
+	     { 
+		   "interval": 2, 
+		   "auto": true 
+	     }
+        }
+
+![](https://github.com/acfr/snark/blob/master/images/start-stop.png)
+
 ### streaming example
 
 \<web_root>/feeds/config/stream.web.frontend.json
 
     {
         "websocket": "ws://localhost:8888/snark-image-frames",
-        "ir":
+        "my_stream":
         {
             "type": "stream"
         }
