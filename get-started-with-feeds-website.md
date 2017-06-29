@@ -566,7 +566,7 @@ start-stop widget is displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each
 
 Example:
 
-"log":
+    "log":
         {
             "type": "start_stop",
 	     "form":
