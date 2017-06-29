@@ -336,7 +336,7 @@ Example:
         },
 
 ***
-[[images/tutorials/web-frames/log-time.png]]
+
 ![Example form.](images/tutorials/web-frames/log-time.png)
 
 * **grid options:**
@@ -402,7 +402,7 @@ feeds of type "image", "track" or "stream" may optionally have a grid displayed
 
 Example:
   
-![](https://github.com/acfr/snark/blob/master/images/grid_options.png)
+![](images/tutorials/web-frames/grid_options.png)
 
 ## Types of Feeds
 
@@ -586,7 +586,7 @@ Example:
 	     }
         }
 
-![](https://github.com/acfr/snark/blob/master/images/start-stop.png)
+![](images/tutorials/web-frames/start-stop.png)
 
 ### streaming example
 
