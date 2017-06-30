@@ -497,7 +497,7 @@ Track feed is used to show tracks.
 * stroke: stroke color (default: "#3aee23")
 * stroke_width: stroke width (default: 2)
 
-### map feed:
+### map feed
 
 Map feed can be used to display map.
 
@@ -539,7 +539,7 @@ Map feed can be used to display map.
 
 
 
-### start-stop form widget:
+### start-stop form widget
 
 Start-stop widget is a form widget, displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each of these buttons fire 'start action' , 'stop action' and 'clear action' respectively.
 
