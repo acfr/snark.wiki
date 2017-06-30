@@ -208,7 +208,6 @@ Configuration should contain at least host or port.
   3. `<ip address or localhost>` - E.g. 127.0.0.1 ,  localhost
 
 * port: port of feed source, in this setup it is port number of `snark-webframes` on the backend. 
-* bing_maps_key: 
 * feeds: List of feeds. Each feed consists of following:
     * my_camera: name of the feed
     * type: type of feed. Types of Feeds lists all the feeds available with properties applicable.
@@ -218,6 +217,7 @@ Configuration should contain at least host or port.
        * graph: the data received is expected to be a single numerical value which will be graphed
        * track: data received is plotted over an optional image; expected format: x,y
        * map: alternate implementation of track, is able to plot data over maps (Bing Maps)
+       * Start-stop: Form widget for start-stop actions. e.g. logging
 
 
 ### Feeds
@@ -248,6 +248,7 @@ Each feed consists name, type and list of optional parameters.
 ***
 
 **optional parameters:**
+
 * **url** - specifies the full URL to retrieve a frame to display, the default url is formed by `<host>/<feed name>` e.g. http://localhost:7000/my_camera
 
 * **Refresh options** - each feed block may contain refresh options:
@@ -262,8 +263,8 @@ Each feed consists name, type and list of optional parameters.
 
 ***
 
-   + auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true.
-   + interval: the auto refresh interval in seconds
+   * auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true.
+   * interval: the auto refresh interval in seconds
 
 * **Map options** - map feed block should contain map key option:
 
@@ -308,7 +309,7 @@ configuration as below.
 
 ***
 
-   + form : Contains all form related configuration parameters.
+   * form : Contains all form related configuration parameters.
       * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
       * buttons: This section specify all the configuration parameters for buttons.
          * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
