@@ -243,6 +243,11 @@ Each feed consists name, type and list of optional parameters.
                    "show": <true|false> 
                 }
             }
+            "refresh":
+            {
+                   "interval": <number>,
+                   "auto": true
+            }
     }
 
 ***
@@ -288,24 +293,18 @@ configuration as below.
 
 ***
 
-     <feed_name>:
-        {
-            "type": <feed_type>,
-            "url" : <"host:port/<feed name>">
-            "height":<number>,
-            "form":
-             {
-                "fields":
-                {
+     "form":
+     {
+            "fields":
+            {
                    <field_name>:<field-value>,
                    <field_name>:<field-value>,
-                },
-                "buttons": 
-                {
+            },
+            "buttons": 
+            {
                    "show": <true|false> 
-                }
             }
-    }
+     }
 
 ***
 
