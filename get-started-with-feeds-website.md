@@ -339,6 +339,13 @@ Example:
 
 ![Example form.](images/tutorials/web-frames/log-time.png)
 
+This form send form data to the backend as request parameters. 
+
+`http://localhost:8000/log-time?_=1498800878417&path=%2Flog%2Ftime.log&comment=abc&reset=0&path=%2Flog%2Ftime.log&comment=abc&reset=0`
+
+If form submit is successful, return data will be displayed, or error will be displayed in the widget.
+
+
 * **grid options:**
 
 feeds of type "image", "track" or "stream" may optionally have a grid displayed
