@@ -263,8 +263,8 @@ Each feed consists name, type and list of optional parameters.
 
 ***
 
- *  auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true.
- *  interval: the auto refresh interval in seconds
+  +  auto: true or false, specifies if auto refresh is enabled or disabled respectively; if an interval is specified auto defaults to true.
+  +  interval: the auto refresh interval in seconds
 
 * **Map options** - map feed block should contain map key option:
 
@@ -309,10 +309,10 @@ configuration as below.
 
 ***
 
-   * form : Contains all form related configuration parameters.
-         * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
-         * buttons: This section specify all the configuration parameters for buttons.
-            * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
+   + form : Contains all form related configuration parameters.
+       * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
+       * buttons: This section specify all the configuration parameters for buttons.
+           * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
 
 Example:
 
