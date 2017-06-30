@@ -313,6 +313,12 @@ configuration as below.
        * buttons: This section specify all the configuration parameters for buttons.
            * show: If specified as true, form and the buttons section will be displayed in the UI. Default buttons specified for form are  ' Submit' & 'Clear'. If set as false, no buttons will be displayed for form and form will be wrapped in section called ' input fields' and will be hidden.  Input fields link can be used to display this form. The form field values specified in this form is sent to the backend with each request.
 
+This form send form data to the backend as request parameters. 
+
+`http://<host>:<port>/<widget_name>?_=<ramdom_number>&<field1>=<value1>&<field2>=<value2>`
+
+If form submit is successful, return data will be displayed, or error will be displayed in the widget.
+
 Example:
 
 ***
@@ -341,7 +347,7 @@ Example:
 
 This form send form data to the backend as request parameters. 
 
-`http://localhost:8000/log-time?_=1498800878417&path=%2Flog%2Ftime.log&comment=abc&reset=0&path=%2Flog%2Ftime.log&comment=abc&reset=0`
+`http://<host>:<port>/log-time?_=1498800878417&path=%2Flog%2Ftime.log&comment=abc&reset=0&path=%2Flog%2Ftime.log&comment=abc&reset=0`
 
 If form submit is successful, return data will be displayed, or error will be displayed in the widget.
 
@@ -594,6 +600,10 @@ Example:
         }
 
 ![](images/tutorials/web-frames/start-stop.png)
+
+This form send form data to the backend as request parameters. 
+
+`http://<host>:<port>/log=%2Fvar%2Fwww%2Fhtml%2Ffeeds%2Fconfig%2Flog.json&sensor-config=%2Fvar%2Fwww%2Fhtml%2Ffeeds%2Fconfig%2Fconfig.json&log-path=`
 
 ### streaming example
 
