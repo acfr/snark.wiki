@@ -63,7 +63,7 @@ Test if it works:
   ~/src/qt3d/bin/teapot
 
 Qt5:
-  sudo apt-get install qtbase5-dev qt5-default qt3d5-dev
+  sudo apt-get install qtbase5-dev qt5-default qt3d5-dev libassimp-dev
 
 Qt5.7:
   Download Qt5.7 from Qt:
