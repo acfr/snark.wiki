@@ -58,6 +58,7 @@ Qt4:
   cd qt3d
   sudo /usr/share/qt4/bin/qmake /home/(your user)/src/qt3d/qt3d.pro
   sudo mkdir /usr/include/qt4/Qt3D
+  sudo mkdir /usr/include/qt4/Qt3DQuick
   sudo make -j 4
 Test if it works:
   ~/src/qt3d/bin/teapot
