@@ -4,14 +4,16 @@ Table of Contents
 
    * [Table Of Contents](#table-of-contents)
    * [Overview](#overview)
-      * [Backend](#backend)
-         * [Streaming](#streaming)
+      * [Webserver](#webserver)
+      * [Webframes](#webframes)
+      * [Streaming](#streaming)
       * [Frontend](#frontend)
-   * [Build Instructions](#build-instructions)
-   * [Example Setup](#example-setup)
-      * [Backend](#backend-1)
-         * [Streaming Images through Websocketd](#streaming-images-through-websocketd)
-         * [Data Stream](#data-stream)
+   * [Installation](#installation)
+      * [Install webserver](#install-webserver)
+      * [Build and install the snark web feeds website](#build-and-install-the-snark-web-feeds-website)
+      * [Configure and start webframes](#configure-and-start-webframes)
+      * [Streaming Images through Websocketd](#streaming-images-through-websocketd)
+      * [Data Stream](#data-stream)
       * [Frontend](#frontend-1)
          * [Frontend Configuration](#frontend-configuration)
          * [Feeds](#feeds)
@@ -27,23 +29,47 @@ Table of Contents
       * [view](#view)
    * [point clouds](#point-clouds)
 
-
 # Overview
 
 The feeds website can be set up to display various live data in the browser. See also [live camera data](https://github.com/acfr/snark/wiki/get-started-with-image-data#wiki-live_camera_data).
 
-## Backend
+                                                 +------------------------------------+
+    +-------------------------------+            |  Webserver: http://localhost:80    |
+    |  Web browser                  |            |                                    |
+    |                               |<-----------+  Document root: /var/www/html/     |
+    |   http://localhost:80/feeds   |            |   feeds/                           |
+    |                               |<-----+     |     config/                        |
+    +-------------------------------+      |     |       front-end.json               |
+                                           |     |     js/                            |
+                                           |     |     lib/                           |
+                                           |     |     <html files>..                 |
+                                           |     |                                    |
+                                           |     +------------------------------------+
+                                           |
+                                           |
+                                           |Sensor data: image, csv, numeric value
+                                           |
+                                           |     +------------------------------------+
+                                           |     |                                    |
+                                           +-----+  Webframes: http://localhost:7000/ |
+                                                 |               camera               |
+                                                 |               ntp                  |
+                                                 |               disk-uage            |
+                                                 |               <sensor>...          |
+                                                 +------------------------------------+
 
-`snark-webframes` is a http server which can connect to various data streams and return a snapshot of data in different formats such as: text/plain and image/jpg.
 
-It takes 3 json configuration files:
-* robot config: defines feeds - host, port, data size (bytes) and binary format
-* publish config: defines how to consume feed data
-* web backend config: defines how to output a feed "frame" in some format and what the content type is
 
-See the [example setup - backend](#backend-1) section for configuration file syntax.
 
-### Streaming
+## Webserver
+
+The webserver hosts the `snark web feeds` website.
+
+## Webframes
+
+`snark-webframes` is a backend HTTP server responsible for retrieving the sensor data such as: `text/plain` or `image/jpg`. Its config file defines the commands to run to retrieve a "frame" of data from a particular sensor, or OS status.
+
+## Streaming
 
 Streaming images is supported through the use of websockets. This project uses [websocketd](http://websocketd.com).
 
@@ -51,12 +77,15 @@ The `snark-image-frames` websocketd endpoint uses the same 3 configuration files
 
 ## Frontend
 
-The frontend config specifies which feeds to display and how to connect to them. Different backends can be specified to retrieve feed frames.
+The frontend config specifies which feeds to display, its type (e.g. image or csv) and the backend URL to retrieve the data.
 
-The frontend requires a simple http file server to be installed. It is installed to `<web_root>/feeds` (this path can be configured through the cmake setting `snark_web_frontend_dir` default: `/var/www/html/feeds`). The frontend configuration files should be placed in the directory: `<web_root>/feeds/config`.
+The frontend configuration files are assumed to be in the web root directory: `<web_root>/feeds/config`.
 
-# Build Instructions
+# Installation
+## Install webserver
+    sudo apt install apache2 libapache2-mod-php
 
+## Build and install the snark web feeds website
     src_dir=~/src/snark
     build_dir=~/build/snark
     mkdir -p $build_dir
@@ -70,32 +99,14 @@ The frontend requires a simple http file server to be installed. It is installed
     make
     sudo make install
 
-# Example Setup
+## Configure and start webframes
+`snark-webframes` is built and installed as part of the `snark web feeds` installation. It comes with a systemd service `snark-webframes.service`. The default backend config is `/usr/local/etc/snark/web.backend.json`. The service can be customised to use other config files by editing `/etc/default/snark-webframes`. It is often run with a robot config specifying the address and format of sensors.
 
-## Backend
+Example service customization `/etc/default/snark-webframes`:
 
-/usr/local/etc/example/robot.json
+    DAEMON_ARGS="--config /usr/local/etc/example/web.backend.json --robot-config /usr/local/etc/example/robot.json"
 
-    {
-        "my_camera":
-        {
-            "address": "localhost",
-            "port": 10000,
-            "binary": "t,3ui,304128ub",
-            "size": 304148
-        }
-    }
-
-/usr/local/etc/example/publish.json
-
-    {
-        "my_camera":
-        {
-            "command": "cv-cat --id=3"
-        }
-    }
-
-/usr/local/etc/example/web.backend.json
+Example back-end config `/usr/local/etc/example/web.backend.json`:
 
     {
         "my_camera":
@@ -123,15 +134,27 @@ There is an optional `xpath` entry which can be used to look up the feed informa
         }
     }
 
-The feed source address, port and packet size will be looked up following the xpath "my_camera/publisher/data" in the publish and robot config.
+The feed source address, port and packet size will be looked up following the `xpath` `my_camera/publisher/data` in the robot config.
 
-Start snark-webframes:
+Example robot config `/usr/local/etc/example/robot.json`:
 
-    snark-webframes --config=/usr/local/etc/example/web.backend.json --publish-config=/usr/local/etc/example/publish.json --robot-config=/usr/local/etc/example/robot.json --port=7000
+    {
+        "my_camera":
+        {
+            "address": "localhost",
+            "port": 10000,
+            "binary": "t,3ui,304128ub",
+            "size": 304148
+        }
+    }
 
-### Streaming Images through Websocketd
+Start the `snark-webframes` service:
 
-/usr/local/etc/websocketd.json
+    sudo systemctl start snark-webframes.service
+
+## Streaming Images through Websocketd
+
+Example websocketd config: /usr/local/etc/websocketd.json
 
     {
         "snark-image-frames":
@@ -147,9 +170,9 @@ Start snark-webframes:
 
 Start websocketd:
 
-    sudo service websocketd start
+    sudo systemctl start websocketd.service
 
-### Data Stream
+## Data Stream
 
 Simulate IR feed if required:
 
@@ -162,8 +185,9 @@ Simulate IR feed if required:
 
 ### Frontend Configuration
 
-Frontend configurations are available in  \<web_root>/feeds/config and name of each configuration files ends with frontend.json
-E.g.
+Frontend configurations are located in \<web_root>/feeds/config. The configuration files must end with `.json`.
+
+e.g.
 \<web_root>/feeds/config/web.frontend.json
 \<web_root>/feeds/config/logging.frontend.json
 
@@ -183,7 +207,7 @@ Configuration file contains host and feeds to be displayed.
     }
 
 
-Configuration file might have port instead of host, in this case host is localhost (the same machine for deployment). Example is as below:
+Configuration file might have `port` instead of `host`, in this case host is `localhost` (the same machine for deployment). Example is as below:
 
     {
         "port":7000,
@@ -196,10 +220,9 @@ Configuration file might have port instead of host, in this case host is localho
         }
     }
 
-When configuration file have port and host both specified, host settings override port
+When a configuration file have both `host` and `port` specified then the `host` settings override `port`.
 
-
-Configuration should contain at least host or port.
+Configuration should contain at least `host` or `port`.
  
 * host: URL to feed source, in this setup it is the URL to `snark-webframes` on the backend. 
   Host name formats supported are:
@@ -276,12 +299,12 @@ Each feed consists name, type and list of optional parameters.
 ***
 
      <map_feed_name>:
+     {
+        "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
+        "map":
         {
-            "bing_maps_key": "Bing Maps API key. Get yours at http://bingmapsportal.com/",
-            "map":
-            {
-            }    
-        }
+        }    
+     }
 
 ***
  + bing_maps_key: Bing Maps API key. Get yours at http://bingmapsportal.com/.
@@ -322,7 +345,7 @@ If form submit is successful, return data will be displayed, or error will be di
 Example:
 
 ***
-     "log-time":
+        "log-time":
         {
             "type": "text",
             "height":300,
@@ -457,7 +480,7 @@ csv feed can be used to display data in tabular format. The below properties are
 
 Graph feed can be used to display data in graphical format.
 
-    "graph":
+        "graph":
         {
             "min": <number>,
             "max": <number>,
@@ -557,17 +580,17 @@ Map feed can be used to display map.
 Start-stop widget is a form widget, displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each of these buttons fire 'start action' , 'stop action' and 'clear action' respectively.
 
 
-        {
-            "type": "start_stop",
-	     "form":
-		{					
-		   "fields":
-		   {
-			<field_name>:<field-value>,
-			<field_name>:<field-value>
-		   }
-		}
+    {
+        "type": "start_stop",
+        "form":
+        {					
+            "fields":
+            {
+                <field_name>:<field-value>,
+                <field_name>:<field-value>
+            }
         }
+    }
 
 * form : Contains all form related configuration parameters.
    * fields: This section contains all the form fields. Textbox will be displayed for each field specified in this section. The value specified for each field will be populated in the textbox UI field.
@@ -581,23 +604,23 @@ start-stop widget is displayed with 3 buttons. 'Start', 'Stop' and 'Clear'. Each
 Example:
 
     "log":
-        {
-            "type": "start_stop",
-	     "form":
-		{					
-		   "fields":
-		   {
-			"log-config":"/var/www/html/feeds/config/log.json",
-			"sensor-config":"/var/www/html/feeds/config/config.json",
-			"log-path": ""
-		   }
-		}
-	     "refresh": 
-	     { 
-		   "interval": 2, 
-		   "auto": true 
-	     }
+    {
+        "type": "start_stop",
+        "form":
+        {					
+            "fields":
+            {
+                "log-config":"/var/www/html/feeds/config/log.json",
+                "sensor-config":"/var/www/html/feeds/config/config.json",
+                "log-path": ""
+            }
         }
+        "refresh": 
+        { 
+            "interval": 2, 
+            "auto": true 
+        }
+    }
 
 ![](images/tutorials/web-frames/start-stop.png)
 
