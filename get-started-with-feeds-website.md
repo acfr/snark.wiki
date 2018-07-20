@@ -669,10 +669,21 @@ See also:
 
 The feeds website also has a page to view point clouds: <http://localhost/feeds/point-cloud.html>.
 
-This page requires `tcp-ws-server` (streams tcp data over websockets) to be running. An init script is provided for this service (`/etc/init.d/tcp-ws-server`).
+This page requires `tcp-ws-server` (streams tcp data over websockets) to be running. An systemd script is provided for this service (`/usr/local/lib/systemd/system/tcp-ws-server`), when you install snark with webfeeds turned on.
 
 It has a dependency on [Autobahn|Python](http://autobahn.ws/python/) which can be installed by:
 
+    sudo apt-get install python-pip
     sudo pip install autobahn[twisted]
 
-The page can be configured to connect to any tcp data stream of points where each point consists of 3 32-bit floats: x,y,z.
+Start the daemon the usual way:
+
+    sudo systemctl start tcp-ws-server
+
+Check it is running:
+
+    sudo systemctl status tcp-ws-server
+
+Load the feeds page in a browser <http://localhost/feeds/point-cloud.html>
+
+The page can be configured using the buttons in the page itself, to connect to any tcp data stream of points where each point consists of 3 32-bit floats: x,y,z. Set the port in the web feeds, e.g. to 12345, then stream some binary=3f point data to that port. (e.g. velodyne-to-csv --model=puck --binary=3f --fields=x,y,z | io-publish tcp:12345 --size $(csv-size 3f).
