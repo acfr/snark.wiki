@@ -686,4 +686,6 @@ Check it is running:
 
 Load the feeds page in a browser <http://localhost/feeds/point-cloud.html>
 
-The page can be configured using the buttons in the page itself, to connect to any tcp data stream of points where each point consists of 3 32-bit floats: x,y,z. Set the port in the web feeds, e.g. to 12345, then stream some binary=3f point data to that port. (e.g. velodyne-to-csv --model=puck --binary=3f --fields=x,y,z | io-publish tcp:12345 --size $(csv-size 3f).
+The page can be configured using the buttons in the page itself, to connect to any tcp data stream of points where each point consists of 3 32-bit floats: x,y,z. Set the port in the web feeds, e.g. to 12345, then stream some binary=3f point data to that port. For example:
+
+    velodyne-to-csv --model=puck --binary=3f --fields=x,y,z | io-publish tcp:12345 --size $(csv-size 3f)
