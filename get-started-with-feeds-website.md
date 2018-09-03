@@ -470,11 +470,13 @@ csv feed can be used to display data in tabular format. The below properties are
        "text":
        {
            "show_items": <number>,
-           "height": <number>
+           "height": <number>,
+           "style": <css style>
        }
 
 * show_items: number of text "frames" to show.
 * height: height of the text element in pixels. e.g. 100
+* style: an optional css style, e.g: "style": "font-size:40px;color:yellow" or "font-size:40px;color:#ffff00"
 
 ### graph feed
 
