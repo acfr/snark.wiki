@@ -265,7 +265,7 @@ Each feed consists name, type and list of optional parameters.
                 {
                    "show": <true|false> 
                 }
-            }
+            },
             "refresh":
             {
                    "interval": <number>,
