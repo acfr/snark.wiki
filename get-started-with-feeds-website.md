@@ -469,7 +469,21 @@ csv feed can be used to display data in tabular format. The below properties are
 
        "text":
        {
-           "show_items": <number>,
+           "show_items": <number>,    "type": "start_stop",
+    "form":
+    {					
+        "fields":
+        {
+            "log-config":"/var/www/html/feeds/config/log.json",
+            "sensor-config":"/var/www/html/feeds/config/config.json",
+            "log-path": ""
+        }
+    },
+    "refresh": 
+    { 
+        "interval": 2, 
+        "auto": true 
+    },
            "height": <number>,
            "style": <css style>
        }
@@ -616,7 +630,7 @@ Example:
                 "sensor-config":"/var/www/html/feeds/config/config.json",
                 "log-path": ""
             }
-        }
+        },
         "refresh": 
         { 
             "interval": 2, 
